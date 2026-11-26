@@ -1,0 +1,30 @@
+{
+  "version": 2,
+  "outputDirectory": "public",
+  "redirects": [
+    {
+      "source": "/app",
+      "destination": "https://flat-and-full-app.vercel.app/",
+      "permanent": false
+    },
+    {
+      "source": "/app/(.*)",
+      "destination": "https://flat-and-full-app.vercel.app/$1",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    }
+  ]
+}
