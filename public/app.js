@@ -1352,6 +1352,7 @@
 
     // Sync plan selection across both top and bottom offer boxes
     function selectPlan(planId) {
+      if (window.FFT && planId !== state.selectedPlan) FFT.plan(planId);
       state.selectedPlan = planId;
       stageEl.querySelectorAll('.plan-card').forEach(c => {
         const active = c.dataset.plan === planId;
@@ -1371,7 +1372,7 @@
     document.body.appendChild(bar);
     document.body.classList.add('has-pw-topbar');
     document.getElementById('btn-topbar-cta').addEventListener('click', () => {
-      if (window.FFT) FFT.checkout('topbar');
+      if (window.FFT) FFT.checkout('topbar', state.selectedPlan);
       const box = document.getElementById('offer-box');
       const y = box.getBoundingClientRect().top + window.scrollY - 76;
       window.scrollTo({ top: y, behavior: 'smooth' });
@@ -1424,9 +1425,11 @@
     state.timerInterval = setInterval(tickClock, 1000);
 
     function goToStripeCheckout(btnPos) {
-      if (window.FFT) FFT.checkout(btnPos);
       const plan = PLANS.find(p => p.id === state.selectedPlan) || PLANS[0];
+      if (window.FFT) FFT.checkout(btnPos, plan.id);
       const u = new URL(plan.url);
+      // UTM goes to Stripe (kept on the post-purchase redirect); the vid is joined in the OPS app through client_reference_id (= sid).
+      if (window.FFT && FFT.checkoutUtm) Object.entries(FFT.checkoutUtm()).forEach(([k, v]) => u.searchParams.set(k, v));
       u.searchParams.set('locale', 'en');
       if (state.email && state.email.includes('@')) {
         u.searchParams.set('prefilled_email', state.email.trim());

@@ -1,5 +1,7 @@
-/* Flat & Full funnel tracking (first-party, anonymous: no name, no e-mail). */
+/* Flat & Full funnel tracking (first-party, anonymous: no name, no e-mail).
+   Events go to the OPS app (Supabase edge function ff-events). The key below is a public ingestion key, not a secret. */
 (function () {
+  const ENDPOINT = 'https://czvscrixfrksgeucecdc.supabase.co/functions/v1/ff-events?k=ffpk_ecO4cbr0q1A-c8SfJH3I2aXn';
   const KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'src', 'sck'];
   const rnd = () => (Math.random().toString(36).slice(2) + Date.now().toString(36)).slice(0, 24);
   const store = (s, k, make) => { try { let v = s.getItem(k); if (!v) { v = make(); s.setItem(k, v); } return v; } catch (e) { return make(); } };
@@ -16,21 +18,55 @@
     if (/localhost|127\.0\.0\.1/.test(location.hostname)) return;
     const body = JSON.stringify(Object.assign({ type, sid, vid, utm, device, ref, test }, extra || {}));
     try {
-      if (navigator.sendBeacon && navigator.sendBeacon('/api/track', new Blob([body], { type: 'application/json' }))) return;
-      fetch('/api/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true }).catch(() => {});
+      // text/plain keeps it a simple request (no CORS preflight) and works with sendBeacon on page exit.
+      if (navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, new Blob([body], { type: 'text/plain' }))) return;
+      fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body, keepalive: true, mode: 'no-cors' }).catch(() => {});
     } catch (e) {}
   }
+
+  // Time on screen: one step_time per screen exit (next screen, tab hidden or page exit).
+  let cur = null, curStart = 0;
+  function flushTime() {
+    if (!cur || !curStart) return;
+    const ms = Math.round(performance.now() - curStart);
+    curStart = 0;
+    if (ms >= 0 && ms <= 3600000) send('step_time', { step: cur, meta: { ms } });
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') flushTime();
+    else if (cur && !curStart) curStart = performance.now();
+  });
+  window.addEventListener('pagehide', flushTime);
 
   const ANSWERS = {
     hero: (s) => s.decade, stage: (s) => s.stage, 'post-meal': (s) => s.postMeal, 'food-noise': (s) => s.foodNoise,
     'false-villain': (s) => [].concat(s.falseVillain || []).join(' | '), 'spin-impact': (s) => s.spinImpact, 'spin-future': (s) => s.spinFuture, 'spin-hope': (s) => s.spinHope, 'sleep-cortisol': (s) => (s.sleep || []).join(' | '), kitchen: (s) => (s.kitchen || []).join(' | '),
     exclusions: (s) => (s.exclusions || []).join(' | '), 'height-weight': () => 'filled', 'goal-weight': () => 'filled'
   };
+  const PLAN = /^(1m|3m|6m)$/;
+
+  // UTM keys Stripe Payment Links accept (alphanumeric, dash, underscore, max 150).
+  function checkoutUtm() {
+    const o = {};
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach((k) => {
+      const v = String(utm[k] || '').replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 150);
+      if (v) o[k] = v;
+    });
+    return o;
+  }
 
   window.FFT = {
-    view(id) { if (seen[id]) return; seen[id] = 1; send('view', { step: id }); },
+    sid, vid,
+    view(id) {
+      if (cur !== id) { flushTime(); cur = id; curStart = performance.now(); }
+      if (seen[id]) return; seen[id] = 1; send('view', { step: id });
+    },
     answer(id, s) {
       if (!ANSWERS[id]) return;
+      if (store(sessionStorage, 'ff_started', () => '0') === '0') {
+        try { sessionStorage.setItem('ff_started', '1'); } catch (e) {}
+        send('quiz_start', { step: id });
+      }
       const extra = { step: id, answer: String(ANSWERS[id](s) || '') };
       if (id === 'height-weight' || id === 'goal-weight') {
         const lb = (v) => (s.unit === 'imperial' ? Number(v) : Number(v) * 2.20462);
@@ -41,6 +77,12 @@
       send('answer', extra);
     },
     email() { send('email_captured', { step: 'email' }); },
-    checkout(button) { send('checkout_click', { step: 'paywall', meta: { button } }); }
+    plan(planId) { if (PLAN.test(planId)) send('plan_select', { step: 'paywall', meta: { plan: planId } }); },
+    checkout(button, planId) {
+      const meta = { button };
+      if (PLAN.test(planId || '')) meta.plan = planId;
+      send('checkout_click', { step: 'paywall', meta });
+    },
+    checkoutUtm
   };
 })();
