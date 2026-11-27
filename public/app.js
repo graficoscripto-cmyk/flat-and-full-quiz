@@ -19,9 +19,9 @@
     { id: 'exclusions',     title: '10. Ingredient Exclusions',       phase: 'Foods to skip' },
     { id: 'height-weight',  title: '11. Height, Weight & BMI',        phase: 'Your starting point' },
     { id: 'goal-weight',    title: '12. Goal Weight (empty + live feedback)', phase: 'Your goal' },
-    { id: 'spin-impact',    title: '13. SPIN: Daily impact',          phase: 'Your day' },
-    { id: 'spin-future',    title: '14. SPIN: Next 3 months',         phase: 'Looking ahead' },
-    { id: 'spin-hope',      title: '15. SPIN: First win',             phase: 'Your first win' },
+    { id: 'spin-impact',    title: '13. SPIN: Flat morning, bloated evening', phase: 'Your afternoons' },
+    { id: 'spin-future',    title: '14. SPIN: Hiding in loose clothes',  phase: 'Your clothes' },
+    { id: 'spin-hope',      title: '15. SPIN: Cortisol + first win',     phase: 'Your first win' },
     { id: 'projection',     title: '16. 21-Day / 6-Week Curve',       phase: 'Your projection' },
     { id: 'building',       title: '17. Building Your Plan (0 to 100%)', phase: 'Building your plan' },
     { id: 'email',          title: '18. Name + Email',                phase: 'Almost ready' },
@@ -869,26 +869,27 @@
   // SCREENS 13 to 15: three short questions (problem, implication, need)
   function renderSpinImpact() {
     renderSingleSelect({
-      eyebrow: 'Step 10 · Your day',
-      title: 'When the bloating hits, what bothers you <em>most</em> during the day?',
+      eyebrow: 'Step 10 · Your afternoons',
+      title: 'Do you wake up with a fairly <em>flat stomach</em>, then feel tight and bloated by the afternoon or evening?',
       stateKey: 'spinImpact',
       options: [
-        { visual: window.FFV && FFV.oi('belly'), value: 'Tight clothes', label: 'My clothes feel tight', sub: 'I end up changing outfits or hiding my stomach' },
-        { visual: window.FFV && FFV.oi('battery'), value: 'Low energy', label: 'I feel tired and heavy', sub: 'My energy drops and I can’t get things done' },
-        { visual: window.FFV && FFV.oi('waves'), value: 'Diet frustration', label: 'I’m frustrated with diets', sub: 'What used to work stopped working after 45' },
+        { visual: window.FFV && FFV.oi('timer'), value: 'Tight pants by 5 PM', label: 'Yes, by 5 PM my pants feel tight', sub: 'It gets worse as the day goes on' },
+        { visual: window.FFV && FFV.oi('plate'), value: 'Even with light meals', label: 'Yes, even when I eat small, light meals', sub: 'It doesn’t seem to matter what I eat' },
+        { visual: window.FFV && FFV.oi('belly'), value: 'Bloated all day', label: 'My belly feels heavy and bloated all day', sub: 'Morning, afternoon and night' },
       ]
     });
   }
 
   function renderSpinFuture() {
     renderSingleSelect({
-      eyebrow: 'Step 11 · Looking ahead',
-      title: 'If nothing changes in the next <em>3 months</em>, what would bother you most?',
+      eyebrow: 'Step 11 · Your clothes',
+      title: 'How often do you pick <em>loose clothes</em> to hide your middle?',
       stateKey: 'spinFuture',
       options: [
-        { visual: window.FFV && FFV.oi('belly'), value: 'Still bloated', label: 'Still feeling bloated after meals', sub: 'And still avoiding the clothes I like' },
-        { visual: window.FFV && FFV.oi('tv'), value: 'Still snacking at night', label: 'Still snacking every night', sub: 'And feeling bad about it the next morning' },
-        { visual: window.FFV && FFV.oi('trend'), value: 'More weight', label: 'A few more pounds on the scale', sub: 'It keeps creeping up every year' },
+        { visual: window.FFV && FFV.oi('layers'), value: 'Almost every day', label: 'Almost every day', sub: 'My fitted clothes just stay in the closet' },
+        { visual: window.FFV && FFV.oi('dress'), value: 'Often when going out', label: 'Often, especially when I go out', sub: 'Seeing friends, dinners, family events' },
+        { visual: window.FFV && FFV.oi('belly'), value: 'On bad bloating days', label: 'Only on bad bloating days', sub: 'Some days I can wear what I want' },
+        { visual: window.FFV && FFV.oi('none'), value: 'Rarely', label: 'Rarely', sub: 'I mostly wear what I like' },
       ]
     });
   }
@@ -896,17 +897,18 @@
   function renderSpinHope() {
     renderSingleSelect({
       eyebrow: 'Step 12 · Your first win',
-      title: 'With 10-minute recipes that calm the bloat, what would you like to feel <em>first?</em>',
-      subtitle: 'Real food, no cutting out meals.',
+      title: 'What would you like to feel <em>first?</em>',
+      subtitle: 'Good to know: cutting calories hard after 45 can raise cortisol, and high cortisol makes your belly hold on to water and fat. Your plan uses real, filling food instead.',
       stateKey: 'spinHope',
       options: [
         { visual: window.FFV && FFV.oi('belly'), value: 'A flat, comfortable stomach', label: 'A flat, comfortable stomach', sub: 'Even after lunch and dinner' },
+        { visual: window.FFV && FFV.oi('jeans'), value: 'Clothes that fit again', label: 'My favorite clothes fitting again', sub: 'No more hiding my middle' },
         { visual: window.FFV && FFV.oi('moon'), value: 'Quiet evenings', label: 'Quiet evenings', sub: 'No more trips to the pantry after dinner' },
         { visual: window.FFV && FFV.oi('coffee'), value: 'Steady energy', label: 'Steady energy', sub: 'No more 3 PM crash' },
-        { visual: window.FFV && FFV.oi('list'), value: 'Jeans that button easily', label: 'Jeans that button easily', sub: 'And feeling good in them' },
       ]
     });
   }
+
 
   // SCREEN 13: Animated SVG Projection Curve (21 Days / 6 Weeks)
   function renderProjection() {

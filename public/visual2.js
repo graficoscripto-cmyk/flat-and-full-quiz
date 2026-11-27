@@ -33,7 +33,9 @@
     gluten:    '🌾',
     soy:       '🫘',
     nuts:      '🥜',
-    spicy:     '🌶️'
+    spicy:     '🌶️',
+    dress:     '👗',
+    jeans:     '👖'
   };
   const CHIP_KEY = {
     'I eat everything': 'none',
