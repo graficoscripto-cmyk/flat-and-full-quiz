@@ -45,32 +45,32 @@
 .ring-center small{font-size:.62rem;color:var(--ink-muted);font-weight:600}
 
 /* phone mock */
-.phone-mock{position:relative;height:350px;margin:6px auto 0;width:100%;max-width:420px;overflow:hidden}
-.phone-frame{position:absolute;left:50%;top:6px;transform:translateX(-50%);width:218px;height:360px;border:7px solid #1C231F;border-bottom:0;border-radius:38px 38px 0 0;background:#EDEBE6;overflow:hidden}
-.phone-island{position:absolute;left:50%;top:8px;transform:translateX(-50%);width:66px;height:19px;border-radius:12px;background:#1C231F;z-index:2}
-.phone-status{display:flex;justify-content:space-between;padding:10px 18px 0;font-size:.62rem;font-weight:700;color:#1C231F}
-.phone-batt{width:16px;height:8px;border-radius:3px;background:#1C231F;margin-top:2px}
-.phone-head{display:flex;align-items:center;justify-content:space-between;padding:20px 12px 8px;font-size:.82rem}
-.phone-head img{width:26px;height:26px;border-radius:50%;object-fit:cover}
-.phone-head span{width:26px}
+.phone-mock{position:relative;height:348px;margin:0 auto;width:100%;max-width:420px;overflow:hidden;background:#F5F2EC;border:1px solid var(--border);border-radius:20px}
+.phone-frame{position:absolute;left:50%;top:16px;transform:translateX(-50%);width:206px;height:340px;border:6px solid #1C231F;border-bottom:0;border-radius:34px 34px 0 0;background:#EAE7E1;overflow:hidden}
+.phone-island{position:absolute;left:50%;top:8px;transform:translateX(-50%);width:58px;height:16px;border-radius:10px;background:#1C231F;z-index:2}
+.phone-status{display:flex;justify-content:space-between;padding:9px 16px 0;font-size:.6rem;font-weight:700;color:#1C231F}
+.phone-batt{width:15px;height:7px;border-radius:3px;background:#1C231F;margin-top:2px}
+.phone-head{display:flex;align-items:center;justify-content:space-between;padding:16px 12px 6px;font-size:.78rem}
+.phone-head img{width:24px;height:24px;border-radius:50%;object-fit:cover}
+.phone-head span{width:24px}
 .phone-ghost{padding:6px 12px;display:grid;gap:10px}
-.phone-ghost i{display:block;height:74px;border-radius:14px;background:#DEDBD4}
-.fcard{position:absolute;background:#fff;border-radius:14px;box-shadow:0 8px 26px rgba(28,35,31,.14),0 1px 3px rgba(28,35,31,.06);padding:10px 11px;font-size:.66rem;color:var(--ink-secondary)}
-.fc-title{font-weight:700;font-size:.68rem;color:var(--ink);margin-bottom:6px;line-height:1.2}
-.fc-sub{margin-top:5px;font-size:.62rem;color:var(--ink-muted);text-align:center}
-.fc-slider{left:0;top:78px;width:62%}
+.phone-ghost i{display:block;height:70px;border-radius:14px;background:#DDD9D0}
+.fcard{position:absolute;background:#fff;border:1px solid rgba(28,35,31,.06);border-radius:14px;box-shadow:0 8px 22px rgba(28,35,31,.10),0 1px 3px rgba(28,35,31,.05);padding:10px 11px;font-size:.66rem;color:var(--ink-secondary)}
+.fc-title{font-weight:700;font-size:.68rem;color:var(--ink);margin-bottom:5px;line-height:1.2}
+.fc-sub{margin-top:4px;font-size:.61rem;color:var(--ink-muted);text-align:center}
+.fc-slider{left:10px;top:62px;width:54%}
 .fc-tip{position:absolute;top:-9px;transform:translateX(-50%);background:var(--sage);color:#fff;font-weight:700;font-size:.58rem;padding:2px 7px;border-radius:5px;white-space:nowrap;display:none}
-.fc-track{position:relative;height:7px;border-radius:5px;background:#D8E8DF;margin:14px 0 8px}
+.fc-track{position:relative;height:7px;border-radius:5px;background:#E5E7EB;margin:12px 0 8px}
 .fc-fill{height:100%;border-radius:5px;background:var(--sage);width:0}
 .fc-knob{position:absolute;top:50%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:#fff;border:3px solid var(--sage);left:0}
-.fc-row{display:flex;justify-content:space-between;gap:6px}
+.fc-row{display:flex;justify-content:space-between;gap:6px;font-size:.64rem;white-space:nowrap}
 .fc-row b{color:var(--ink)}
-.fc-ring1{left:0;bottom:0;width:48%;text-align:center}
-.fc-ring1 .fc-title{text-align:left}
-.fc-ring2{right:0;top:8px;width:42%;text-align:center}
-.fc-ring2 .fc-title{text-align:left}
-.fc-chart{right:0;bottom:0;width:50%}
-.fc-chip{display:inline-block;background:var(--sage-soft);border-radius:6px;padding:1px 7px;font-size:.58rem;font-weight:700;color:var(--sage);margin-bottom:2px}
+.fc-ring1{left:10px;bottom:12px;width:44%;text-align:center}
+.fc-ring1 .fc-title{text-align:center}
+.fc-ring2{right:10px;top:14px;width:38%;text-align:center;padding:9px 8px}
+.fc-ring2 .fc-title{text-align:center;font-size:.66rem}
+.fc-chart{right:10px;bottom:12px;width:48%}
+.fc-chip{display:inline-block;background:#F3F4F6;border-radius:6px;padding:2px 7px;font-size:.58rem;font-weight:700;color:var(--ink-secondary);margin-bottom:2px}
 .fc-slider .fc-tip{display:block}
 .phone-hint{text-align:center}
 

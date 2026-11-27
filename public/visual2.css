@@ -329,23 +329,80 @@ body.has-pw-topbar .stage{padding-top:calc(72px + env(safe-area-inset-top,0px))}
 .nvd-sub strong{color:#15803D}
 .pw-h{margin-bottom:10px}
 
-/* What you get */
-.wyg{display:flex;flex-direction:column;gap:12px}
+/* What you get (fixed icon centering + neutral surfaces) */
+.wyg{display:flex;flex-direction:column;gap:14px}
 .wyg .phone-mock{margin-top:0}
 .wyg-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
-.wyg-list li{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--border);border-radius:14px;padding:11px 12px}
-.wyg-ico{flex:none;width:38px;height:38px;border-radius:12px;background:#DCFCE7;color:#15803D;display:flex;align-items:center;justify-content:center}
+.wyg-list li{display:flex;gap:13px;align-items:center;background:#fff;border:1px solid var(--border);border-radius:14px;padding:12px 14px;box-shadow:0 1px 2px rgba(28,35,31,.03)}
+.wyg-list .wyg-ico{flex:none;width:40px;height:40px;border-radius:12px;background:#F6F3EC;border:1px solid var(--border);color:var(--ink);display:inline-flex;align-items:center;justify-content:center}
+.wyg-list .wyg-ico svg{display:block;flex:none}
 .wyg-list b{display:block;font-size:.93rem;color:var(--ink);line-height:1.3}
-.wyg-list span{display:block;font-size:.82rem;color:var(--ink-secondary);line-height:1.4}
+.wyg-list .wyg-desc{display:block;font-size:.82rem;color:var(--ink-secondary);line-height:1.4;margin-top:1px}
 
 /* Reviews carousel */
-.tcar-wrap{display:flex;flex-direction:column;gap:10px;min-width:0}
+.tcar-wrap{display:flex;flex-direction:column;gap:12px;min-width:0}
 .tcar{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:2px 2px 6px;scrollbar-width:none;touch-action:pan-x pan-y;overscroll-behavior-x:contain}
 .tcar::-webkit-scrollbar{display:none}
 .tcar-item{flex:0 0 84%;scroll-snap-align:center}
 .tcar-dots{display:flex;justify-content:center;gap:6px}
 .tcar-dots span{width:7px;height:7px;border-radius:50%;background:#D1D5DB;transition:all .2s}
-.tcar-dots span.on{background:#16A34A;width:18px;border-radius:4px}
+.tcar-dots span.on{background:var(--sage);width:18px;border-radius:4px}
 
 /* Final CTA */
 .final-cta{display:flex;flex-direction:column;gap:10px;text-align:center;background:linear-gradient(160deg,#F0FDF4 0%,#FAF7F2 80%);border:1.5px solid #BBF7D0;border-radius:20px;padding:20px 16px}
+
+/* ===== v15: round 5 ===== */
+/* SPIN Hope motivational card on projection */
+.spin-hope-card{display:flex;gap:12px;align-items:flex-start;background:#FFFFFF;border:1px solid var(--border);border-left:4px solid var(--sage);border-radius:16px;padding:14px 15px;box-shadow:0 2px 10px rgba(28,35,31,.04)}
+.spin-hope-ico{flex:none;width:28px;height:28px;border-radius:50%;background:#F3F4F6;color:var(--sage);display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+.spin-hope-card strong{display:block;font-size:.93rem;font-weight:700;color:var(--ink);line-height:1.35}
+.spin-hope-card p{font-size:.84rem;line-height:1.5;color:var(--ink-secondary);margin-top:4px}
+
+/* Building screen: pulsing CTA after 100% */
+.build-cta-wrap{display:flex;flex-direction:column;gap:8px;margin-top:4px;animation:qswap .35s ease}
+.build-cta-wrap[hidden]{display:none !important}
+.btn-pulse{position:relative;background:var(--sage);box-shadow:0 8px 22px rgba(36,62,51,.26);animation:ctaPulse 1.8s ease-in-out infinite}
+@keyframes ctaPulse{
+  0%,100%{box-shadow:0 8px 22px rgba(36,62,51,.24),0 0 0 0 rgba(22,163,74,.42)}
+  50%{box-shadow:0 10px 26px rgba(36,62,51,.30),0 0 0 11px rgba(22,163,74,0)}
+}
+
+/* Paywall spacing & calmer neutral palette (less green fatigue) */
+.pw-screen{gap:26px !important}
+.pw-screen .nvd{box-shadow:0 4px 18px rgba(28,35,31,.06);padding:18px 16px;gap:14px}
+.pw-screen .nvd-stage.goal-stage{background:linear-gradient(180deg,#F5FBF7 0%,#E5F5EB 100%);border-color:#CBEAD7}
+.pw-screen .fc-fill{background:var(--sage)}
+.pw-screen .fc-knob{border-color:var(--sage)}
+.pw-screen .fc-tip{background:var(--sage)}
+.pw-screen .fc-chip{background:#F3F4F6;color:var(--ink-secondary)}
+.pw-screen .recipe-preview-card{border:1px solid var(--border);box-shadow:0 2px 10px rgba(28,35,31,.04)}
+.pw-screen .recipe-unlocked-pill{background:var(--ink);color:#FFFFFF}
+.pw-screen .recipe-toggle-btn{background:#F6F3EC;color:var(--ink);border:1px solid var(--border)}
+
+/* 3-Plan Offer Box & Anchoring */
+.offer-box{border:1.5px solid var(--border-strong);box-shadow:0 8px 26px rgba(28,35,31,.07);gap:15px}
+.offer-sub{font-size:.84rem;color:var(--ink-secondary);line-height:1.45;margin-top:-6px}
+.plan-list{display:flex;flex-direction:column;gap:10px}
+.plan-card{position:relative;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 14px;border-radius:14px;background:#FFFFFF;border:1.5px solid var(--border);text-align:left;transition:border-color .16s ease,background-color .16s ease,box-shadow .16s ease}
+.plan-card:hover{border-color:var(--sage-border)}
+.plan-card.selected{border:2px solid var(--sage);background:#FAFDFB;box-shadow:0 4px 14px rgba(36,62,51,.08)}
+.plan-left{display:flex;align-items:center;gap:10px;min-width:0}
+.plan-radio{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--border-strong);display:inline-flex;align-items:center;justify-content:center;flex:none;color:transparent;background:#fff}
+.plan-card.selected .plan-radio{background:var(--sage);border-color:var(--sage);color:#fff}
+.plan-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.plan-title-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.plan-name{font-size:.96rem;font-weight:700;color:var(--ink)}
+.plan-badge{font-size:.63rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;line-height:1.35}
+.plan-badge.popular{background:var(--terracotta);color:#fff}
+.plan-badge.best{background:var(--sage);color:#fff}
+.plan-billed{font-size:.77rem;color:var(--ink-muted);font-weight:500}
+.plan-right{display:flex;flex-direction:column;align-items:flex-end;gap:1px;flex:none;text-align:right}
+.plan-price-row{display:flex;align-items:baseline;gap:5px}
+.plan-old{font-size:.75rem;color:var(--ink-muted);text-decoration:line-through;font-weight:600}
+.plan-mo{font-size:.98rem;font-weight:700;color:var(--ink);white-space:nowrap}
+.plan-wk{font-size:.72rem;font-weight:600;color:var(--ink-secondary);white-space:nowrap}
+.offer-pending{background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:11px 12px;font-size:.8rem;line-height:1.45;color:#78350F;display:flex;flex-direction:column;gap:8px}
+.offer-pending[hidden]{display:none !important}
+.offer-pending-btn{align-self:flex-start;background:#fff;border:1px solid #F59E0B;color:#92400E;border-radius:999px;padding:6px 12px;font-size:.75rem;font-weight:700}
+.final-offer-wrap{display:flex;flex-direction:column;gap:12px}
+.final-offer-head{text-align:center;display:flex;flex-direction:column;gap:4px}

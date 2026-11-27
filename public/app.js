@@ -25,7 +25,7 @@
     { id: 'projection',     title: '16. 21-Day / 6-Week Curve',       phase: 'Your projection' },
     { id: 'building',       title: '17. Building Your Plan (0 to 100%)', phase: 'Building your plan' },
     { id: 'email',          title: '18. Name + Email',                phase: 'Almost ready' },
-    { id: 'paywall',        title: '19. Paywall ($9.90/mo)',          phase: 'Your 21-day plan' },
+    { id: 'paywall',        title: '19. Paywall (3 plans)',          phase: 'Your 21-day plan' },
     { id: 'thank-you',      title: '20. Thank You + Upsell Bridge',   phase: 'Welcome' },
   ];
 
@@ -62,6 +62,7 @@
     goalLbs: null,
     goalKg: 67,
     email: '',
+    selectedPlan: '3m',
     modalAnswers: { morningRitual: null, groceryList: null },
     recipeOpen: false,
     openFaq: 0,
@@ -910,6 +911,35 @@
   }
 
 
+  function spinHopeCard() {
+    const map = {
+      'A flat, comfortable stomach': {
+        title: 'Your first goal: a flat, comfortable stomach',
+        body: 'When evening cortisol drops and digestion calms down, trapped water and post-meal puffiness are usually the first things to ease. Feeling comfortable after dinner is realistic in 21 days.'
+      },
+      'Clothes that fit again': {
+        title: 'Your first goal: clothes that fit again',
+        body: 'That tight waistband mostly comes from inflammation and water retention around your middle. Warm, savory meals help calm cortisol so your waist softens first.'
+      },
+      'Quiet evenings': {
+        title: 'Your first goal: quiet evenings',
+        body: 'Late-night cravings are rarely about willpower. With enough protein and savory fat at dinner, blood sugar stays steady and the 9 PM pantry pull quiets down.'
+      },
+      'Steady energy': {
+        title: 'Your first goal: steady energy',
+        body: 'The 3 PM slump hits when light meals spike and drop your blood sugar. Savory 5-ingredient meals keep fuel even from morning to night without extra coffee.'
+      }
+    };
+    const m = map[state.spinHope] || {
+      title: 'Your 21-day reset focus',
+      body: 'Calming cortisol and post-meal bloating lets your middle relax first, so steady progress feels natural instead of exhausting.'
+    };
+    return `<div class="spin-hope-card">
+      <span class="spin-hope-ico" aria-hidden="true">${CHECK_SVG}</span>
+      <div><strong>${escapeHtml(m.title)}</strong><p>${escapeHtml(m.body)}</p></div>
+    </div>`;
+  }
+
   // SCREEN 13: Animated SVG Projection Curve (21 Days / 6 Weeks)
   function renderProjection() {
     const unitLabel = state.unit === 'imperial' ? 'lbs' : 'kg';
@@ -921,6 +951,7 @@
 
     stageEl.innerHTML = `
       <section class="screen">
+        ${spinHopeCard()}
         <span class="eyebrow sage">Your projection</span>
         <h2 class="h1">Your <em>21-Day Flat &amp; Calm</em> projection is ready.</h2>
         <p class="lead">Most women feel their waistband loosen in the first week as the bloating calms down. Steady fat loss comes after that.</p>
@@ -989,6 +1020,13 @@
           <div class="builder-step" id="bstep-3"><span>3. 5-ingredient savory swaps</span><span class="b-status">Queued</span></div>
         </div>
 
+        <div class="build-cta-wrap" id="build-cta-wrap" hidden>
+          <button type="button" class="btn-primary btn-pulse" id="btn-building-continue">
+            <span>See my personalized plan</span> ${ARROW_SVG}
+          </button>
+          <p class="small-note text-center">Read what women say below, then tap whenever you’re ready.</p>
+        </div>
+
         <div class="rv-list mt-4">
           <div class="rv-list-head">${ratingStars(18)}<span><strong>4.9</strong> out of 5 from women 45+</span></div>
           ${REVIEWS.slice(0, 3).map(r => reviewCard(r)).join('')}
@@ -1038,10 +1076,12 @@
     }
 
     function setStep(el, cls, label) { el.classList.remove('active'); el.classList.add(cls); el.querySelector('.b-status').textContent = label; }
+    const buildCtaWrap = document.getElementById('build-cta-wrap');
+    const buildContinueBtn = document.getElementById('btn-building-continue');
+    if (buildContinueBtn) buildContinueBtn.addEventListener('click', next);
     function tick() {
       if (SCREENS[state.index].id !== 'building') return;
-      // Fast to 38%, then about 8 s to 100% so the reviews can be read
-      state.builderTimer = setTimeout(tick, pct >= 38 ? 260 : 65);
+      state.builderTimer = setTimeout(tick, pct >= 38 ? 90 : 60);
       if (paused) return;
       pct = Math.min(100, pct + 2);
       pctEl.textContent = `${pct}%`;
@@ -1053,10 +1093,10 @@
       if (pct >= 100) {
         setStep(s3, 'done', 'Ready');
         clearTimeout(state.builderTimer);
-        state.builderTimer = setTimeout(() => { if (SCREENS[state.index].id === 'building') next(); }, 1800);
+        if (buildCtaWrap) buildCtaWrap.hidden = false;
       }
     }
-    state.builderTimer = setTimeout(tick, 65);
+    state.builderTimer = setTimeout(tick, 60);
   }
 
   // SCREEN 18: First name + email (no skip)
@@ -1098,14 +1138,43 @@
     });
   }
 
-  // Stripe checkout. Today: one plan ($9.90/mo).
-  // 3-plan hook: when the 3 Stripe links exist, fill PLANS, render one radio card per plan inside #offer-box,
-  // and pass the selected plan's url to goToStripeCheckout(). Leave PLANS empty to keep the single-plan flow.
+  // Stripe checkout: 3 plans with anchoring.
+  // 1 Month is live; 3 Months and 6 Months stay safely guarded until their Stripe Payment Link URLs are filled below.
   const STRIPE_CHECKOUT_URL = 'https://buy.stripe.com/4gM8wQ9Rl8F59Zica44Vy01';
   const PLANS = [
-    // { id: '1m', label: '1 month', price: '$9.90', url: STRIPE_CHECKOUT_URL },
-    // { id: '3m', label: '3 months', price: '$...', url: 'https://buy.stripe.com/...' },
-    // { id: '6m', label: '6 months', price: '$...', url: 'https://buy.stripe.com/...' },
+    {
+      id: '1m',
+      label: '1 Month',
+      badge: null,
+      badgeCls: '',
+      billed: '$9.90 / month',
+      perMo: '$9.90/mo',
+      perWk: '$2.28/wk',
+      oldMo: null,
+      url: STRIPE_CHECKOUT_URL,
+    },
+    {
+      id: '3m',
+      label: '3 Months',
+      badge: 'Most Popular',
+      badgeCls: 'popular',
+      billed: '$24.99 every 3 months',
+      perMo: '~$8.33/mo',
+      perWk: '~$1.92/wk',
+      oldMo: '$9.90',
+      url: '', // Pending Stripe Payment Link for 3 Months ($24.99 / 3 mos)
+    },
+    {
+      id: '6m',
+      label: '6 Months',
+      badge: 'Best Value',
+      badgeCls: 'best',
+      billed: '$32.99 every 6 months',
+      perMo: '~$5.50/mo',
+      perWk: '~$1.27/wk',
+      oldMo: '$9.90',
+      url: '', // Pending Stripe Payment Link for 6 Months ($32.99 / 6 mos)
+    },
   ];
 
   const WYG_ICON = {
@@ -1122,7 +1191,7 @@
     const name = escapeHtml(state.firstName || '');
     const exclusionsText = state.exclusions.join(', ');
     const faqs = [
-      { q: 'Can I really cancel anytime?', a: 'Yes. It’s $9.90 a month with no contract. Cancel with one email and you won’t be charged again.' },
+      { q: 'Can I really cancel anytime?', a: 'Yes. Every plan is flexible with no long-term lock-in. Cancel with one email and you won’t be charged again.' },
       { q: 'Are the recipes videos or PDFs?', a: 'Short step-by-step videos inside the web app, plus a 1-tap grocery list. Most take under 10 minutes.' },
       { q: 'Will I need special ingredients?', a: 'No. Every meal uses 5 everyday ingredients or fewer from a regular supermarket, without the foods you asked us to skip (' + exclusionsText + ').' },
       { q: 'How does the 30-day guarantee work?', a: 'Try it for 30 days. If your belly doesn’t feel lighter and your evenings calmer, email us and we’ll refund 100%.' },
@@ -1136,8 +1205,60 @@
     ];
     const hope = state.spinHope ? `Your first win: <strong>${escapeHtml(state.spinHope.toLowerCase())}</strong>` : '';
 
+    function offerMarkup(pos) {
+      const boxId = pos === 'bottom' ? 'offer-box-bottom' : 'offer-box';
+      const ctaId = pos === 'bottom' ? 'btn-unlock-cta-bottom' : 'btn-unlock-cta';
+      const pendingId = `offer-pending-${pos}`;
+      return `
+        <div class="offer-box" id="${boxId}">
+          <div class="offer-top-row">
+            <span class="eyebrow sage" style="margin: 0;">${name ? `${name}’s 21-day plan` : 'Your 21-day plan'}</span>
+            <span class="discount-pill">Cancel anytime</span>
+          </div>
+          <p class="offer-sub">Choose your plan. Full access to all 21 days of video recipes and routines.</p>
+          <div class="plan-list" role="radiogroup" aria-label="Choose your plan">
+            ${PLANS.map(p => {
+              const sel = state.selectedPlan === p.id;
+              return `<button type="button" class="plan-card ${sel ? 'selected' : ''}" data-plan="${p.id}" role="radio" aria-checked="${sel}">
+                <div class="plan-left">
+                  <span class="plan-radio" aria-hidden="true">${CHECK_SVG}</span>
+                  <div class="plan-info">
+                    <div class="plan-title-row">
+                      <span class="plan-name">${escapeHtml(p.label)}</span>
+                      ${p.badge ? `<span class="plan-badge ${p.badgeCls}">${escapeHtml(p.badge)}</span>` : ''}
+                    </div>
+                    <span class="plan-billed">${escapeHtml(p.billed)}</span>
+                  </div>
+                </div>
+                <div class="plan-right">
+                  <div class="plan-price-row">
+                    ${p.oldMo ? `<span class="plan-old">${escapeHtml(p.oldMo)}</span>` : ''}
+                    <span class="plan-mo">${escapeHtml(p.perMo)}</span>
+                  </div>
+                  <span class="plan-wk">${escapeHtml(p.perWk)}</span>
+                </div>
+              </button>`;
+            }).join('')}
+          </div>
+          <ul class="shield-list">
+            <li class="shield-item"><span class="shield-icon">${CHECK_SVG}</span><span>Made for women in their ${escapeHtml(state.decade)}, ${escapeHtml(state.stage.toLowerCase())}</span></li>
+            <li class="shield-item"><span class="shield-icon">${CHECK_SVG}</span><span>No surprise charges. Cancel with one email.</span></li>
+            <li class="shield-item"><span class="shield-icon">${CHECK_SVG}</span><span>30-day money-back guarantee</span></li>
+          </ul>
+          <div class="offer-pending" id="${pendingId}" hidden>
+            <span id="${pendingId}-txt"></span>
+            <button type="button" class="offer-pending-btn" data-pick-1m="${pos}">Switch to 1 Month ($9.90/mo)</button>
+          </div>
+          <button type="button" class="btn-primary btn-terracotta" id="${ctaId}">
+            <span>Get my 21-day plan</span> ${ARROW_SVG}
+          </button>
+          <p class="small-note text-center">Works on iPhone, Android and computer</p>
+        </div>
+      `;
+    }
+
     stageEl.innerHTML = `
-      <section class="screen pw-screen" style="gap: 18px;">
+      <section class="screen pw-screen">
         <!-- 1. Now vs Day 21 -->
         ${window.FFV ? FFV.nowVsDay21(state.belly, {
           eyebrow: 'Your plan is ready',
@@ -1146,32 +1267,14 @@
         }) : ''}
 
         <!-- 2. Offer / checkout -->
-        <div class="offer-box" id="offer-box">
-          <div class="offer-top-row">
-            <span class="eyebrow sage" style="margin: 0;">${name ? `${name}’s 21-day plan` : 'Your 21-day plan'}</span>
-            <span class="discount-pill">Cancel anytime</span>
-          </div>
-          <div class="price-row">
-            <span class="price-now">$9.90</span>
-            <span class="price-term">/ month</span>
-          </div>
-          <ul class="shield-list">
-            <li class="shield-item"><span class="shield-icon">${CHECK_SVG}</span><span>Made for women in their ${escapeHtml(state.decade)}, ${escapeHtml(state.stage.toLowerCase())}</span></li>
-            <li class="shield-item"><span class="shield-icon">${CHECK_SVG}</span><span>No surprise charges. Cancel with one email.</span></li>
-            <li class="shield-item"><span class="shield-icon">${CHECK_SVG}</span><span>30-day money-back guarantee</span></li>
-          </ul>
-          <button type="button" class="btn-primary btn-terracotta" id="btn-unlock-cta">
-            <span>Get my 21-day plan</span> ${ARROW_SVG}
-          </button>
-          <p class="small-note text-center">Works on iPhone, Android and computer</p>
-        </div>
+        ${offerMarkup('main')}
 
         <!-- 3. What you get -->
         <div class="wyg">
           <h3 class="h2 pw-h">What you get</h3>
           ${window.FFV ? FFV.phoneMock(phoneArgs('p')) : ''}
           <ul class="wyg-list">
-            ${wyg.map(w => `<li>${wygIco(w.ico)}<div><b>${w.t}</b><span>${w.s}</span></div></li>`).join('')}
+            ${wyg.map(w => `<li>${wygIco(w.ico)}<div><b>${w.t}</b><span class="wyg-desc">${w.s}</span></div></li>`).join('')}
           </ul>
 
           <div class="recipe-preview-card">
@@ -1242,16 +1345,33 @@
           </div>
         </div>
 
-        <!-- 6. Final CTA -->
-        <div class="final-cta">
-          <h3 class="h2">${name ? `${name}, ready` : 'Ready'} to start <em>Day 1?</em></h3>
-          <p class="lead">$9.90 a month. Cancel anytime. 30-day money-back guarantee.</p>
-          <button type="button" class="btn-primary btn-terracotta" id="btn-unlock-cta-bottom">
-            <span>Get my 21-day plan</span> ${ARROW_SVG}
-          </button>
+        <!-- 6. Final Offer Repeat -->
+        <div class="final-offer-wrap">
+          <div class="final-offer-head">
+            <h3 class="h2">${name ? `${name}, ready` : 'Ready'} to start <em>Day 1?</em></h3>
+            <p class="lead">Pick your plan below. Covered by our 30-day money-back guarantee.</p>
+          </div>
+          ${offerMarkup('bottom')}
         </div>
       </section>
     `;
+
+    // Sync plan selection across both top and bottom offer boxes
+    function selectPlan(planId) {
+      state.selectedPlan = planId;
+      stageEl.querySelectorAll('.plan-card').forEach(c => {
+        const active = c.dataset.plan === planId;
+        c.classList.toggle('selected', active);
+        c.setAttribute('aria-checked', String(active));
+      });
+      stageEl.querySelectorAll('.offer-pending').forEach(el => { el.hidden = true; });
+    }
+    stageEl.querySelectorAll('.plan-card').forEach(card => {
+      card.addEventListener('click', () => selectPlan(card.dataset.plan));
+    });
+    stageEl.querySelectorAll('[data-pick-1m]').forEach(btn => {
+      btn.addEventListener('click', () => selectPlan('1m'));
+    });
 
     // Fixed top banner: countdown + CTA only (no price)
     const bar = document.createElement('div');
@@ -1315,7 +1435,17 @@
 
     function goToStripeCheckout(btnPos) {
       if (window.FFT) FFT.checkout(btnPos);
-      const u = new URL(STRIPE_CHECKOUT_URL);
+      const plan = PLANS.find(p => p.id === state.selectedPlan) || PLANS[0];
+      if (!plan || !plan.url) {
+        const box = document.getElementById(`offer-pending-${btnPos}`);
+        const txt = document.getElementById(`offer-pending-${btnPos}-txt`);
+        if (box && txt) {
+          txt.textContent = `The ${plan ? plan.label : 'selected'} checkout link is being finalized. You can start today with the 1 Month plan ($9.90/mo).`;
+          box.hidden = false;
+        }
+        return;
+      }
+      const u = new URL(plan.url);
       u.searchParams.set('locale', 'en');
       if (state.email && state.email.includes('@')) {
         u.searchParams.set('prefilled_email', state.email.trim());
@@ -1333,7 +1463,7 @@
     stageEl.innerHTML = `
       <section class="screen" style="gap: 18px;">
         <div class="success-banner">
-          <span class="eyebrow" style="color: #D8EAE0;">Order confirmed · $9.90/mo</span>
+          <span class="eyebrow" style="color: #D8EAE0;">Order confirmed</span>
           <h1 class="h2">${state.firstName ? escapeHtml(state.firstName) + ', you’re in!' : 'You’re in!'} Your 21-Day Flat &amp; Calm Reset is unlocked.</h1>
           <p>Before you start Day 1, Claire recorded an optional 30-second morning add-on for women who want extra help between meals.</p>
         </div>

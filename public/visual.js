@@ -80,27 +80,27 @@
         <div class="phone-ghost"><i></i><i></i><i></i></div>
       </div>
       <div class="fcard fc-slider">
-        <span class="fc-tip" style="left:${pctPos}%">Current: ${cur} ${unit}</span>
+        <span class="fc-tip" style="left:${pctPos}%">Now: ${cur} ${unit}</span>
         <div class="fc-track"><div class="fc-fill" data-w="${pctPos}"></div><span class="fc-knob" data-l="${pctPos}"></span></div>
-        <div class="fc-row"><span>Starting: <b>${start} ${unit}</b></span><span>Goal: <b>${goal} ${unit}</b></span></div>
+        <div class="fc-row"><span>Start: <b>${start} ${unit}</b></span><span>Goal: <b>${goal} ${unit}</b></span></div>
       </div>
       <div class="fcard fc-ring1">
-        <div class="fc-title">10-Min Cortisol Reset</div>
-        ${ring(70, '#16A34A', '#DCFCE7', 86, '7/10', 'min')}
-        <div class="fc-sub">Evening calm ritual</div>
+        <div class="fc-title">10-Min Evening Calm</div>
+        ${ring(70, '#243E33', '#E5E7EB', 74, '7/10', 'min')}
+        <div class="fc-sub">Cortisol wind-down</div>
       </div>
       <div class="fcard fc-ring2">
-        <div class="fc-title">5-Ingredient Savory Tracker</div>
-        ${ring(60, '#22C55E', '#DCFCE7', 72, '3/5', 'today')}
+        <div class="fc-title">Savory Tracker</div>
+        ${ring(60, '#16A34A', '#E5E7EB', 60, '3/5', 'today')}
       </div>
       <div class="fcard fc-chart">
         <div class="fc-chip">Next 21 days</div>
-        <svg viewBox="0 0 160 70" width="100%" aria-hidden="true">
-          <defs><linearGradient id="fcg${o.uid || 0}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16A34A" stop-opacity=".25"/><stop offset="1" stop-color="#16A34A" stop-opacity="0"/></linearGradient></defs>
-          <path d="M8 14 L58 24 L110 46 L150 54 L150 66 L8 66Z" fill="url(#fcg${o.uid || 0})"/>
-          <path class="fc-line" d="M8 14 L58 24 L110 46 L150 54" fill="none" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="200" stroke-dashoffset="200"/>
-          <circle cx="8" cy="14" r="3.6" fill="#fff" stroke="#DC2626" stroke-width="2"/>
-          <circle cx="150" cy="54" r="3.6" fill="#fff" stroke="#16A34A" stroke-width="2"/>
+        <svg viewBox="0 0 160 66" width="100%" aria-hidden="true">
+          <defs><linearGradient id="fcg${o.uid || 0}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16A34A" stop-opacity=".2"/><stop offset="1" stop-color="#16A34A" stop-opacity="0"/></linearGradient></defs>
+          <path d="M8 14 L58 24 L110 44 L150 52 L150 62 L8 62Z" fill="url(#fcg${o.uid || 0})"/>
+          <path class="fc-line" d="M8 14 L58 24 L110 44 L150 52" fill="none" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="200" stroke-dashoffset="200"/>
+          <circle cx="8" cy="14" r="3.5" fill="#fff" stroke="#DC2626" stroke-width="2"/>
+          <circle cx="150" cy="52" r="3.5" fill="#fff" stroke="#16A34A" stroke-width="2"/>
         </svg>
         <div class="fc-row"><span>Today</span><span><b>Day 21</b></span></div>
       </div>
