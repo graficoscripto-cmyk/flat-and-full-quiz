@@ -18,13 +18,20 @@
     { id: 'kitchen',        title: '9. Practical Kitchen',            phase: 'Your kitchen' },
     { id: 'exclusions',     title: '10. Ingredient Exclusions',       phase: 'Foods to skip' },
     { id: 'height-weight',  title: '11. Height, Weight & BMI',        phase: 'Your starting point' },
-    { id: 'goal-weight',    title: '12. Realistic Goal Weight',       phase: 'Your goal' },
-    { id: 'projection',     title: '13. 21-Day / 6-Week Curve',       phase: 'Your projection' },
-    { id: 'building',       title: '14. Building Your Plan (0 to 100%)', phase: 'Building your plan' },
-    { id: 'email',          title: '15. Email Capture',               phase: 'Almost ready' },
-    { id: 'paywall',        title: '16. Transparent Paywall ($9.90/mo)', phase: 'Your 21-day plan' },
-    { id: 'thank-you',      title: '17. Thank You + Upsell Bridge',   phase: 'Welcome' },
+    { id: 'goal-weight',    title: '12. Goal Weight (empty + live feedback)', phase: 'Your goal' },
+    { id: 'spin-impact',    title: '13. SPIN: Daily impact',          phase: 'Your day' },
+    { id: 'spin-future',    title: '14. SPIN: Next 3 months',         phase: 'Looking ahead' },
+    { id: 'spin-hope',      title: '15. SPIN: First win',             phase: 'Your first win' },
+    { id: 'projection',     title: '16. 21-Day / 6-Week Curve',       phase: 'Your projection' },
+    { id: 'building',       title: '17. Building Your Plan (0 to 100%)', phase: 'Building your plan' },
+    { id: 'email',          title: '18. Name + Email',                phase: 'Almost ready' },
+    { id: 'paywall',        title: '19. Paywall ($9.90/mo)',          phase: 'Your 21-day plan' },
+    { id: 'thank-you',      title: '20. Thank You + Upsell Bridge',   phase: 'Welcome' },
   ];
+
+  const IDX = (id) => SCREENS.findIndex(s => s.id === id);
+  const PAYWALL_IDX = IDX('paywall');
+  const LAST_QUIZ_IDX = IDX('email');
 
   const CHECK_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
   const ARROW_SVG = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>`;
@@ -38,7 +45,11 @@
     belly: 'bloated',
     postMeal: 'Flat in the morning, bloated and tight after I eat',
     foodNoise: 'After dinner watching TV',
-    falseVillain: 'All three',
+    falseVillain: [],
+    spinImpact: '',
+    spinFuture: '',
+    spinHope: '',
+    firstName: '',
     sleep: ['Waking up at 2 or 3 AM wide awake', 'Afternoon crash'],
     kitchen: ['5 ingredients or less', 'Ready in under 10 minutes'],
     exclusions: ['I eat everything'],
@@ -48,7 +59,7 @@
     heightCm: 165,
     weightLbs: 168,
     weightKg: 76,
-    goalLbs: 148,
+    goalLbs: null,
     goalKg: 67,
     email: '',
     modalAnswers: { morningRitual: null, groceryList: null },
@@ -69,7 +80,6 @@
   const progressWrap = document.getElementById('progress-wrap');
   const progressFill = document.getElementById('progress-fill');
   const progressPhase = document.getElementById('progress-phase');
-  const progressStepLabel = document.getElementById('progress-step-label');
   const progressRole = document.getElementById('progress-bar-role');
   const jumpOverlay = document.getElementById('jump-overlay');
   const jumpList = document.getElementById('jump-list');
@@ -104,7 +114,7 @@
   }
 
   function getGoalLbs() {
-    return state.unit === 'imperial' ? Number(state.goalLbs || 148) : Math.round(Number(state.goalKg || 67) * 2.20462);
+    return state.unit === 'imperial' ? Number(state.goalLbs || (state.weightLbs - 20)) : Math.round(Number(state.goalKg || 67) * 2.20462);
   }
 
   function getHeightInches() {
@@ -160,7 +170,7 @@
   function phoneArgs(uid) {
     const unit = state.unit === 'imperial' ? 'lbs' : 'kg';
     const cur = state.unit === 'imperial' ? state.weightLbs : state.weightKg;
-    const goal = state.unit === 'imperial' ? state.goalLbs : state.goalKg;
+    const goal = getGoalLbs();
     const drop = Math.max(4, Math.min(cur - goal, state.unit === 'imperial' ? 18 : 8));
     return { unit, start: cur, goal, current: Math.max(goal, Math.round(cur - drop * 0.45)), uid };
   }
@@ -181,21 +191,24 @@
     }
     const stickyBar = document.getElementById('sticky-paywall-cta');
     if (stickyBar) stickyBar.remove();
+    const pwTop = document.getElementById('pw-topbar');
+    if (pwTop) pwTop.remove();
+    document.body.classList.remove('has-pw-topbar');
     builderModal.hidden = true;
   }
 
   function updateChrome() {
     const idx = state.index;
     const scr = SCREENS[idx];
-    if (topbarEl) topbarEl.hidden = idx >= 15;
+    if (topbarEl) topbarEl.hidden = idx >= PAYWALL_IDX;
 
     btnBack.hidden = idx === 0;
 
-    if (idx === 0 || idx >= 15) {
+    if (idx === 0 || idx >= PAYWALL_IDX) {
       progressWrap.hidden = true;
     } else {
       progressWrap.hidden = false;
-      const pct = Math.round((idx / 14) * 100);
+      const pct = Math.round((idx / LAST_QUIZ_IDX) * 100);
       if (window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         gsap.to(progressFill, { width: `${pct}%`, duration: 0.35, ease: 'power2.out' });
       } else {
@@ -203,7 +216,6 @@
       }
       progressRole.setAttribute('aria-valuenow', String(pct));
       progressPhase.textContent = scr.phase;
-      progressStepLabel.textContent = `${idx} / 14`;
     }
   }
 
@@ -266,6 +278,9 @@
       case 'exclusions':     renderExclusions(); break;
       case 'height-weight':  renderHeightWeight(); break;
       case 'goal-weight':    renderGoalWeight(); break;
+      case 'spin-impact':    renderSpinImpact(); break;
+      case 'spin-future':    renderSpinFuture(); break;
+      case 'spin-hope':      renderSpinHope(); break;
       case 'projection':     renderProjection(); break;
       case 'building':       renderBuilding(); break;
       case 'email':          renderEmail(); break;
@@ -291,7 +306,7 @@
           </div>
         </div>
 
-        ${ratingBar('4.9', '2,400+ women 45+ tried the 21-day recipe reset', 'rv-hero')}
+        ${ratingBar('4.9', '2,400+ women 45+ tried the 21-day recipe reset', 'rv-boxed')}
 
         <div class="q1-head">
           <h1 class="q1-title">Which decade are you in?</h1>
@@ -327,8 +342,7 @@
 
         <div class="trust-micro-row">
           <span class="trust-micro-item">${CHECK_SVG} 2-minute quiz</span>
-          <span class="trust-micro-item">${CHECK_SVG} $9.90/mo, cancel anytime</span>
-          <span class="trust-micro-item">${CHECK_SVG} 1 free recipe</span>
+          <span class="trust-micro-item">${CHECK_SVG} Personalized to your stage</span>
         </div>
       </section>
     `;
@@ -455,18 +469,62 @@
 
   // SCREEN 6: False Villain Myth (Brooke P12)
   function renderFalseVillain() {
-    renderSingleSelect({
-      eyebrow: 'Step 4 · What you’ve tried',
-      title: 'What have you been told to do about your menopause belly?',
-      subtitle: 'Pick the one you’ve tried the longest, or blamed yourself for the most.',
-      stateKey: 'falseVillain',
-      options: [
-        { visual: window.FFV && FFV.oi('shoe'), value: 'More cardio', label: 'More cardio and longer workouts', sub: 'Pushing through even when my joints ache' },
-        { visual: window.FFV && FFV.oi('plate'), value: 'Eating less (1,200 calories)', label: 'Eating less, around 1,200 calories a day', sub: 'Skipped meals, dry salads and always being hungry' },
-        { visual: window.FFV && FFV.oi('lock'), value: 'More willpower', label: 'More willpower and discipline', sub: 'Starting over every Monday after a bad night' },
-        { visual: window.FFV && FFV.oi('layers'), value: 'All three', label: 'Honestly, all three', sub: 'I’ve been told to try harder at everything' },
-      ]
+    const options = [
+      { ico: 'shoe', value: 'More cardio', label: 'More cardio and longer workouts', sub: 'Pushing through even when my joints ache' },
+      { ico: 'plate', value: 'Eating less (1,200 calories)', label: 'Eating less, around 1,200 calories a day', sub: 'Skipped meals, dry salads and always being hungry' },
+      { ico: 'lock', value: 'More willpower', label: 'More willpower and discipline', sub: 'Starting over every Monday after a bad night' },
+    ];
+    const ALL = options.map(o => o.value);
+    if (!Array.isArray(state.falseVillain)) state.falseVillain = [];
+
+    stageEl.innerHTML = `
+      <section class="screen">
+        <span class="eyebrow">Step 4 · What you’ve tried</span>
+        <h2 class="h2">What have you been told to do about your <em>menopause belly?</em></h2>
+        <p class="lead">Pick every one you’ve tried.</p>
+        <div class="options-list">
+          ${options.map(opt => `
+            <button type="button" class="option-card multi has-visual ${state.falseVillain.includes(opt.value) ? 'selected' : ''}" data-val="${escapeHtml(opt.value)}">
+              ${window.FFV ? FFV.oi(opt.ico) : ''}
+              <div class="option-content">
+                <span class="option-label">${escapeHtml(opt.label)}</span>
+                <span class="option-sub">${escapeHtml(opt.sub)}</span>
+              </div>
+              <span class="option-check">${CHECK_SVG}</span>
+            </button>`).join('')}
+          <button type="button" class="option-card all-of-these has-visual" id="btn-all-three">
+            ${window.FFV ? FFV.oi('layers') : ''}
+            <div class="option-content">
+              <span class="option-label">Honestly, all of these</span>
+              <span class="option-sub">I’ve been told to try harder at everything</span>
+            </div>
+            <span class="option-check">${CHECK_SVG}</span>
+          </button>
+        </div>
+        <button type="button" class="btn-primary mt-4" id="btn-continue" ${state.falseVillain.length ? '' : 'disabled'}>
+          <span>Continue</span> ${ARROW_SVG}
+        </button>
+      </section>
+    `;
+    const btn = document.getElementById('btn-continue');
+    const allBtn = document.getElementById('btn-all-three');
+    function sync() {
+      stageEl.querySelectorAll('.option-card[data-val]').forEach(c => c.classList.toggle('selected', state.falseVillain.includes(c.dataset.val)));
+      allBtn.classList.toggle('selected', ALL.every(v => state.falseVillain.includes(v)));
+      btn.disabled = state.falseVillain.length === 0;
+    }
+    stageEl.querySelectorAll('.option-card[data-val]').forEach(card => {
+      card.addEventListener('click', () => {
+        const v = card.dataset.val;
+        state.falseVillain = state.falseVillain.includes(v) ? state.falseVillain.filter(x => x !== v) : state.falseVillain.concat(v);
+        sync();
+      });
     });
+    allBtn.addEventListener('click', () => {
+      state.falseVillain = ALL.every(v => state.falseVillain.includes(v)) ? [] : ALL.slice();
+      sync();
+    });
+    btn.addEventListener('click', () => { if (state.falseVillain.length) next(); });
   }
 
   // SCREEN 7: Dynamic Absolution + Animated Cortisol vs Calm SVG (Brooke P13/P15)
@@ -481,7 +539,7 @@
     stageEl.innerHTML = `
       <section class="screen">
         <span class="eyebrow sage">The Real Reason</span>
-        <h2 class="h1">${headlineMap[state.falseVillain] || headlineMap['All three']}</h2>
+        <h2 class="h1">${(state.falseVillain.length === 1 && headlineMap[state.falseVillain[0]]) || headlineMap['All three']}</h2>
         <p class="lead">After 45, lower estrogen leaves you with less of a buffer against stress. Strict diets and skipped meals push <strong>cortisol</strong> up, and high cortisol tells your middle to hold on to water and belly fat. It also makes evening cravings louder.</p>
 
         <div class="absolution-photo"><img src="/assets/quiz-v2/claire-absolution-v8.webp?v=8" alt="Claire Monroe in her bright home setting" loading="eager" decoding="async" /></div>
@@ -740,76 +798,121 @@
     document.getElementById('btn-continue').addEventListener('click', next);
   }
 
-  // SCREEN 12: Goal Weight (Brooke P37 gentle feedback)
+  // SCREEN 12: Goal Weight (starts empty, feedback appears after she types)
   function renderGoalWeight() {
-    const unitLabel = state.unit === 'imperial' ? 'lbs' : 'kg';
-    const current = state.unit === 'imperial' ? state.weightLbs : state.weightKg;
-    const goalVal = state.unit === 'imperial' ? state.goalLbs : state.goalKg;
+    const current = Number(state.weightLbs) || 168;
+    const inches = getHeightInches();
+    const minHealthy = Math.ceil((18.5 * inches * inches) / 703);
+    const has = Number(state.goalLbs) >= 85;
 
-    function getGoalFeedback(cur, gol) {
-      const diff = Math.max(0, cur - gol);
-      const pct = cur > 0 ? Math.round((diff / cur) * 100) : 0;
+    function feedback(goal) {
+      const diff = current - goal;
+      const lo = Math.max(1, Math.ceil(diff / 2)), hi = Math.max(2, Math.ceil(diff / 1));
+      if (goal < minHealthy) {
+        return { tone: 'warn', title: 'Let’s aim a little higher', body: `For your height, about ${minHealthy} lbs is the low end of a healthy range. We’ll set your plan to get you there safely.` };
+      }
       if (diff <= 0) {
-        return {
-          title: 'Maintenance and a flatter belly',
-          body: 'You’re happy close to your current weight, so we’ll focus on bloating after meals, steady energy and better nights.'
-        };
+        return { tone: 'ok', title: 'Got it. We’ll focus on a flatter, calmer belly', body: 'You’re close to where you want to be, so your plan targets bloating after meals, steady energy and better sleep.' };
       }
-      if (pct > 10) {
-        const firstStage = Math.round(cur * 0.10);
-        return {
-          title: `A big goal (${diff} ${unitLabel}). We’ll get there in stages`,
-          body: `First we calm belly inflammation over 21 days. Then we work toward your first ${firstStage} ${unitLabel} at a steady pace, without crash dieting.`
-        };
+      if (diff <= 15) {
+        return { tone: 'ok', title: `${diff} lbs is very doable`, body: `At a steady 1 to 2 lbs a week, that’s about ${lo} to ${hi} weeks, eating real meals the whole time. No starving required.` };
       }
-      return {
-        title: `That’s a very realistic goal (${diff} ${unitLabel})`,
-        body: 'Savory 5-ingredient meals and a 10-minute daily routine help your body let this go steadily and keep it off.'
-      };
+      if (diff <= Math.round(current * 0.2)) {
+        return { tone: 'ok', title: `${diff} lbs is a realistic goal`, body: `At a steady 1 to 2 lbs a week, that’s about ${lo} to ${hi} weeks. You’ll eat real, savory food the whole way.` };
+      }
+      const first = Math.round(current * 0.1);
+      return { tone: 'ok', title: `${diff} lbs is a big goal, and you can get there in stages`, body: `We’ll start with your first ${first} lbs at a steady 1 to 2 lbs a week, eating real food the whole way.` };
     }
-
-    const fb = getGoalFeedback(current, goalVal);
 
     stageEl.innerHTML = `
       <section class="screen">
         <span class="eyebrow">Step 9 · Your goal</span>
-        <h2 class="h2">Where would you feel <em>most at home</em> in your body?</h2>
-        <p class="lead">Enter the weight where your clothes fit comfortably and you feel light.</p>
+        <h2 class="h2">What’s your <em>goal weight?</em></h2>
+        <p class="lead">Pick the weight where your clothes fit comfortably and you feel light. Today you’re at ${current} lbs.</p>
 
-        <div class="field-group">
-          <label class="field-label" for="inp-goal">Goal weight (${unitLabel})</label>
-          <div class="input-wrap num-wrap"><button type="button" class="step-btn" data-step="inp-goal" data-d="-1" aria-label="Decrease">−</button><input id="inp-goal" type="number" inputmode="numeric" class="input-field" value="${goalVal}" /><span class="input-unit">${unitLabel}</span><button type="button" class="step-btn plus" data-step="inp-goal" data-d="1" aria-label="Increase">+</button></div>
+        <div class="field-group goal-field">
+          <label class="field-label" for="inp-goal">Goal weight (lbs)</label>
+          <div class="input-wrap num-wrap"><button type="button" class="step-btn" data-step="inp-goal" data-d="-1" aria-label="Decrease">−</button><input id="inp-goal" type="number" inputmode="numeric" min="85" max="420" data-base="${current}" placeholder="Type it" class="input-field" value="${has ? state.goalLbs : ''}" /><span class="input-unit">lbs</span><button type="button" class="step-btn plus" data-step="inp-goal" data-d="1" aria-label="Increase">+</button></div>
         </div>
 
-        <div class="insight-card sage-tint" id="goal-fb">
-          <strong style="color: var(--sage); font-size: 0.92rem;" id="goal-fb-title">${escapeHtml(fb.title)}</strong>
-          <p class="small-note" style="color: var(--ink-secondary);" id="goal-fb-body">${escapeHtml(fb.body)}</p>
+        <div class="goal-fb" id="goal-fb" aria-live="polite">
+          <span class="goal-fb-ico" aria-hidden="true">${CHECK_SVG}</span>
+          <div><strong id="goal-fb-title"></strong><p id="goal-fb-body"></p></div>
         </div>
 
-        <button type="button" class="btn-primary mt-4" id="btn-continue">
-          <span>See my 21-day projection</span> ${ARROW_SVG}
+        <button type="button" class="btn-primary mt-4" id="btn-continue" ${has ? '' : 'disabled'}>
+          <span>Continue</span> ${ARROW_SVG}
         </button>
       </section>
     `;
 
     const inp = document.getElementById('inp-goal');
-    inp.addEventListener('input', () => {
-      const v = Number(inp.value) || current;
-      if (state.unit === 'imperial') state.goalLbs = v;
-      else state.goalKg = v;
-      const f = getGoalFeedback(current, v);
+    const box = document.getElementById('goal-fb');
+    const btn = document.getElementById('btn-continue');
+    function update() {
+      const v = Math.round(Number(inp.value));
+      const valid = inp.value !== '' && v >= 85 && v <= 420;
+      state.goalLbs = valid ? v : null;
+      btn.disabled = !valid;
+      if (!valid) { box.classList.remove('show'); return; }
+      const f = feedback(v);
       document.getElementById('goal-fb-title').textContent = f.title;
       document.getElementById('goal-fb-body').textContent = f.body;
-    });
+      box.classList.toggle('warn', f.tone === 'warn');
+      box.classList.add('show');
+    }
+    inp.addEventListener('input', update);
+    if (has) update();
+    btn.addEventListener('click', () => { if (state.goalLbs) next(); });
+  }
 
-    document.getElementById('btn-continue').addEventListener('click', next);
+  // SCREENS 13 to 15: three short questions (problem, implication, need)
+  function renderSpinImpact() {
+    renderSingleSelect({
+      eyebrow: 'Step 10 · Your day',
+      title: 'When the bloating hits, what bothers you <em>most</em> during the day?',
+      stateKey: 'spinImpact',
+      options: [
+        { visual: window.FFV && FFV.oi('belly'), value: 'Tight clothes', label: 'My clothes feel tight', sub: 'I end up changing outfits or hiding my stomach' },
+        { visual: window.FFV && FFV.oi('battery'), value: 'Low energy', label: 'I feel tired and heavy', sub: 'My energy drops and I can’t get things done' },
+        { visual: window.FFV && FFV.oi('waves'), value: 'Diet frustration', label: 'I’m frustrated with diets', sub: 'What used to work stopped working after 45' },
+      ]
+    });
+  }
+
+  function renderSpinFuture() {
+    renderSingleSelect({
+      eyebrow: 'Step 11 · Looking ahead',
+      title: 'If nothing changes in the next <em>3 months</em>, what would bother you most?',
+      stateKey: 'spinFuture',
+      options: [
+        { visual: window.FFV && FFV.oi('belly'), value: 'Still bloated', label: 'Still feeling bloated after meals', sub: 'And still avoiding the clothes I like' },
+        { visual: window.FFV && FFV.oi('tv'), value: 'Still snacking at night', label: 'Still snacking every night', sub: 'And feeling bad about it the next morning' },
+        { visual: window.FFV && FFV.oi('trend'), value: 'More weight', label: 'A few more pounds on the scale', sub: 'It keeps creeping up every year' },
+      ]
+    });
+  }
+
+  function renderSpinHope() {
+    renderSingleSelect({
+      eyebrow: 'Step 12 · Your first win',
+      title: 'With 10-minute recipes that calm the bloat, what would you like to feel <em>first?</em>',
+      subtitle: 'Real food, no cutting out meals.',
+      stateKey: 'spinHope',
+      options: [
+        { visual: window.FFV && FFV.oi('belly'), value: 'A flat, comfortable stomach', label: 'A flat, comfortable stomach', sub: 'Even after lunch and dinner' },
+        { visual: window.FFV && FFV.oi('moon'), value: 'Quiet evenings', label: 'Quiet evenings', sub: 'No more trips to the pantry after dinner' },
+        { visual: window.FFV && FFV.oi('coffee'), value: 'Steady energy', label: 'Steady energy', sub: 'No more 3 PM crash' },
+        { visual: window.FFV && FFV.oi('list'), value: 'Jeans that button easily', label: 'Jeans that button easily', sub: 'And feeling good in them' },
+      ]
+    });
   }
 
   // SCREEN 13: Animated SVG Projection Curve (21 Days / 6 Weeks)
   function renderProjection() {
     const unitLabel = state.unit === 'imperial' ? 'lbs' : 'kg';
     const cur = state.unit === 'imperial' ? state.weightLbs : state.weightKg;
-    const goal = state.unit === 'imperial' ? state.goalLbs : state.goalKg;
+    const goal = getGoalLbs();
     const totalDrop = Math.max(4, Math.min(cur - goal, state.unit === 'imperial' ? 18 : 8));
     const day21Weight = Math.max(goal, Math.round(cur - totalDrop * 0.45));
     const week6Weight = Math.max(goal, Math.round(cur - totalDrop * 0.85));
@@ -836,337 +939,294 @@
     document.getElementById('btn-continue').addEventListener('click', next);
   }
 
+  // Placeholder reviews (illustrative). Swap in real testimonials here: set photo to a local path such as /assets/reviews/name.webp,
+  // and before/after to image paths when you have permission to use them.
   const REVIEWS = [
-    { title: 'My jeans button again', text: 'I used to look six months pregnant after lunch and raid the pantry at 9 PM. Three lunches in, my jeans buttoned easily and my evenings were finally quiet.', name: 'Susan R., 56' },
-    { title: 'Real food, not sad salads', text: 'Eggs, steak, shrimp. Actual meals that take me about ten minutes. I’m not digging through the pantry at 3 PM anymore.', name: 'Linda M., 61' },
-    { title: 'Simple enough that I stuck with it', text: 'Five ingredients is the only reason I kept going. I shop at Aldi and everything is there. The bloating after dinner was the first thing to go.', name: 'Karen T., 49' },
+    { title: 'My jeans button again', text: 'I used to look six months pregnant after lunch and raid the pantry at 9 PM. Three lunches in, my jeans buttoned easily and my evenings were finally quiet.', name: 'Susan R., 56', initials: 'SR', tone: 'a', photo: null, before: null, after: null },
+    { title: 'Real food, not sad salads', text: 'Eggs, steak, shrimp. Actual meals that take me about ten minutes. I’m not digging through the pantry at 3 PM anymore.', name: 'Linda M., 61', initials: 'LM', tone: 'b', photo: null, before: null, after: null },
+    { title: 'Simple enough that I stuck with it', text: 'Five ingredients is the only reason I kept going. I shop at Aldi and everything is there. The bloating after dinner was the first thing to go.', name: 'Karen T., 49', initials: 'KT', tone: 'c', photo: null, before: null, after: null },
+    { title: 'I sleep through the night more', text: 'The evening routine is short and I actually do it. I still wake up sometimes, but not every night at 3 AM like before.', name: 'Debra L., 58', initials: 'DL', tone: 'a', photo: null, before: null, after: null },
+    { title: 'Worth it for the grocery list alone', text: 'I open the list at the store and I’m done in 20 minutes. My husband eats the same meals and doesn’t know they’re “diet” food.', name: 'Patricia W., 64', initials: 'PW', tone: 'b', photo: null, before: null, after: null },
   ];
+  function reviewAvatar(r) {
+    return r.photo
+      ? `<img class="rv-avatar" src="${r.photo}" alt="${escapeHtml(r.name)}" loading="lazy" decoding="async" />`
+      : `<span class="rv-avatar rv-initials tone-${r.tone}" aria-hidden="true">${escapeHtml(r.initials)}</span>`;
+  }
+  function reviewCard(r, extra) {
+    const ba = r.before && r.after
+      ? `<div class="rv-ba"><figure><img src="${r.before}" alt="Before" loading="lazy" /><figcaption>Before</figcaption></figure><figure><img src="${r.after}" alt="After" loading="lazy" /><figcaption>After</figcaption></figure></div>`
+      : '';
+    return `<article class="review-card rv-card ${extra || ''}">
+      ${ba}
+      <div class="rv-card-top">${reviewAvatar(r)}<div class="rv-who"><span class="review-author">${escapeHtml(r.name)}</span>${ratingStars(14)}</div></div>
+      <h4 class="rv-title">${escapeHtml(r.title)}</h4>
+      <p class="review-quote">“${escapeHtml(r.text)}”</p>
+    </article>`;
+  }
 
-  // SCREEN 14: Building Your 21-Day Plan (0-100% + 2 Yes/No Micro-Modals)
+  // SCREEN 17: Building Your 21-Day Plan (circular progress + 2 questions in one modal)
   function renderBuilding() {
+    const R = 54, C = +(2 * Math.PI * R).toFixed(1);
     stageEl.innerHTML = `
       <section class="screen">
         <span class="eyebrow sage">Personalizing your plan</span>
         <h2 class="h2 text-center">Building your <em>21-Day Flat &amp; Calm</em> plan…</h2>
 
-        ${window.FFV ? FFV.phoneMock(phoneArgs('b')) : ''}
-
-        <div class="builder-ring-wrap">
-          <div class="builder-pct" id="builder-pct">0%</div>
-          <div class="builder-bar-track">
-            <div class="builder-bar-fill" id="builder-fill"></div>
-          </div>
+        <div class="build-ring" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="build-ring">
+          <svg viewBox="0 0 132 132" width="132" height="132" aria-hidden="true">
+            <circle cx="66" cy="66" r="${R}" fill="none" stroke="#E7F6EC" stroke-width="10"/>
+            <circle id="build-arc" cx="66" cy="66" r="${R}" fill="none" stroke="#16A34A" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" transform="rotate(-90 66 66)"/>
+          </svg>
+          <span class="build-pct" id="builder-pct">0%</span>
         </div>
 
         <div class="builder-steps">
-          <div class="builder-step active" id="bstep-1">
-            <span>1. Bloating after meals</span>
-            <span class="b-status">Analyzing…</span>
-          </div>
-          <div class="builder-step" id="bstep-2">
-            <span>2. Cortisol and sleep</span>
-            <span class="b-status">Queued</span>
-          </div>
-          <div class="builder-step" id="bstep-3">
-            <span>3. 5-ingredient savory swaps</span>
-            <span class="b-status">Queued</span>
-          </div>
+          <div class="builder-step active" id="bstep-1"><span>1. Bloating after meals</span><span class="b-status">Analyzing…</span></div>
+          <div class="builder-step" id="bstep-2"><span>2. Cortisol and sleep</span><span class="b-status">Queued</span></div>
+          <div class="builder-step" id="bstep-3"><span>3. 5-ingredient savory swaps</span><span class="b-status">Queued</span></div>
         </div>
 
         <div class="rv-list mt-4">
           <div class="rv-list-head">${ratingStars(18)}<span><strong>4.9</strong> out of 5 from women 45+</span></div>
-          ${REVIEWS.map(r => `
-            <article class="review-card rv-card">
-              <div class="rv-card-top">${ratingStars(16)}</div>
-              <h4 class="rv-title">${escapeHtml(r.title)}</h4>
-              <p class="review-quote">“${escapeHtml(r.text)}”</p>
-              <span class="review-author">${escapeHtml(r.name)}</span>
-            </article>`).join('')}
+          ${REVIEWS.slice(0, 3).map(r => reviewCard(r)).join('')}
           <p class="small-note text-center">Illustrative reader feedback. Individual results vary.</p>
         </div>
       </section>
     `;
 
-    let pct = 0;
-    let asked1 = false;
-    let asked2 = false;
-    let paused = false;
-
+    let pct = 0, asked = false, paused = false;
     const pctEl = document.getElementById('builder-pct');
-    const fillEl = document.getElementById('builder-fill');
-    const s1 = document.getElementById('bstep-1');
-    const s2 = document.getElementById('bstep-2');
-    const s3 = document.getElementById('bstep-3');
+    const arc = document.getElementById('build-arc');
+    const ring = document.getElementById('build-ring');
+    const s1 = document.getElementById('bstep-1'), s2 = document.getElementById('bstep-2'), s3 = document.getElementById('bstep-3');
 
-    function openMicroModal(eyebrow, q, sub, key) {
+    const QUESTIONS = [
+      { key: 'morningRitual', q: 'Do you prefer a savory breakfast over sweet smoothies or oatmeal?', sub: 'A savory breakfast keeps your blood sugar steadier, so the 3 PM cravings stay quiet.' },
+      { key: 'groceryList', q: 'Would a 1-tap weekly grocery list save you time?', sub: 'Sorted by aisle for Walmart, Trader Joe’s or Aldi.' },
+    ];
+    function askQuestions(done) {
       paused = true;
-      document.getElementById('modal-eyebrow').textContent = eyebrow;
-      document.getElementById('modal-q-title').textContent = q;
-      document.getElementById('modal-q-sub').textContent = sub;
-      builderModal.hidden = false;
-
-      const btns = builderModal.querySelectorAll('.modal-choice');
-      btns.forEach(btn => {
+      let page = 0;
+      const pager = document.getElementById('modal-pager');
+      function show() {
+        const qq = QUESTIONS[page];
+        document.getElementById('modal-eyebrow').textContent = 'Quick check to fine-tune your plan';
+        document.getElementById('modal-q-title').textContent = qq.q;
+        document.getElementById('modal-q-sub').textContent = qq.sub;
+        pager.querySelectorAll('.pg-dot').forEach((d, i) => d.classList.toggle('on', i <= page));
+        document.getElementById('modal-page').textContent = `${page + 1} of ${QUESTIONS.length}`;
+        const card = builderModal.querySelector('.modal-card');
+        card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap');
+      }
+      builderModal.querySelectorAll('.modal-choice').forEach(btn => {
         const clone = btn.cloneNode(true);
         btn.parentNode.replaceChild(clone, btn);
         clone.addEventListener('click', () => {
-          state.modalAnswers[key] = clone.dataset.choice;
+          state.modalAnswers[QUESTIONS[page].key] = clone.dataset.choice;
+          page += 1;
+          if (page < QUESTIONS.length) { show(); return; }
           builderModal.hidden = true;
           paused = false;
+          done();
         });
       });
+      show();
+      builderModal.hidden = false;
     }
 
+    function setStep(el, cls, label) { el.classList.remove('active'); el.classList.add(cls); el.querySelector('.b-status').textContent = label; }
     function tick() {
       if (SCREENS[state.index].id !== 'building') return;
-      // Fast until the 2nd question, then ~4.5 s from 74% to 100% so the reviews below can be read
-      state.builderTimer = setTimeout(tick, pct >= 74 ? 340 : 65);
+      // Fast to 38%, then about 8 s to 100% so the reviews can be read
+      state.builderTimer = setTimeout(tick, pct >= 38 ? 260 : 65);
       if (paused) return;
-      pct += 2;
-      if (pct > 100) pct = 100;
-
-      if (pctEl) pctEl.textContent = `${pct}%`;
-      if (fillEl) fillEl.style.width = `${pct}%`;
-
-      if (pct >= 34 && s1) {
-        s1.classList.remove('active'); s1.classList.add('done');
-        s1.querySelector('.b-status').textContent = 'Done';
-        s2.classList.add('active');
-        s2.querySelector('.b-status').textContent = 'Analyzing…';
-      }
-      if (pct === 38 && !asked1) {
-        asked1 = true;
-        openMicroModal(
-          'Question 1 of 2',
-          'Do you prefer a savory breakfast over sweet smoothies or oatmeal?',
-          'A savory breakfast keeps your blood sugar steadier, so the 3 PM cravings stay quiet.',
-          'morningRitual'
-        );
-      }
-      if (pct >= 70 && s2) {
-        s2.classList.remove('active'); s2.classList.add('done');
-        s2.querySelector('.b-status').textContent = 'Done';
-        s3.classList.add('active');
-        s3.querySelector('.b-status').textContent = 'Selecting…';
-      }
-      if (pct === 74 && !asked2) {
-        asked2 = true;
-        openMicroModal(
-          'Question 2 of 2',
-          'Would a 1-tap weekly grocery list save you time?',
-          'Sorted by aisle for Walmart, Trader Joe’s or Aldi.',
-          'groceryList'
-        );
-      }
+      pct = Math.min(100, pct + 2);
+      pctEl.textContent = `${pct}%`;
+      arc.setAttribute('stroke-dashoffset', String(C * (1 - pct / 100)));
+      ring.setAttribute('aria-valuenow', String(pct));
+      if (pct === 34) { setStep(s1, 'done', 'Done'); s2.classList.add('active'); s2.querySelector('.b-status').textContent = 'Analyzing…'; }
+      if (pct === 38 && !asked) { asked = true; askQuestions(() => {}); }
+      if (pct === 70) { setStep(s2, 'done', 'Done'); s3.classList.add('active'); s3.querySelector('.b-status').textContent = 'Selecting…'; }
       if (pct >= 100) {
-        s3.classList.remove('active'); s3.classList.add('done');
-        s3.querySelector('.b-status').textContent = 'Ready';
+        setStep(s3, 'done', 'Ready');
         clearTimeout(state.builderTimer);
-        state.builderTimer = setTimeout(() => {
-          if (SCREENS[state.index].id === 'building') next();
-        }, 1200);
+        state.builderTimer = setTimeout(() => { if (SCREENS[state.index].id === 'building') next(); }, 1800);
       }
     }
     state.builderTimer = setTimeout(tick, 65);
   }
 
-  // SCREEN 15: Email Capture
+  // SCREEN 18: First name + email (no skip)
   function renderEmail() {
     stageEl.innerHTML = `
       <section class="screen">
         <span class="eyebrow sage">Plan complete</span>
         <h2 class="h1">Your 21-Day Flat &amp; Calm plan is ready.</h2>
-        <p class="lead">Where should we send your plan and your free recipe?</p>
+        <p class="lead">Where should we send it?</p>
 
-        <div class="editorial-photo email-cafe-frame">
-          <img src="/assets/claire-cafe-v10.webp?v=10" alt="Claire Monroe smiling with her morning coffee" loading="lazy" decoding="async" />
-          <span class="photo-caption">Private · No spam · Unsubscribe anytime</span>
-        </div>
-
-        <form id="email-form" class="screen" style="gap: 12px;" novalidate>
+        <form id="email-form" class="screen email-form" style="gap: 12px;" novalidate>
           <div class="field-group">
-            <label class="field-label" for="inp-email">Your best email</label>
-            <input id="inp-email" type="email" autocomplete="email" placeholder="you@example.com" class="input-field text-input" value="${escapeHtml(state.email)}" required />
+            <label class="field-label" for="inp-name">First name</label>
+            <input id="inp-name" type="text" autocomplete="given-name" autocapitalize="words" placeholder="Your first name" class="input-field text-input" value="${escapeHtml(state.firstName)}" maxlength="30" required />
           </div>
-          <p class="small-note" id="email-error" style="color: var(--terracotta); display: none;">Please enter a valid email, or tap “Skip for now” below.</p>
+          <div class="field-group">
+            <label class="field-label" for="inp-email">Email</label>
+            <input id="inp-email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" class="input-field text-input" value="${escapeHtml(state.email)}" required />
+          </div>
+          <p class="small-note" id="email-error" style="color: var(--terracotta); display: none;"></p>
           <button type="submit" class="btn-primary">
-            <span>See my plan and free recipe</span> ${ARROW_SVG}
+            <span>See my plan</span> ${ARROW_SVG}
           </button>
+          <p class="small-note text-center">Private · No spam · Unsubscribe anytime</p>
         </form>
-
-        <div class="text-center">
-          <button type="button" class="btn-ghost-link" id="btn-skip-email">Skip for now</button>
-        </div>
       </section>
     `;
 
     document.getElementById('email-form').addEventListener('submit', (e) => {
       e.preventDefault();
+      const name = document.getElementById('inp-name').value.trim().split(/\s+/)[0] || '';
       const val = document.getElementById('inp-email').value.trim();
-      if (!val || !val.includes('@') || !val.includes('.')) {
-        document.getElementById('email-error').style.display = 'block';
-        return;
-      }
+      const err = document.getElementById('email-error');
+      if (!name) { err.textContent = 'Please add your first name.'; err.style.display = 'block'; return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) { err.textContent = 'Please enter a valid email.'; err.style.display = 'block'; return; }
+      state.firstName = (name.charAt(0).toUpperCase() + name.slice(1)).slice(0, 30);
       state.email = val; if (window.FFT) FFT.email();
       next();
     });
-
-    document.getElementById('btn-skip-email').addEventListener('click', next);
   }
 
-  // SCREEN 16: Transparent High-Converting Paywall ($9.90/mo)
-  function renderPaywall() {
-    const sleepSummary = state.sleep.length ? state.sleep[0] : 'Waking up at 2 or 3 AM';
-    const kitchenSummary = state.kitchen.length ? state.kitchen[0] : '5 ingredients or less';
-    const exclusionsText = state.exclusions.join(', ');
+  // Stripe checkout. Today: one plan ($9.90/mo).
+  // 3-plan hook: when the 3 Stripe links exist, fill PLANS, render one radio card per plan inside #offer-box,
+  // and pass the selected plan's url to goToStripeCheckout(). Leave PLANS empty to keep the single-plan flow.
+  const STRIPE_CHECKOUT_URL = 'https://buy.stripe.com/4gM8wQ9Rl8F59Zica44Vy01';
+  const PLANS = [
+    // { id: '1m', label: '1 month', price: '$9.90', url: STRIPE_CHECKOUT_URL },
+    // { id: '3m', label: '3 months', price: '$...', url: 'https://buy.stripe.com/...' },
+    // { id: '6m', label: '6 months', price: '$...', url: 'https://buy.stripe.com/...' },
+  ];
 
+  const WYG_ICON = {
+    video: '<path d="M4 6h11a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z"/><path d="M16 10l5-3v10l-5-3"/>',
+    five: '<circle cx="12" cy="12" r="9"/><path d="M14.5 8h-4l-.5 4h2.5a2 2 0 0 1 0 4H10"/>',
+    cart: '<path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>',
+    moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+    heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+  };
+  const wygIco = (k) => `<span class="wyg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${WYG_ICON[k]}</svg></span>`;
+
+  // SCREEN 19: Paywall
+  function renderPaywall() {
+    const name = escapeHtml(state.firstName || '');
+    const exclusionsText = state.exclusions.join(', ');
     const faqs = [
-      {
-        q: 'How does the $9.90/month membership work? Can I really cancel anytime?',
-        a: 'You pay $9.90 a month for full access to the 21-Day Flat & Calm Reset web app. There are no hidden $38.95 charges or contracts, and you can cancel anytime with one email.'
-      },
-      {
-        q: 'Are the recipes PDFs or videos?',
-        a: 'Every recipe has a short step-by-step video inside the web app on your phone, plus a 1-tap grocery checklist, so you can cook in under 10 minutes.'
-      },
-      {
-        q: 'I hate complicated cooking. Will I need to shop at a health food store?',
-        a: 'No. Every meal uses 5 everyday ingredients or fewer from Walmart, Trader Joe’s, Aldi or your regular supermarket, and we leave out what you asked us to skip (' + exclusionsText + ').'
-      },
-      {
-        q: 'How does the 30-day guarantee work?',
-        a: 'Try the recipes and the 10-minute daily routine for 30 days. If your belly doesn’t feel lighter and your evenings calmer, email us and we’ll refund 100%. You don’t have to explain or send screenshots.'
-      }
+      { q: 'Can I really cancel anytime?', a: 'Yes. It’s $9.90 a month with no contract. Cancel with one email and you won’t be charged again.' },
+      { q: 'Are the recipes videos or PDFs?', a: 'Short step-by-step videos inside the web app, plus a 1-tap grocery list. Most take under 10 minutes.' },
+      { q: 'Will I need special ingredients?', a: 'No. Every meal uses 5 everyday ingredients or fewer from a regular supermarket, without the foods you asked us to skip (' + exclusionsText + ').' },
+      { q: 'How does the 30-day guarantee work?', a: 'Try it for 30 days. If your belly doesn’t feel lighter and your evenings calmer, email us and we’ll refund 100%.' },
     ];
+    const wyg = [
+      { ico: 'video', t: '21 days of video recipes', s: 'Cook along in about 10 minutes, start to finish' },
+      { ico: 'five', t: '5 ingredients or fewer', s: 'All from Walmart, Aldi or Trader Joe’s' },
+      { ico: 'cart', t: '1-tap grocery list', s: 'Your whole week, sorted by aisle' },
+      { ico: 'moon', t: '10-minute evening routine', s: 'Helps quiet the late-night cravings' },
+      { ico: 'heart', t: 'Feel good getting dressed', s: 'Less bloating after meals, more confidence in your clothes' },
+    ];
+    const hope = state.spinHope ? `Your first win: <strong>${escapeHtml(state.spinHope.toLowerCase())}</strong>` : '';
 
     stageEl.innerHTML = `
-      <section class="screen" style="gap: 18px;">
-        <!-- Discreet Offer Timer -->
-        <div class="timer-banner">
-          <span class="timer-banner-left"><span class="timer-dot" aria-hidden="true"></span><span>$9.90/mo launch price saved for you</span></span>
-          <span class="timer-clock" id="offer-clock">14:52</span>
-        </div>
+      <section class="screen pw-screen" style="gap: 18px;">
+        <!-- 1. Now vs Day 21 -->
+        ${window.FFV ? FFV.nowVsDay21(state.belly, {
+          eyebrow: 'Your plan is ready',
+          title: name ? `${name}, here’s your Day 21 goal` : 'Here’s your Day 21 goal',
+          sub: hope
+        }) : ''}
 
-        <!-- Header -->
-        ${FFV.paywallHero({ decade: escapeHtml(state.decade), stage: escapeHtml(state.stage), kitchen: escapeHtml(kitchenSummary) })}
-
-        ${ratingBar('4.9', '2,400+ women 45+ tried the 21-day recipe reset')}
-
-        ${window.FFV ? FFV.nowVsDay21(state.belly) : ''}
-
-        <!-- Pricing box right below Now vs Day 21 for quick mobile access -->
+        <!-- 2. Offer / checkout -->
         <div class="offer-box" id="offer-box">
           <div class="offer-top-row">
-            <span class="eyebrow sage" style="margin: 0;">Full 21-day web app</span>
-            <span class="discount-pill">Cancel Anytime</span>
+            <span class="eyebrow sage" style="margin: 0;">${name ? `${name}’s 21-day plan` : 'Your 21-day plan'}</span>
+            <span class="discount-pill">Cancel anytime</span>
           </div>
-
           <div class="price-row">
             <span class="price-now">$9.90</span>
             <span class="price-term">/ month</span>
           </div>
-
           <ul class="shield-list">
-            <li class="shield-item">
-              <span class="shield-icon">${CHECK_SVG}</span>
-              <span><strong>$9.90 a month, cancel anytime.</strong> No surprise $38.95 charges.</span>
-            </li>
-            <li class="shield-item">
-              <span class="shield-icon">${CHECK_SVG}</span>
-              <span><strong>Step-by-step video recipes</strong> you can open right away</span>
-            </li>
-            <li class="shield-item">
-              <span class="shield-icon">${CHECK_SVG}</span>
-              <span><strong>21-day menu and 1-tap grocery list</strong> (filtered for: ${escapeHtml(exclusionsText)})</span>
-            </li>
-            <li class="shield-item">
-              <span class="shield-icon">${CHECK_SVG}</span>
-              <span><strong>30-day money-back guarantee.</strong> If you don’t love how your belly feels, you pay nothing.</span>
-            </li>
+            <li class="shield-item"><span class="shield-icon">${CHECK_SVG}</span><span>Made for women in their ${escapeHtml(state.decade)}, ${escapeHtml(state.stage.toLowerCase())}</span></li>
+            <li class="shield-item"><span class="shield-icon">${CHECK_SVG}</span><span>No surprise charges. Cancel with one email.</span></li>
+            <li class="shield-item"><span class="shield-icon">${CHECK_SVG}</span><span>30-day money-back guarantee</span></li>
+          </ul>
+          <button type="button" class="btn-primary btn-terracotta" id="btn-unlock-cta">
+            <span>Get my 21-day plan</span> ${ARROW_SVG}
+          </button>
+          <p class="small-note text-center">Works on iPhone, Android and computer</p>
+        </div>
+
+        <!-- 3. What you get -->
+        <div class="wyg">
+          <h3 class="h2 pw-h">What you get</h3>
+          ${window.FFV ? FFV.phoneMock(phoneArgs('p')) : ''}
+          <ul class="wyg-list">
+            ${wyg.map(w => `<li>${wygIco(w.ico)}<div><b>${w.t}</b><span>${w.s}</span></div></li>`).join('')}
           </ul>
 
-          <button type="button" class="btn-primary btn-terracotta" id="btn-unlock-cta">
-            <span>Unlock my 21-day plan · $9.90/mo</span>
-          </button>
-
-          <p class="small-note text-center">Works on iPhone, Android and computer · Cancel anytime in 1 click</p>
-        </div>
-
-        <!-- Personalized Before vs After 21 Days -->
-        <div class="ba-grid">
-          <div class="ba-col">
-            <span class="ba-tag">Today (your answers)</span>
-            <ul class="ba-list">
-              <li>• ${escapeHtml(state.postMeal)}</li>
-              <li>• Food noise: ${escapeHtml(state.foodNoise)}</li>
-              <li>• Nights: ${escapeHtml(sleepSummary)}</li>
-              <li>• Tried: ${escapeHtml(state.falseVillain)}</li>
-            </ul>
-          </div>
-          <div class="ba-col after">
-            <span class="ba-tag">After 21 days</span>
-            <ul class="ba-list">
-              <li>✓ Flat, comfortable belly after meals</li>
-              <li>✓ Quiet evenings without fighting cravings</li>
-              <li>✓ Deeper sleep and steadier 3 PM energy</li>
-              <li>✓ 5-ingredient meals in 10 minutes or less</li>
-            </ul>
-          </div>
-        </div>
-
-        ${window.FFV ? FFV.phoneMock(phoneArgs('p')) : ''}
-
-        <!-- Free recipe preview -->
-        <div class="recipe-preview-card">
-          <div class="recipe-preview-top">
-            <img src="/assets/recipe-shrimp-bowl-v8.webp?v=9" alt="5-Minute Lemon Herb Shrimp and Avocado Flat-Belly Bowl" loading="lazy" decoding="async" />
-            <span class="recipe-unlocked-pill">Free preview recipe #1</span>
-          </div>
-          <div class="recipe-preview-body">
-            <span class="eyebrow sage">Try it before you pay</span>
-            <h3 class="h2" style="font-size: 1.2rem;">5-Minute Lemon Herb Shrimp &amp; Avocado Bowl</h3>
-            <div class="recipe-macros">
-              <span class="macro-chip">34g protein</span>
-              <span class="macro-chip">5 ingredients</span>
-              <span class="macro-chip">Ready in 7 min</span>
-              <span class="macro-chip">Easy on bloating</span>
+          <div class="recipe-preview-card">
+            <div class="recipe-preview-top">
+              <img src="/assets/recipe-shrimp-bowl-v8.webp?v=9" alt="5-minute lemon herb shrimp and avocado bowl" loading="lazy" decoding="async" />
+              <span class="recipe-unlocked-pill">Free preview recipe #1</span>
             </div>
-            <button type="button" class="recipe-toggle-btn" id="btn-recipe-toggle" aria-expanded="${state.recipeOpen}">
-              <span>${state.recipeOpen ? 'Hide ingredients and steps' : 'See ingredients and steps'}</span>
-              <span>${state.recipeOpen ? '−' : '+'}</span>
-            </button>
-            <div class="recipe-details" id="recipe-details" ${state.recipeOpen ? '' : 'hidden'}>
-              <div>
-                <strong>5 ingredients from any supermarket:</strong>
-                <ul>
-                  <li>6 oz peeled wild shrimp (or rotisserie chicken if you skip shellfish)</li>
-                  <li>1/2 ripe avocado, sliced</li>
-                  <li>2 cups baby cucumber and arugula</li>
-                  <li>1 tbsp extra virgin olive oil and a squeeze of lemon</li>
-                  <li>A pinch of sea salt with fresh dill or dried oregano</li>
-                </ul>
+            <div class="recipe-preview-body">
+              <span class="eyebrow sage">Try it before you pay</span>
+              <h3 class="h2" style="font-size: 1.15rem;">5-Minute Lemon Herb Shrimp &amp; Avocado Bowl</h3>
+              <div class="recipe-macros">
+                <span class="macro-chip">34g protein</span>
+                <span class="macro-chip">5 ingredients</span>
+                <span class="macro-chip">Ready in 7 min</span>
               </div>
-              <div>
-                <strong>3 steps, under 7 minutes:</strong>
-                <ol>
-                  <li>Warm the olive oil in a skillet over medium heat. Sear the shrimp 2 minutes per side with the salt and herbs.</li>
-                  <li>Layer the arugula, cucumber and avocado in a shallow bowl. This kind of gentle fiber is easy on bloating.</li>
-                  <li>Top with the warm shrimp and lemon juice. Eat slowly. 34g of savory protein keeps afternoon food noise quiet for about 4 hours.</li>
-                </ol>
+              <button type="button" class="recipe-toggle-btn" id="btn-recipe-toggle" aria-expanded="${state.recipeOpen}">
+                <span>${state.recipeOpen ? 'Hide ingredients and steps' : 'See ingredients and steps'}</span>
+                <span>${state.recipeOpen ? '−' : '+'}</span>
+              </button>
+              <div class="recipe-details" id="recipe-details" ${state.recipeOpen ? '' : 'hidden'}>
+                <div>
+                  <strong>5 ingredients from any supermarket:</strong>
+                  <ul>
+                    <li>6 oz peeled wild shrimp (or rotisserie chicken if you skip shellfish)</li>
+                    <li>1/2 ripe avocado, sliced</li>
+                    <li>2 cups baby cucumber and arugula</li>
+                    <li>1 tbsp extra virgin olive oil and a squeeze of lemon</li>
+                    <li>A pinch of sea salt with fresh dill or dried oregano</li>
+                  </ul>
+                </div>
+                <div>
+                  <strong>3 steps, under 7 minutes:</strong>
+                  <ol>
+                    <li>Warm the olive oil in a skillet over medium heat. Sear the shrimp 2 minutes per side with the salt and herbs.</li>
+                    <li>Layer the arugula, cucumber and avocado in a shallow bowl.</li>
+                    <li>Top with the warm shrimp and lemon juice. Eat slowly.</li>
+                  </ol>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Compare cards -->
-        <div>
-          <h3 class="h2" style="font-size: 1.25rem; margin-bottom: 12px;">Why women 45+ switch to Flat &amp; Full</h3>
-          ${FFV.compareCards()}
+        <!-- 4. Reviews carousel -->
+        <div class="tcar-wrap">
+          <h3 class="h2 pw-h">What women are saying</h3>
+          ${ratingBar('4.9', '2,400+ women 45+ tried the 21-day recipe reset', 'rv-boxed')}
+          <div class="tcar" id="tcar" tabindex="0" aria-label="Reviews">
+            ${REVIEWS.map(r => reviewCard(r, 'tcar-item')).join('')}
+          </div>
+          <div class="tcar-dots" id="tcar-dots">${REVIEWS.map((_, i) => `<span class="${i === 0 ? 'on' : ''}"></span>`).join('')}</div>
+          <p class="small-note text-center">Illustrative reader feedback. Individual results vary.</p>
         </div>
 
-        <!-- FAQ Accordion -->
+        <!-- 5. FAQ -->
         <div>
-          <h3 class="h2" style="font-size: 1.15rem; margin-bottom: 10px;">Common questions</h3>
+          <h3 class="h2 pw-h">Questions</h3>
           <div class="faq-list">
             ${faqs.map((f, i) => `
               <div class="faq-item">
@@ -1180,12 +1240,30 @@
           </div>
         </div>
 
-        <!-- Bottom Repeat CTA -->
-        <button type="button" class="btn-primary btn-terracotta" id="btn-unlock-cta-bottom">
-          <span>Unlock my 21-day plan · $9.90/mo</span> ${ARROW_SVG}
-        </button>
+        <!-- 6. Final CTA -->
+        <div class="final-cta">
+          <h3 class="h2">${name ? `${name}, ready` : 'Ready'} to start <em>Day 1?</em></h3>
+          <p class="lead">$9.90 a month. Cancel anytime. 30-day money-back guarantee.</p>
+          <button type="button" class="btn-primary btn-terracotta" id="btn-unlock-cta-bottom">
+            <span>Get my 21-day plan</span> ${ARROW_SVG}
+          </button>
+        </div>
       </section>
     `;
+
+    // Fixed top banner: countdown + CTA only (no price)
+    const bar = document.createElement('div');
+    bar.id = 'pw-topbar';
+    bar.className = 'pw-topbar';
+    bar.innerHTML = `<div class="pw-topbar-inner"><div class="pw-timer"><small>Your plan is reserved for</small><b id="offer-clock">14:52</b></div><button type="button" class="pw-topbar-cta" id="btn-topbar-cta">Get my plan</button></div>`;
+    document.body.appendChild(bar);
+    document.body.classList.add('has-pw-topbar');
+    document.getElementById('btn-topbar-cta').addEventListener('click', () => {
+      if (window.FFT) FFT.checkout('topbar');
+      const box = document.getElementById('offer-box');
+      const y = box.getBoundingClientRect().top + window.scrollY - 76;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    });
 
     // Recipe toggle
     document.getElementById('btn-recipe-toggle').addEventListener('click', () => {
@@ -1212,19 +1290,27 @@
       });
     });
 
-    // Countdown timer
+    // Carousel dots
+    const car = document.getElementById('tcar');
+    const dots = document.querySelectorAll('#tcar-dots span');
+    car.addEventListener('scroll', () => {
+      const items = car.querySelectorAll('.tcar-item');
+      const w = items[0] ? items[0].getBoundingClientRect().width + 12 : 1;
+      const i = Math.min(items.length - 1, Math.round(car.scrollLeft / w));
+      dots.forEach((d, k) => d.classList.toggle('on', k === i));
+    }, { passive: true });
+
+    // Countdown
     const clockEl = document.getElementById('offer-clock');
     function tickClock() {
       if (state.timerSeconds > 0) state.timerSeconds -= 1;
       const m = String(Math.floor(state.timerSeconds / 60)).padStart(2, '0');
-      const s = String(state.timerSeconds % 60).padStart(2, '0');
-      if (clockEl) clockEl.textContent = `${m}:${s}`;
+      const sec = String(state.timerSeconds % 60).padStart(2, '0');
+      if (clockEl) clockEl.textContent = `${m}:${sec}`;
     }
     tickClock();
     state.timerInterval = setInterval(tickClock, 1000);
 
-    // Unlock CTA -> Live Stripe Checkout (Flat & Full $9.90/mo)
-    const STRIPE_CHECKOUT_URL = 'https://buy.stripe.com/4gM8wQ9Rl8F59Zica44Vy01';
     function goToStripeCheckout(btnPos) {
       if (window.FFT) FFT.checkout(btnPos);
       const u = new URL(STRIPE_CHECKOUT_URL);
@@ -1246,7 +1332,7 @@
       <section class="screen" style="gap: 18px;">
         <div class="success-banner">
           <span class="eyebrow" style="color: #D8EAE0;">Order confirmed · $9.90/mo</span>
-          <h1 class="h2">You’re in! Your 21-Day Flat &amp; Calm Reset is unlocked.</h1>
+          <h1 class="h2">${state.firstName ? escapeHtml(state.firstName) + ', you’re in!' : 'You’re in!'} Your 21-Day Flat &amp; Calm Reset is unlocked.</h1>
           <p>Before you start Day 1, Claire recorded an optional 30-second morning add-on for women who want extra help between meals.</p>
         </div>
 
@@ -1326,7 +1412,8 @@
   jumpOverlay.querySelectorAll('.jump-pill').forEach(pill => {
     pill.addEventListener('click', () => {
       jumpOverlay.hidden = true;
-      goTo(Number(pill.dataset.jump));
+      const j = pill.dataset.jump;
+      goTo(/^\d+$/.test(j) ? Number(j) : IDX(j));
     });
   });
 
@@ -1337,7 +1424,8 @@
     if (!i) return;
     const min = i.min !== '' ? Number(i.min) : -Infinity;
     const max = i.max !== '' ? Number(i.max) : Infinity;
-    const v = Math.max(min, Math.min(max, (Number(i.value) || 0) + Number(b.dataset.d)));
+    const base = i.value === '' ? Number(i.dataset.base || 0) : Number(i.value);
+    const v = Math.max(min, Math.min(max, base + Number(b.dataset.d)));
     i.value = v;
     i.dispatchEvent(new Event('input', { bubbles: true }));
   });

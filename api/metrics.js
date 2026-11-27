@@ -9,7 +9,7 @@ const RANGES = {
   '7d': [`(${DAY} - interval '6 day') at time zone '${TZ}'`, 'now()'],
   all: [`timestamptz '2000-01-01'`, 'now()']
 };
-const SCREENS = ['hero', 'decade-welcome', 'stage', 'post-meal', 'food-noise', 'false-villain', 'absolution', 'sleep-cortisol', 'kitchen', 'exclusions', 'height-weight', 'goal-weight', 'projection', 'building', 'email', 'paywall'];
+const SCREENS = ['hero', 'decade-welcome', 'stage', 'post-meal', 'food-noise', 'false-villain', 'absolution', 'sleep-cortisol', 'kitchen', 'exclusions', 'height-weight', 'goal-weight', 'spin-impact', 'spin-future', 'spin-hope', 'projection', 'building', 'email', 'paywall'];
 const same = (a, b) => { const x = crypto.createHash('sha256').update(String(a)).digest(), y = crypto.createHash('sha256').update(String(b)).digest(); return crypto.timingSafeEqual(x, y); };
 
 module.exports = async (req, res) => {

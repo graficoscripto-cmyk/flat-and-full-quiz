@@ -23,7 +23,7 @@
 
   const ANSWERS = {
     hero: (s) => s.decade, stage: (s) => s.stage, 'post-meal': (s) => s.postMeal, 'food-noise': (s) => s.foodNoise,
-    'false-villain': (s) => s.falseVillain, 'sleep-cortisol': (s) => (s.sleep || []).join(' | '), kitchen: (s) => (s.kitchen || []).join(' | '),
+    'false-villain': (s) => [].concat(s.falseVillain || []).join(' | '), 'spin-impact': (s) => s.spinImpact, 'spin-future': (s) => s.spinFuture, 'spin-hope': (s) => s.spinHope, 'sleep-cortisol': (s) => (s.sleep || []).join(' | '), kitchen: (s) => (s.kitchen || []).join(' | '),
     exclusions: (s) => (s.exclusions || []).join(' | '), 'height-weight': () => 'filled', 'goal-weight': () => 'filled'
   };
 

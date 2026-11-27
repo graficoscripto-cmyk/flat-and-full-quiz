@@ -138,14 +138,15 @@
   };
 
   /* ---------- Now vs Day 21 with transparent torso silhouettes inside soft stage cards + thick animated bars ---------- */
-  F.nowVsDay21 = function (key) {
+  F.nowVsDay21 = function (key, o) {
+    o = o || {};
     const bars = [
       { l: 'Cortisol', a: 'High', b: 'Calm', w: 84 },
       { l: 'Post-meal bloat', a: 'Severe', b: 'Flat', w: 80 },
       { l: 'Energy', a: '3 PM crash', b: 'Steady', w: 76 }
     ];
     return `<div class="nvd">
-      <div class="nvd-head"><span class="eyebrow sage" style="margin:0">Now vs. Day 21 goal</span></div>
+      <div class="nvd-head">${o.title ? `<span class="eyebrow sage" style="margin:0">${o.eyebrow || 'Now vs. Day 21 goal'}</span><h2 class="nvd-title">${o.title}</h2>${o.sub ? `<p class="nvd-sub">${o.sub}</p>` : ''}` : '<span class="eyebrow sage" style="margin:0">Now vs. Day 21 goal</span>'}</div>
       <div class="nvd-pair">
         <figure class="nvd-stage now-stage">
           <span class="nvd-tag now-tag">Now</span>

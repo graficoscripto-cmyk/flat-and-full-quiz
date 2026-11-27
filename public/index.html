@@ -26,14 +26,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/styles.css?v=12" />
-  <link rel="stylesheet" href="/visual.css?v=12" />
-  <link rel="stylesheet" href="/visual2.css?v=12" />
+  <link rel="stylesheet" href="/styles.css?v=13" />
+  <link rel="stylesheet" href="/visual.css?v=13" />
+  <link rel="stylesheet" href="/visual2.css?v=13" />
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script defer src="/visual.js?v=12"></script>
-  <script defer src="/visual2.js?v=12"></script>
-  <script defer src="/track.js?v=1"></script>
-  <script defer src="/app.js?v=14"></script>
+  <script defer src="/visual.js?v=13"></script>
+  <script defer src="/visual2.js?v=13"></script>
+  <script defer src="/track.js?v=2"></script>
+  <script defer src="/app.js?v=15"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -65,8 +65,7 @@
         </div>
         <div class="progress-meta">
           <span id="progress-phase">Your reset profile</span>
-          <span id="progress-step-label">1 / 15</span>
-        </div>
+                  </div>
       </div>
     </header>
 
@@ -89,9 +88,9 @@
         </button>
       </div>
       <div class="jump-quick-row">
-        <button type="button" class="jump-pill" data-jump="15">Paywall ($9.90/mo)</button>
-        <button type="button" class="jump-pill" data-jump="16">Thank You + Upsell</button>
-        <button type="button" class="jump-pill" data-jump="13">Plan Builder</button>
+        <button type="button" class="jump-pill" data-jump="paywall">Paywall ($9.90/mo)</button>
+        <button type="button" class="jump-pill" data-jump="thank-you">Thank You + Upsell</button>
+        <button type="button" class="jump-pill" data-jump="building">Plan Builder</button>
         <button type="button" class="jump-pill" data-jump="0">Reset to Start</button>
       </div>
       <div class="jump-list" id="jump-list"></div>
@@ -108,6 +107,7 @@
         <button type="button" class="btn-outline modal-choice" data-choice="no">No</button>
         <button type="button" class="btn-primary modal-choice" data-choice="yes">Yes</button>
       </div>
+      <div class="modal-pager" id="modal-pager"><span class="pg-dot on"></span><span class="pg-dot"></span><small id="modal-page">1 of 2</small></div>
     </div>
   </div>
 </body>
