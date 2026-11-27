@@ -1,4 +1,4 @@
-/* Flat & Full — visual v8: Real Emojis (Brooke Burke style), Full Transparent Body Silhouettes, 14 Unique Meals, Compare Cards. */
+/* Flat & Full: visual v8. Real Emojis (Brooke Burke style), Full Transparent Body Silhouettes, 14 Unique Meals, Compare Cards. */
 (function () {
   const F = window.FFV;
   if (!F) return;
@@ -36,7 +36,7 @@
     spicy:     '🌶️'
   };
   const CHIP_KEY = {
-    'None — I eat everything': 'none',
+    'I eat everything': 'none',
     Dairy: 'dairy',
     Shellfish: 'shellfish',
     Eggs: 'eggs',
@@ -65,9 +65,9 @@
   /* ---------- Full-torso transparent silhouettes (100% alpha RGBA, zero square box, rising from card bottom) ---------- */
   const SIL = {
     bloated:  { file: 'sil-bloated-now-v10.webp',  label: 'Bloated after meals' },
-    cortisol: { file: 'sil-cortisol-now-v10.webp', label: 'Heavy & sluggish' },
+    cortisol: { file: 'sil-cortisol-now-v10.webp', label: 'Heavy and sluggish' },
     curvy:    { file: 'sil-curvy-now-v10.webp',    label: 'Soft midsection' },
-    flat:     { file: 'sil-flat-goal-v10.webp',    label: 'Flat & calm goal' }
+    flat:     { file: 'sil-flat-goal-v10.webp',    label: 'Flat and calm goal' }
   };
   F.bellyThumb = function (key, tone, cls) {
     const m = SIL[key] || SIL.bloated;
@@ -77,7 +77,7 @@
   /* ---------- Restrictive vs Flat & Calm curve chart ---------- */
   F.curveCompare = function () {
     return `<div class="diagram-box curve-box">
-      <div class="diagram-title">How Your Body Shifts in 21 Days</div>
+      <div class="diagram-title">How your body changes over 21 days</div>
       <svg viewBox="0 0 360 236" width="100%" role="img" aria-label="Restrictive 1,200-calorie diets rebound with cortisol, while the Flat and Calm savory reset steadily descends over 21 days">
         <defs>
           <linearGradient id="cv2g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4A3E" stop-opacity=".28"/><stop offset="1" stop-color="#2E4A3E" stop-opacity="0"/></linearGradient>
@@ -89,7 +89,7 @@
           <line x1="36" y1="206" x2="340" y2="206" stroke="#D3C8B8"/><line x1="36" y1="40" x2="36" y2="206" stroke="#D3C8B8"/>
         </g>
         <g stroke="#ECE6DD" stroke-dasharray="3 4"><line x1="126" y1="46" x2="126" y2="206"/><line x1="231" y1="46" x2="231" y2="206"/></g>
-        <g font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" fill="#58605B" text-anchor="middle">
+        <g font-family="Montserrat, sans-serif" font-size="10" font-weight="700" fill="#58605B" text-anchor="middle">
           <text x="36" y="224">Day 1</text><text x="126" y="224">Day 7</text><text x="231" y="224">Day 14</text><text x="330" y="224">Day 21</text>
         </g>
         <g clip-path="url(#cv2clip)">
@@ -99,13 +99,13 @@
         <path d="M36 62 C100 70 150 112 206 142 C256 168 296 178 336 182 L336 206 L36 206Z" fill="url(#cv2g)" id="cv2-area" opacity="0"/>
         <path id="cv2-green" d="M36 62 C100 70 150 112 206 142 C256 168 296 178 336 182" fill="none" stroke="#2E4A3E" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
         <circle cx="36" cy="62" r="5.5" fill="#fff" stroke="#C86D51" stroke-width="2.5"/>
-        <g id="cv2-red-badge" opacity="0"><rect x="206" y="52" width="130" height="22" rx="11" fill="#C86D51"/><text x="271" y="67" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="800" fill="#fff">Restrictive Diets ✕</text></g>
+        <g id="cv2-red-badge" opacity="0"><rect x="206" y="52" width="130" height="22" rx="11" fill="#C86D51"/><text x="271" y="67" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="10" font-weight="800" fill="#fff">Strict diets ✕</text></g>
         <g id="cv2-dot" opacity="0"><circle id="cv2-pulse" cx="336" cy="182" r="9" fill="#2E4A3E" opacity=".25"/><circle cx="336" cy="182" r="6.5" fill="#2E4A3E" stroke="#fff" stroke-width="2.5"/></g>
-        <g id="cv2-green-badge" opacity="0"><rect x="196" y="188" width="140" height="22" rx="11" fill="#2E4A3E"/><text x="266" y="203" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="800" fill="#fff">Flat &amp; Calm Reset ✓</text></g>
+        <g id="cv2-green-badge" opacity="0"><rect x="196" y="188" width="140" height="22" rx="11" fill="#2E4A3E"/><text x="266" y="203" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="10" font-weight="800" fill="#fff">Flat &amp; Calm Reset ✓</text></g>
       </svg>
       <div class="curve-legend">
-        <span class="lg red"><i></i>Restrictive 1,200-kcal Diets (Cortisol Rebound)</span>
-        <span class="lg green"><i></i>Flat &amp; Calm 5-Ingredient Savory Reset</span>
+        <span class="lg red"><i></i>Strict 1,200-calorie diets (cortisol rebound)</span>
+        <span class="lg green"><i></i>Flat &amp; Calm savory 5-ingredient reset</span>
       </div>
     </div>`;
   };
@@ -114,10 +114,10 @@
   F.projectionChart = function (o) {
     const u = o.unit, pts = [[36, 52], [112, 88], [220, 140], [318, 168]];
     const cards = [
-      { t: 'Today', v: `${o.cur} ${u}`, s: 'High Cortisol & Bloat', d: o.dates[0] },
-      { t: 'Day 7', v: 'Waistband Relief', s: 'Bloat & water release', d: o.dates[1] },
-      { t: 'Day 21', v: `~${o.day21} ${u}`, s: 'Flat & Calm Reset', d: o.dates[2], hl: true },
-      { t: 'Week 6', v: `~${o.week6} ${u}`, s: 'Steady Metabolic Pace', d: o.dates[3] }
+      { t: 'Today', v: `${o.cur} ${u}`, s: 'High cortisol and bloat', d: o.dates[0] },
+      { t: 'Day 7', v: 'Looser waistband', s: 'Less bloat and water', d: o.dates[1] },
+      { t: 'Day 21', v: `~${o.day21} ${u}`, s: 'Flat and calm', d: o.dates[2], hl: true },
+      { t: 'Week 6', v: `~${o.week6} ${u}`, s: 'Steady pace', d: o.dates[3] }
     ];
     return `<div class="chart-card proj2">
       <svg viewBox="0 0 360 232" width="100%" role="img" aria-label="Projected pacing: today, day 7, day 21 and week 6">
@@ -126,8 +126,8 @@
         <path id="pj2-area" d="M36 52 C70 58 90 80 112 88 C150 102 185 128 220 140 C255 152 290 164 318 168 L318 198 L36 198Z" fill="url(#pj2g)" opacity="0"/>
         ${pts.map((p, i) => `<line class="pj2-v" x1="${p[0]}" y1="${p[1]}" x2="${p[0]}" y2="198" stroke="${i === 2 ? '#2E4A3E' : '#B9B1A2'}" stroke-width="1.4" stroke-dasharray="4 4" opacity="0"/>`).join('')}
         <path id="pj2-curve" d="M36 52 C70 58 90 80 112 88 C150 102 185 128 220 140 C255 152 290 164 318 168" fill="none" stroke="#2E4A3E" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
-        ${pts.map((p, i) => `<g class="pj2-pt" opacity="0"><circle cx="${p[0]}" cy="${p[1]}" r="${i === 2 ? 11 : 9.5}" fill="${i === 0 ? '#C86D51' : '#2E4A3E'}" stroke="#fff" stroke-width="2.5"/><text x="${p[0]}" y="${p[1] + 3.8}" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="800" fill="#fff">${i + 1}</text></g>`).join('')}
-        <g font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" fill="#58605B" text-anchor="middle">
+        ${pts.map((p, i) => `<g class="pj2-pt" opacity="0"><circle cx="${p[0]}" cy="${p[1]}" r="${i === 2 ? 11 : 9.5}" fill="${i === 0 ? '#C86D51' : '#2E4A3E'}" stroke="#fff" stroke-width="2.5"/><text x="${p[0]}" y="${p[1] + 3.8}" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="10.5" font-weight="800" fill="#fff">${i + 1}</text></g>`).join('')}
+        <g font-family="Montserrat, sans-serif" font-size="10" font-weight="700" fill="#58605B" text-anchor="middle">
           ${pts.map((p, i) => `<text x="${p[0]}" y="216" ${i === 2 ? 'fill="#2E4A3E"' : ''}>${cards[i].t}</text>`).join('')}
         </g>
       </svg>
@@ -145,7 +145,7 @@
       { l: 'Energy', a: '3 PM crash', b: 'Steady', w: 76 }
     ];
     return `<div class="nvd">
-      <div class="nvd-head"><span class="eyebrow sage" style="margin:0">Now vs. Day 21 Goal</span></div>
+      <div class="nvd-head"><span class="eyebrow sage" style="margin:0">Now vs. Day 21 goal</span></div>
       <div class="nvd-pair">
         <figure class="nvd-stage now-stage">
           <span class="nvd-tag now-tag">Now</span>
@@ -155,7 +155,7 @@
           <svg viewBox="0 0 36 24" width="32" height="22"><path d="M4 5l7 7-7 7M14 5l7 7-7 7M24 5l7 7-7 7" fill="none" stroke="#C86D51" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
         <figure class="nvd-stage goal-stage">
-          <span class="nvd-tag goal-tag">Day 21 Goal</span>
+          <span class="nvd-tag goal-tag">Day 21 goal</span>
           ${F.bellyThumb('flat', 'goal', 'sil-nvd')}
         </figure>
       </div>
@@ -198,7 +198,7 @@
       { name: 'Dinner', tone: 'c', items: BREAKFAST, locked: true }
     ];
     return `<div class="mealgrid" aria-label="Your 21-day weekly menu preview">
-      <div class="mg-claire"><img class="mg-claire-img" src="${V2}claire-hero-v9.webp${BUST}" alt="Claire Monroe with your weekly menu" loading="lazy" decoding="async" /><span>Claire’s 21-Day Savory Menu</span></div>
+      <div class="mg-claire"><img class="mg-claire-img" src="${V2}claire-hero-v9.webp${BUST}" alt="Claire Monroe with your weekly menu" loading="lazy" decoding="async" /><span>Claire’s 21-day savory menu</span></div>
       ${rows.map((r) => `<div class="mg-row ${r.locked ? 'locked' : ''}"><span class="mg-label">${r.name}</span><div class="mg-scroll">
         ${r.items.map((m, d) => `<div class="mg-cell"><span class="mg-day">Day ${d + 1}</span><span class="mg-tile tone-${r.tone}">${r.locked ? LOCK : mImg(m)}</span><span class="mg-name">${r.locked ? '' : m.n}</span></div>`).join('')}
       </div></div>`).join('')}
@@ -219,13 +219,13 @@
   };
   F.compareCards = function () {
     const rows = [
-      ['Pricing', '$9.90/month · Cancel anytime', '$38.95 surprise charge every 4 weeks'],
-      ['Recipe format', 'Short step-by-step videos · 5 ingredients', 'Static PDFs and long prep'],
-      ['Preview before paying', 'Free recipe unlocked above', 'Hidden until your card is charged'],
-      ['Refund guarantee', '30-Day No-Questions-Asked', 'Strict “tech glitch” only']
+      ['Price', '$9.90 a month, cancel anytime', '$38.95 surprise charge every 4 weeks'],
+      ['Recipes', 'Short step-by-step videos, 5 ingredients', 'Static PDFs and long prep'],
+      ['Before you pay', 'A free recipe, unlocked above', 'Nothing until your card is charged'],
+      ['Refunds', '30-day money-back guarantee', 'Only for “tech glitches”']
     ];
     return `<div class="cmp">
-      <div class="cmp-head"><div class="cmp-us"><b>Flat &amp; Full Reset</b><span>$9.90/mo</span></div><div class="cmp-them"><b>Typical Diet Apps</b><span>$38.95/mo</span></div></div>
+      <div class="cmp-head"><div class="cmp-us"><b>Flat &amp; Full Reset</b><span>$9.90/mo</span></div><div class="cmp-them"><b>Typical diet apps</b><span>$38.95/mo</span></div></div>
       ${rows.map((r) => `<div class="cmp-item"><div class="cmp-t">${r[0]}</div>
         <div class="cmp-line yes"><i>✓</i><span>${r[1]}</span></div>
         <div class="cmp-line no"><i>✕</i><span>${r[2]}</span></div></div>`).join('')}

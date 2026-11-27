@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Flat & Full — The 21-Day Flat & Calm Reset
+   Flat & Full: The 21-Day Flat & Calm Reset
    17-Screen Interactive Quiz, Personalization Engine & Preview Jump Menu
    ========================================================================== */
 
@@ -7,23 +7,23 @@
   'use strict';
 
   const SCREENS = [
-    { id: 'hero',           title: '1. Hero + Decade',                phase: 'Start Here' },
-    { id: 'decade-welcome', title: '2. Claire Welcome (Dynamic)',     phase: 'Your Decade' },
-    { id: 'stage',          title: '3. Hormonal Stage',               phase: 'Your Body' },
-    { id: 'post-meal',      title: '4. Post-Meal Bloat',              phase: 'Digestion & Bloat' },
-    { id: 'food-noise',     title: '5. Food Noise Window',            phase: 'Cravings & Calm' },
-    { id: 'false-villain',  title: '6. False Villain Myth',           phase: 'What You Were Told' },
-    { id: 'absolution',     title: '7. Cortisol Absolution (SVG)',    phase: 'The Real Reason' },
-    { id: 'sleep-cortisol', title: '8. Sleep & 2-3 AM Cortisol',      phase: 'Nights & Mornings' },
-    { id: 'kitchen',        title: '9. Practical Kitchen',            phase: 'Your Kitchen' },
-    { id: 'exclusions',     title: '10. Ingredient Exclusions',       phase: 'Menu Filter' },
-    { id: 'height-weight',  title: '11. Height, Weight & BMI',        phase: 'Your Baseline' },
-    { id: 'goal-weight',    title: '12. Realistic Goal Weight',       phase: 'Your Goal' },
-    { id: 'projection',     title: '13. 21-Day / 6-Week Curve',       phase: 'Your Trajectory' },
-    { id: 'building',       title: '14. Building Your Plan (0-100%)', phase: 'Personalizing' },
-    { id: 'email',          title: '15. Email Capture',               phase: 'Almost Ready' },
-    { id: 'paywall',        title: '16. Transparent Paywall ($9.90/mo)', phase: 'Your 21-Day Plan' },
-    { id: 'thank-you',      title: '17. Thank You + Upsell Bridge',   phase: 'Welcome Inside' },
+    { id: 'hero',           title: '1. Hero + Decade',                phase: 'Start here' },
+    { id: 'decade-welcome', title: '2. Claire Welcome (Dynamic)',     phase: 'Your decade' },
+    { id: 'stage',          title: '3. Hormonal Stage',               phase: 'Your body' },
+    { id: 'post-meal',      title: '4. Post-Meal Bloat',              phase: 'Digestion' },
+    { id: 'food-noise',     title: '5. Food Noise Window',            phase: 'Cravings' },
+    { id: 'false-villain',  title: '6. False Villain Myth',           phase: 'What you were told' },
+    { id: 'absolution',     title: '7. Cortisol Absolution (SVG)',    phase: 'The real reason' },
+    { id: 'sleep-cortisol', title: '8. Sleep & 2 or 3 AM Cortisol',      phase: 'Nights and mornings' },
+    { id: 'kitchen',        title: '9. Practical Kitchen',            phase: 'Your kitchen' },
+    { id: 'exclusions',     title: '10. Ingredient Exclusions',       phase: 'Foods to skip' },
+    { id: 'height-weight',  title: '11. Height, Weight & BMI',        phase: 'Your starting point' },
+    { id: 'goal-weight',    title: '12. Realistic Goal Weight',       phase: 'Your goal' },
+    { id: 'projection',     title: '13. 21-Day / 6-Week Curve',       phase: 'Your projection' },
+    { id: 'building',       title: '14. Building Your Plan (0 to 100%)', phase: 'Building your plan' },
+    { id: 'email',          title: '15. Email Capture',               phase: 'Almost ready' },
+    { id: 'paywall',        title: '16. Transparent Paywall ($9.90/mo)', phase: 'Your 21-day plan' },
+    { id: 'thank-you',      title: '17. Thank You + Upsell Bridge',   phase: 'Welcome' },
   ];
 
   const CHECK_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
@@ -33,15 +33,15 @@
   const state = {
     index: 0,
     decade: '50s',
-    decadeLabel: '50s (50–59)',
-    stage: 'Menopause / Post-menopause',
+    decadeLabel: '50s (50 to 59)',
+    stage: 'Menopause or postmenopause',
     belly: 'bloated',
-    postMeal: 'Flat in the morning, bloated & tight after eating',
+    postMeal: 'Flat in the morning, bloated and tight after I eat',
     foodNoise: 'After dinner watching TV',
     falseVillain: 'All three',
-    sleep: ['Waking up at 2–3 AM wired', 'Afternoon crash'],
+    sleep: ['Waking up at 2 or 3 AM wide awake', 'Afternoon crash'],
     kitchen: ['5 ingredients or less', 'Ready in under 10 minutes'],
-    exclusions: ['None — I eat everything'],
+    exclusions: ['I eat everything'],
     unit: 'imperial', // 'imperial' | 'metric'
     heightFt: 5,
     heightIn: 5,
@@ -62,6 +62,7 @@
   // DOM refs
   const DEBUG_UI = /[?&](debug|preview)=1/.test(location.search);
   if (DEBUG_UI) document.body.classList.add('debug');
+  else { const jb = document.getElementById('btn-jump-toggle'); if (jb) jb.hidden = true; }
   const topbarEl = document.getElementById('topbar');
   const stageEl = document.getElementById('stage');
   const btnBack = document.getElementById('btn-back');
@@ -83,6 +84,19 @@
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
+  }
+
+  // Review-style rating bar: 5 white stars in green squares (no third-party brand name)
+  const STAR_PATH = 'M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.4 6.3L12 16.8 6.3 20l1.4-6.3L2.9 9.4l6.4-.7z';
+  function ratingStars(size) {
+    const s = size || 20;
+    return `<span class="rv-stars" aria-hidden="true">${[0, 1, 2, 3, 4].map(() => `<span class="rv-sq" style="width:${s}px;height:${s}px"><svg viewBox="0 0 24 24" width="${Math.round(s * 0.74)}" height="${Math.round(s * 0.74)}"><path d="${STAR_PATH}" fill="#fff"/></svg></span>`).join('')}</span>`;
+  }
+  function ratingBar(score, text, extraClass) {
+    return `<div class="rv-bar ${extraClass || ''}" role="img" aria-label="Rated ${score} out of 5. ${escapeHtml(text)}">
+      <div class="rv-top">${ratingStars(20)}<strong class="rv-score">${score}</strong><span class="rv-of">out of 5</span></div>
+      <p class="rv-text">${escapeHtml(text)}</p>
+    </div>`;
   }
 
   function getWeightLbs() {
@@ -109,28 +123,28 @@
   function bmiMeta(bmi) {
     if (bmi < 18.5) {
       return {
-        label: 'Lean Baseline · Bloat & Calm Focus',
-        note: 'Your plan focuses on calming post-meal puffiness, stabilizing afternoon energy, and gentle nourishment — never restriction.',
+        label: 'Lean range · Bloat and calm focus',
+        note: 'Your plan focuses on calming bloat after meals, keeping afternoon energy steady and eating enough. No restriction.',
         pct: 14
       };
     }
     if (bmi < 25) {
       return {
-        label: 'Balanced Range · Midsection Reset',
-        note: 'Even at a healthy scale number, lower estrogen shifts inflammation and water retention straight to the belly. Savory 5-ingredient meals calm this fast.',
+        label: 'Balanced range · Midsection reset',
+        note: 'Even at a healthy weight, lower estrogen can push inflammation and water retention to your belly. Savory 5-ingredient meals help calm that down quickly.',
         pct: 38
       };
     }
     if (bmi < 30) {
       return {
-        label: 'Hormonal Storage Pattern',
-        note: 'Zero verdict here. After 45, cortisol tells your midsection to hold on tightly. Calming insulin & evening stress unlocks steady release without 1,200-calorie dieting.',
+        label: 'Hormonal storage pattern',
+        note: 'This is common after 45. Cortisol tells your middle to hold on. Steadier blood sugar and calmer evenings help your body let go, without 1,200-calorie dieting.',
         pct: 66
       };
     }
     return {
-      label: 'Protective Stress-Storage Mode',
-      note: 'Nothing is broken. Your body has been protecting you through hormonal shifts. We build your pace gently in calm, repeatable 10-minute steps.',
+      label: 'Protective storage mode',
+      note: 'Your body has been protecting you through a lot of hormonal change. We set a gentle pace with small 10-minute steps you can repeat.',
       pct: 86
     };
   }
@@ -142,7 +156,7 @@
   }
 
   const STAGE_ICO = (p) => '<span class="opt-icon">' + (window.FFV ? FFV.icon(p) : '') + '</span>';
-  const POSTMEAL_BELLY = { 'Flat in the morning, bloated & tight after eating': 'bloated', 'Heavy & sluggish': 'cortisol', 'Hungry again an hour later': 'curvy' };
+  const POSTMEAL_BELLY = { 'Flat in the morning, bloated and tight after I eat': 'bloated', 'Heavy and sluggish': 'cortisol', 'Hungry again an hour later': 'curvy' };
   function phoneArgs(uid) {
     const unit = state.unit === 'imperial' ? 'lbs' : 'kg';
     const cur = state.unit === 'imperial' ? state.weightLbs : state.weightKg;
@@ -262,58 +276,59 @@
     if (window.FFV) FFV.animate(stageEl);
   }
 
-  // SCREEN 1: Hero + Decade Selector above the fold
+  // SCREEN 1: Compact Claire card + Question 1 (decade) above the fold
   function renderHero() {
     stageEl.innerHTML = `
-      <section class="screen">
-        <div class="hero-card">
+      <section class="screen hero-screen">
+        <div class="hero-card hero-compact">
           <div class="hero-media">
-            <img src="/assets/quiz-v2/claire-hero-v9.webp?v=9" alt="Claire Monroe, 53, at her sunlit kitchen counter with a fresh savory bowl" loading="eager" fetchpriority="high" decoding="async" />
-            <div class="hero-badge-float">
-              <span class="stars" aria-hidden="true">★★★★★</span>
-              <span>4.9 · 2,400+ women over 45</span>
-            </div>
+            <img src="/assets/quiz-v2/claire-hero-v9.webp?v=9" alt="Claire Monroe, 53, in her kitchen with a savory bowl" loading="eager" fetchpriority="high" decoding="async" />
           </div>
           <div class="hero-body">
             <span class="eyebrow">The 21-Day Flat &amp; Calm Reset</span>
-            <h1 class="hero-quote">Claire Monroe, 53: “I stopped fighting my body with 1,200-calorie diets. <span class="highlight">And the menopause belly finally let go.</span>”</h1>
-            <p class="hero-sub">Calm post-meal bloat &amp; evening food noise with 5-ingredient savory meals in under 10 minutes a day.</p>
+            <p class="hero-quote">“I stopped starving myself, and <span class="highlight">my menopause belly finally went down.</span>”</p>
+            <span class="hero-by">Claire Monroe, 53</span>
           </div>
         </div>
 
-        <p class="decade-prompt">I build this differently for every decade. Which one is yours?</p>
+        ${ratingBar('4.9', '2,400+ women 45+ tried the 21-day recipe reset', 'rv-hero')}
+
+        <div class="q1-head">
+          <h1 class="q1-title">Which decade are you in?</h1>
+          <p class="q1-sub">Your recipes change a little for each one.</p>
+        </div>
 
         <div class="decade-grid">
-          <button type="button" class="decade-btn" data-decade="40s" data-label="40s (40–49)">
+          <button type="button" class="decade-btn" data-decade="40s" data-label="40s (40 to 49)">
             <div class="decade-btn-footer">
-              <div class="decade-btn-text"><span class="d-main">40s</span><span class="d-sub">Ages 40–49</span></div>
+              <div class="decade-btn-text"><span class="d-main">40s</span><span class="d-sub">Ages 40 to 49</span></div>
               ${CHEVRON_SVG}
             </div>
           </button>
-          <button type="button" class="decade-btn" data-decade="50s" data-label="50s (50–59)">
+          <button type="button" class="decade-btn" data-decade="50s" data-label="50s (50 to 59)">
             <div class="decade-btn-footer">
-              <div class="decade-btn-text"><span class="d-main">50s</span><span class="d-sub">Ages 50–59</span></div>
+              <div class="decade-btn-text"><span class="d-main">50s</span><span class="d-sub">Ages 50 to 59</span></div>
               ${CHEVRON_SVG}
             </div>
           </button>
-          <button type="button" class="decade-btn" data-decade="60s" data-label="60s (60–69)">
+          <button type="button" class="decade-btn" data-decade="60s" data-label="60s (60 to 69)">
             <div class="decade-btn-footer">
-              <div class="decade-btn-text"><span class="d-main">60s</span><span class="d-sub">Ages 60–69</span></div>
+              <div class="decade-btn-text"><span class="d-main">60s</span><span class="d-sub">Ages 60 to 69</span></div>
               ${CHEVRON_SVG}
             </div>
           </button>
           <button type="button" class="decade-btn" data-decade="70+" data-label="70+">
             <div class="decade-btn-footer">
-              <div class="decade-btn-text"><span class="d-main">70+</span><span class="d-sub">70 and beyond</span></div>
+              <div class="decade-btn-text"><span class="d-main">70+</span><span class="d-sub">70 and up</span></div>
               ${CHEVRON_SVG}
             </div>
           </button>
         </div>
 
         <div class="trust-micro-row">
-          <span class="trust-micro-item">${CHECK_SVG} 2-minute assessment</span>
-          <span class="trust-micro-item">${CHECK_SVG} $9.90/mo · Cancel anytime</span>
-          <span class="trust-micro-item">${CHECK_SVG} 1 free recipe preview</span>
+          <span class="trust-micro-item">${CHECK_SVG} 2-minute quiz</span>
+          <span class="trust-micro-item">${CHECK_SVG} $9.90/mo, cancel anytime</span>
+          <span class="trust-micro-item">${CHECK_SVG} 1 free recipe</span>
         </div>
       </section>
     `;
@@ -333,8 +348,8 @@
     const decadePhrase = state.decade === '70+' ? 'in their 70s and beyond' : `in their ${state.decade}`;
     stageEl.innerHTML = `
       <section class="screen">
-        <span class="eyebrow sage">Tailored for your ${escapeHtml(state.decade)}</span>
-        <h2 class="h1">Women ${escapeHtml(decadePhrase)} are calming bloat &amp; food noise in <em>10 minutes a day.</em></h2>
+        <span class="eyebrow sage">Made for your ${escapeHtml(state.decade)}</span>
+        <h2 class="h1">Women ${escapeHtml(decadePhrase)} are calming bloat and food noise in <em>10 minutes a day.</em></h2>
 
         <div class="editorial-photo portrait-crop">
           <img src="/assets/quiz-v2/claire-sofa-v8.webp?v=8" alt="Claire Monroe welcoming you from her living-room sofa" loading="eager" decoding="async" />
@@ -342,8 +357,8 @@
         </div>
 
         <div class="insight-card">
-          <p class="callout-quote">“At 51, I could eat a plain salad and look six months pregnant by 4 PM. I didn’t need another punishing diet. I needed meals that tell a stressed nervous system it’s finally safe.”</p>
-          <p class="lead">Let’s map your exact bloat triggers, evening cravings, and kitchen rhythm so your 21-day recipes fit real life — not a diet spreadsheet.</p>
+          <p class="callout-quote">“At 51 I could eat a plain salad and look six months pregnant by 4 PM. What finally helped was real, savory food that let my body calm down.”</p>
+          <p class="lead">Answer a few quick questions about your bloating, your cravings and how you like to cook, so your 21 days of recipes fit your real life.</p>
         </div>
 
         <button type="button" class="btn-primary" id="btn-continue">
@@ -393,15 +408,15 @@
   // SCREEN 3: Hormonal Stage
   function renderStage() {
     renderSingleSelect({
-      eyebrow: 'Step 1 · Hormonal Context',
+      eyebrow: 'Step 1 · Your hormones',
       title: 'Which stage describes your body <em>right now?</em>',
-      subtitle: 'This sets how we balance savory protein, gentle fiber, and evening calm.',
+      subtitle: 'This tells us how much protein and fiber to build in, and how to set up your evenings.',
       stateKey: 'stage',
       options: [
-        { visual: window.FFV && FFV.oi('peri'), value: 'Perimenopause', label: 'Perimenopause', sub: 'Shifting cycles, sudden midsection softness, unpredictable energy' },
-        { visual: window.FFV && FFV.oi('moon'), value: 'Menopause / Post-menopause', label: 'Menopause / Post-menopause', sub: 'Lower estrogen, stubborn belly, lighter sleep' },
-        { visual: window.FFV && FFV.oi('trend'), value: 'Coming off GLP-1 / weight rebound', label: 'Coming off GLP-1 / weight rebound', sub: 'Keeping food noise quiet naturally without extreme restriction' },
-        { visual: window.FFV && FFV.oi('belly'), value: 'Stubborn hormonal belly', label: 'Stubborn hormonal belly', sub: 'Doing the “right things” yet the waist won’t budge' },
+        { visual: window.FFV && FFV.oi('peri'), value: 'Perimenopause', label: 'Perimenopause', sub: 'My cycles are changing, my middle got softer fast and my energy is all over the place' },
+        { visual: window.FFV && FFV.oi('moon'), value: 'Menopause or postmenopause', label: 'Menopause or postmenopause', sub: 'Lower estrogen, a belly that won’t budge and lighter sleep' },
+        { visual: window.FFV && FFV.oi('trend'), value: 'Coming off a GLP-1', label: 'Coming off a GLP-1 medication', sub: 'I want to keep food noise quiet without starving myself' },
+        { visual: window.FFV && FFV.oi('belly'), value: 'Stubborn hormonal belly', label: 'Stubborn hormonal belly', sub: 'I’m doing everything “right” and my waist won’t change' },
       ]
     });
   }
@@ -409,16 +424,16 @@
   // SCREEN 4: Post-Meal Bloat
   function renderPostMeal() {
     renderSingleSelect({
-      eyebrow: 'Step 2 · Digestion Signal',
-      title: 'How does your stomach usually feel <em>30–60 minutes</em> after a normal meal?',
+      eyebrow: 'Step 2 · Digestion',
+      title: 'How does your stomach usually feel <em>30 to 60 minutes</em> after a normal meal?',
       subtitle: 'Pick the one that sounds most like your afternoons.',
       stateKey: 'postMeal',
       cardClass: 'has-silhouette',
       onPick: (v) => { state.belly = POSTMEAL_BELLY[v] || 'bloated'; },
       options: [
-        { visual: window.FFV && FFV.bellyThumb('bloated'), value: 'Flat in the morning, bloated & tight after eating', label: 'Flat in the morning, bloated & tight after eating', sub: 'Waistband feels uncomfortable by late afternoon' },
-        { visual: window.FFV && FFV.bellyThumb('cortisol'), value: 'Heavy & sluggish', label: 'Heavy & sluggish', sub: 'Like food just sits there and drains my focus' },
-        { visual: window.FFV && FFV.bellyThumb('curvy'), value: 'Hungry again an hour later', label: 'Hungry again an hour later', sub: 'Even after eating a “healthy” light meal' },
+        { visual: window.FFV && FFV.bellyThumb('bloated'), value: 'Flat in the morning, bloated and tight after I eat', label: 'Flat in the morning, bloated and tight after I eat', sub: 'My waistband feels tight by late afternoon' },
+        { visual: window.FFV && FFV.bellyThumb('cortisol'), value: 'Heavy and sluggish', label: 'Heavy and sluggish', sub: 'Food just sits there and I can’t focus' },
+        { visual: window.FFV && FFV.bellyThumb('curvy'), value: 'Hungry again an hour later', label: 'Hungry again an hour later', sub: 'Even after a “healthy” light meal' },
       ]
     });
   }
@@ -426,14 +441,14 @@
   // SCREEN 5: Food Noise
   function renderFoodNoise() {
     renderSingleSelect({
-      eyebrow: 'Step 3 · Cravings & Calm',
-      title: 'When does <em>“food noise”</em> or the urge to snack hit you hardest?',
-      subtitle: 'No judgment — cravings after 45 are biochemical, not a character flaw.',
+      eyebrow: 'Step 3 · Cravings',
+      title: 'When do <em>food noise</em> and the urge to snack hit you hardest?',
+      subtitle: 'No judgment here. After 45, cravings have a lot to do with your hormones.',
       stateKey: 'foodNoise',
       options: [
-        { visual: window.FFV && FFV.oi('battery'), value: '3–4 PM crash', label: '3–4 PM afternoon crash', sub: 'Looking for caffeine, crunch, or something sweet to push through' },
-        { visual: window.FFV && FFV.oi('tv'), value: 'After dinner watching TV', label: 'After dinner watching TV', sub: 'The kitchen keeps calling even though I ate dinner' },
-        { visual: window.FFV && FFV.oi('waves'), value: 'All day — tired of white-knuckling it', label: 'All day — tired of white-knuckling it', sub: 'Constant mental chatter about what I should or shouldn’t eat' },
+        { visual: window.FFV && FFV.oi('battery'), value: '3 or 4 PM crash', label: 'The 3 or 4 PM crash', sub: 'I go looking for coffee or something crunchy or sweet to get through it' },
+        { visual: window.FFV && FFV.oi('tv'), value: 'After dinner watching TV', label: 'After dinner watching TV', sub: 'I already ate dinner and the kitchen keeps calling me' },
+        { visual: window.FFV && FFV.oi('waves'), value: 'All day long', label: 'All day, and I’m tired of fighting it', sub: 'I think about what I should or shouldn’t eat all day' },
       ]
     });
   }
@@ -441,14 +456,14 @@
   // SCREEN 6: False Villain Myth (Brooke P12)
   function renderFalseVillain() {
     renderSingleSelect({
-      eyebrow: 'Step 4 · The Old Playbook',
-      title: 'Which of these have you been told you need to flatten menopause belly?',
-      subtitle: 'Pick the one you’ve tried — or blamed yourself for — the longest.',
+      eyebrow: 'Step 4 · What you’ve tried',
+      title: 'What have you been told to do about your menopause belly?',
+      subtitle: 'Pick the one you’ve tried the longest, or blamed yourself for the most.',
       stateKey: 'falseVillain',
       options: [
-        { visual: window.FFV && FFV.oi('shoe'), value: 'Harder cardio', label: 'Harder cardio & longer workouts', sub: 'Pushing through exhaustion even when joints ache' },
-        { visual: window.FFV && FFV.oi('plate'), value: 'Eating less / 1,200 kcal', label: 'Eating less / 1,200-calorie dieting', sub: 'Skipping meals, dry salads, and constant hunger' },
-        { visual: window.FFV && FFV.oi('lock'), value: 'More willpower', label: 'More willpower & stricter discipline', sub: 'Starting over every Monday after an evening slip' },
+        { visual: window.FFV && FFV.oi('shoe'), value: 'More cardio', label: 'More cardio and longer workouts', sub: 'Pushing through even when my joints ache' },
+        { visual: window.FFV && FFV.oi('plate'), value: 'Eating less (1,200 calories)', label: 'Eating less, around 1,200 calories a day', sub: 'Skipped meals, dry salads and always being hungry' },
+        { visual: window.FFV && FFV.oi('lock'), value: 'More willpower', label: 'More willpower and discipline', sub: 'Starting over every Monday after a bad night' },
         { visual: window.FFV && FFV.oi('layers'), value: 'All three', label: 'Honestly, all three', sub: 'I’ve been told to try harder at everything' },
       ]
     });
@@ -457,17 +472,17 @@
   // SCREEN 7: Dynamic Absolution + Animated Cortisol vs Calm SVG (Brooke P13/P15)
   function renderAbsolution() {
     const headlineMap = {
-      'Harder cardio': 'Pushing harder was keeping your body in <em>Stress-Storage Mode.</em>',
-      'Eating less / 1,200 kcal': 'Eating 1,200 calories was keeping your body in <em>Stress-Storage Mode.</em>',
-      'More willpower': 'This was never a willpower problem — it was <em>Stress-Storage Mode.</em>',
-      'All three': 'Harder was the exact thing keeping your body in <em>Stress-Storage Mode.</em>'
+      'More cardio': 'All that extra cardio was keeping your body in <em>stress storage mode.</em>',
+      'Eating less (1,200 calories)': 'Eating 1,200 calories a day was keeping your body in <em>stress storage mode.</em>',
+      'More willpower': 'Your willpower was fine. Your body was stuck in <em>stress storage mode.</em>',
+      'All three': 'Trying harder is what kept your body in <em>stress storage mode.</em>'
     };
 
     stageEl.innerHTML = `
       <section class="screen">
         <span class="eyebrow sage">The Real Reason</span>
         <h2 class="h1">${headlineMap[state.falseVillain] || headlineMap['All three']}</h2>
-        <p class="lead">After 45, lower estrogen removes your natural stress buffer. Punishing diets and skipped meals spike <strong>cortisol</strong> — telling your midsection to hold onto water, bloat, and visceral fat while turning up evening food noise.</p>
+        <p class="lead">After 45, lower estrogen leaves you with less of a buffer against stress. Strict diets and skipped meals push <strong>cortisol</strong> up, and high cortisol tells your middle to hold on to water and belly fat. It also makes evening cravings louder.</p>
 
         <div class="absolution-photo"><img src="/assets/quiz-v2/claire-absolution-v8.webp?v=8" alt="Claire Monroe in her bright home setting" loading="eager" decoding="async" /></div>
 
@@ -475,13 +490,13 @@
         <div class="author-strip">
           <img class="author-avatar" src="/assets/claire-brand-perfil.webp?v=8" alt="Claire Monroe" loading="lazy" decoding="async" />
           <div class="author-meta">
-            <span class="author-name">Claire Monroe’s Rule</span>
-            <span class="author-role">“When your gut and nervous system feel safe, your belly stops bracing.”</span>
+            <span class="author-name">Claire Monroe’s rule</span>
+            <span class="author-role">“Once my body stopped feeling stressed, my belly stopped holding on.”</span>
           </div>
         </div>
 
         <button type="button" class="btn-primary" id="btn-continue">
-          <span>That explains so much — Continue</span> ${ARROW_SVG}
+          <span>That explains a lot</span> ${ARROW_SVG}
         </button>
       </section>
     `;
@@ -495,17 +510,17 @@
   // SCREEN 8: Sleep & Cortisol (Multi-select)
   function renderSleepCortisol() {
     const options = [
-      { ico: 'moon', value: 'Waking up at 2–3 AM wired', label: 'Waking up at 2–3 AM feeling wired', sub: 'Classic overnight cortisol surge' },
-      { ico: 'coffee', value: 'Need coffee just to function', label: 'Need coffee just to function in the morning', sub: 'Heavy mornings even after 7 hours in bed' },
-      { ico: 'flame', value: 'Hot flashes / night sweats', label: 'Hot flashes or night sweats', sub: 'Interrupts deep overnight recovery' },
-      { ico: 'clock', value: 'Afternoon crash', label: 'Afternoon energy crash', sub: 'Brain fog and slump between 2 and 4 PM' },
+      { ico: 'moon', value: 'Waking up at 2 or 3 AM wide awake', label: 'Waking up at 2 or 3 AM wide awake', sub: 'A classic nighttime cortisol spike' },
+      { ico: 'coffee', value: 'Need coffee just to function', label: 'I need coffee just to function in the morning', sub: 'Mornings feel heavy even after 7 hours in bed' },
+      { ico: 'flame', value: 'Hot flashes / night sweats', label: 'Hot flashes or night sweats', sub: 'They keep waking me up at night' },
+      { ico: 'clock', value: 'Afternoon crash', label: 'Afternoon energy crash', sub: 'Brain fog and a slump between 2 and 4 PM' },
     ];
 
     stageEl.innerHTML = `
       <section class="screen">
-        <span class="eyebrow">Step 5 · Nights &amp; Mornings</span>
+        <span class="eyebrow">Step 5 · Nights and mornings</span>
         <h2 class="h2">Do any of these sound like your <em>nights or mornings?</em></h2>
-        <p class="lead">Select all that apply. Overnight cortisol is the hidden driver behind afternoon belly bloat.</p>
+        <p class="lead">Pick all that apply. High cortisol at night is a big reason for belly bloat the next afternoon.</p>
 
         <div class="options-list">
           ${options.map(opt => {
@@ -548,20 +563,20 @@
   // SCREEN 9: Practical Kitchen Preferences (with real POV protein skillet photo)
   function renderKitchen() {
     const options = [
-      { ico: 'list', value: '5 ingredients or less', label: '5 ingredients or less', sub: 'No long shopping lists or obscure powders' },
-      { ico: 'timer', value: 'Ready in under 10 minutes', label: 'Ready in under 10 minutes', sub: 'One pan or one bowl, minimal cleanup' },
-      { ico: 'cart', value: 'Regular grocery store (Walmart / Trader Joe\'s / Aldi)', label: 'Regular grocery store ingredients', sub: 'Walmart, Trader Joe’s, Aldi, or Kroger' },
-      { ico: 'bowl', value: 'I hate complicated cooking', label: 'I hate complicated cooking', sub: 'Just tell me what to toss together and press play' },
+      { ico: 'list', value: '5 ingredients or less', label: '5 ingredients or less', sub: 'No long shopping lists or weird powders' },
+      { ico: 'timer', value: 'Ready in under 10 minutes', label: 'Ready in under 10 minutes', sub: 'One pan or one bowl, easy cleanup' },
+      { ico: 'cart', value: 'Regular grocery store ingredients', label: 'Regular grocery store ingredients', sub: 'Walmart, Trader Joe’s, Aldi or Kroger' },
+      { ico: 'bowl', value: 'I hate complicated cooking', label: 'I hate complicated cooking', sub: 'Just tell me what to throw together' },
     ];
 
     stageEl.innerHTML = `
       <section class="screen">
-        <span class="eyebrow">Step 6 · Your Kitchen Reality</span>
+        <span class="eyebrow">Step 6 · Your kitchen</span>
         <h2 class="h2">What matters most to you <em>in the kitchen?</em></h2>
 
         <div class="editorial-photo food-crop">
           <img src="/assets/recipe-protein-skillet.webp" alt="One-pan savory high-protein dinner cooking on the stove" loading="lazy" decoding="async" />
-          <span class="photo-caption">Real Flat &amp; Full 10-Min Savory Skillet</span>
+          <span class="photo-caption">A real Flat &amp; Full 10-minute savory skillet</span>
         </div>
 
         <div class="options-list">
@@ -605,7 +620,7 @@
   // SCREEN 10: Ingredient Exclusions Chips
   function renderExclusions() {
     const chips = [
-      'None — I eat everything',
+      'I eat everything',
       'Dairy',
       'Shellfish',
       'Eggs',
@@ -618,9 +633,9 @@
 
     stageEl.innerHTML = `
       <section class="screen">
-        <span class="eyebrow">Step 7 · Custom Menu Filter</span>
-        <h2 class="h2">Any ingredients you’d like us to <em>leave out?</em></h2>
-        <p class="lead">Tap any foods you avoid or don’t enjoy — we’ll swap them out of your 21-day video recipes automatically.</p>
+        <span class="eyebrow">Step 7 · Foods to skip</span>
+        <h2 class="h2">Any ingredients you want us to <em>leave out?</em></h2>
+        <p class="lead">Tap anything you avoid or don’t like, and we’ll swap it out of your 21 days of video recipes.</p>
 
         <div class="chip-grid">
           ${chips.map(c => {
@@ -631,7 +646,7 @@
         </div>
 
         <div class="insight-card sage-tint mt-4">
-          <p class="small-note" style="color: var(--sage); font-weight: 600;">Every recipe in the 21-Day Flat &amp; Calm Reset includes 1-tap grocery swaps so you never waste food or buy specialty items.</p>
+          <p class="small-note" style="color: var(--sage); font-weight: 600;">Every recipe in the reset comes with 1-tap grocery swaps, so you won’t waste food or hunt for specialty items.</p>
         </div>
 
         <button type="button" class="btn-primary mt-4" id="btn-continue">
@@ -643,16 +658,16 @@
     stageEl.querySelectorAll('.chip-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const val = btn.dataset.chip;
-        if (val === 'None — I eat everything') {
+        if (val === 'I eat everything') {
           state.exclusions = [val];
         } else {
-          state.exclusions = state.exclusions.filter(x => x !== 'None — I eat everything');
+          state.exclusions = state.exclusions.filter(x => x !== 'I eat everything');
           if (state.exclusions.includes(val)) {
             state.exclusions = state.exclusions.filter(x => x !== val);
           } else {
             state.exclusions.push(val);
           }
-          if (state.exclusions.length === 0) state.exclusions = ['None — I eat everything'];
+          if (state.exclusions.length === 0) state.exclusions = ['I eat everything'];
         }
         renderExclusions();
       });
@@ -668,9 +683,9 @@
 
     stageEl.innerHTML = `
       <section class="screen">
-        <span class="eyebrow">Step 8 · Your Baseline</span>
+        <span class="eyebrow">Step 8 · Your starting point</span>
         <h2 class="h2">What’s your height and <em>current weight?</em></h2>
-        <p class="lead">This only scales your protein portions and 21-day pace. Nothing here gets a verdict attached to it.</p>
+        <p class="lead">We only use this to size your protein portions and set your 21-day pace. No judgment on any number.</p>
 
         <div class="unit-toggle" role="tablist" aria-label="Measurement units">
           <button type="button" class="unit-btn ${state.unit === 'imperial' ? 'active' : ''}" data-unit="imperial">Imperial (ft / lbs)</button>
@@ -706,7 +721,7 @@
         `}
 
         <div class="bmi-card" id="bmi-card">
-          <div class="bmi-header"><div class="bmi-top"><strong id="bmi-num" class="bmi-big">${bmi}</strong><div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start"><span class="field-label">Hormonal Baseline · BMI</span><span class="bmi-badge" id="bmi-label">${escapeHtml(meta.label)}</span></div></div></div>
+          <div class="bmi-header"><div class="bmi-top"><strong id="bmi-num" class="bmi-big">${bmi}</strong><div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start"><span class="field-label">Your BMI</span><span class="bmi-badge" id="bmi-label">${escapeHtml(meta.label)}</span></div></div></div>
           <div class="bmi-bar">
             <div class="bmi-marker" id="bmi-marker" style="left: ${meta.pct}%;"></div>
           </div>
@@ -778,20 +793,20 @@
       const pct = cur > 0 ? Math.round((diff / cur) * 100) : 0;
       if (diff <= 0) {
         return {
-          title: 'Maintenance & Flat-Belly Focus',
-          body: 'You’re happy near your current weight — so we’ll focus 100% on eliminating post-meal bloating, steady energy, and peaceful nights.'
+          title: 'Maintenance and a flatter belly',
+          body: 'You’re happy close to your current weight, so we’ll focus on bloating after meals, steady energy and better nights.'
         };
       }
       if (pct > 10) {
         const firstStage = Math.round(cur * 0.10);
         return {
-          title: `A meaningful goal (${diff} ${unitLabel}) — we’ll take it in calm stages`,
-          body: `Steady beats punishing every time. We’ll start by calming belly inflammation in 21 days and guiding your first steady ${firstStage} ${unitLabel} milestone without crash dieting.`
+          title: `A big goal (${diff} ${unitLabel}). We’ll get there in stages`,
+          body: `First we calm belly inflammation over 21 days. Then we work toward your first ${firstStage} ${unitLabel} at a steady pace, without crash dieting.`
         };
       }
       return {
-        title: `That’s a very realistic target (${diff} ${unitLabel})`,
-        body: 'Gentle, savory 5-ingredient meals plus 10-minute daily calm rituals are designed specifically to help your body release this steadily and keep it off.'
+        title: `That’s a very realistic goal (${diff} ${unitLabel})`,
+        body: 'Savory 5-ingredient meals and a 10-minute daily routine help your body let this go steadily and keep it off.'
       };
     }
 
@@ -799,9 +814,9 @@
 
     stageEl.innerHTML = `
       <section class="screen">
-        <span class="eyebrow">Step 9 · Your Comfortable Goal</span>
+        <span class="eyebrow">Step 9 · Your goal</span>
         <h2 class="h2">Where would you feel <em>most at home</em> in your body?</h2>
-        <p class="lead">Enter the weight where your clothes fit comfortably and your energy feels light.</p>
+        <p class="lead">Enter the weight where your clothes fit comfortably and you feel light.</p>
 
         <div class="field-group">
           <label class="field-label" for="inp-goal">Goal weight (${unitLabel})</label>
@@ -843,15 +858,15 @@
 
     stageEl.innerHTML = `
       <section class="screen">
-        <span class="eyebrow sage">Your Personalized Trajectory</span>
+        <span class="eyebrow sage">Your projection</span>
         <h2 class="h1">Your <em>21-Day Flat &amp; Calm</em> projection is ready.</h2>
-        <p class="lead">By calming post-meal bloat first, most women feel their waistband loosen in Week 1 — before steady fat release follows.</p>
+        <p class="lead">Most women feel their waistband loosen in the first week as the bloating calms down. Steady fat loss comes after that.</p>
 
         ${FFV.projectionChart({ unit: unitLabel, cur, day21: day21Weight, week6: week6Weight, dates: [formatFutureDate(0), formatFutureDate(7), formatFutureDate(21), formatFutureDate(42)] })}
 
         ${window.FFV ? '<div class="visual-block"><span class="eyebrow sage">Your 21-day menu · Week 1</span>' + FFV.mealGrid() + '</div>' : ''}
 
-        <p class="small-note text-center">Illustrative pacing based on consistent 5-ingredient savory meals and 10-minute calm routines. Individual results vary.</p>
+        <p class="small-note text-center">Illustrative pace if you stick with the 5-ingredient savory meals and the 10-minute routines. Individual results vary.</p>
 
         <button type="button" class="btn-primary" id="btn-continue">
           <span>Build my 21-day plan</span> ${ARROW_SVG}
@@ -867,7 +882,7 @@
   function renderBuilding() {
     stageEl.innerHTML = `
       <section class="screen">
-        <span class="eyebrow sage">Personalizing Your Protocol</span>
+        <span class="eyebrow sage">Personalizing your plan</span>
         <h2 class="h2 text-center">Building your <em>21-Day Flat &amp; Calm</em> plan…</h2>
 
         ${window.FFV ? FFV.phoneMock(phoneArgs('b')) : ''}
@@ -881,23 +896,23 @@
 
         <div class="builder-steps">
           <div class="builder-step active" id="bstep-1">
-            <span>1. Post-Meal Bloat Profile</span>
+            <span>1. Bloating after meals</span>
             <span class="b-status">Analyzing…</span>
           </div>
           <div class="builder-step" id="bstep-2">
-            <span>2. Cortisol &amp; Sleep Window</span>
+            <span>2. Cortisol and sleep</span>
             <span class="b-status">Queued</span>
           </div>
           <div class="builder-step" id="bstep-3">
-            <span>3. 5-Ingredient Savory Swaps</span>
+            <span>3. 5-ingredient savory swaps</span>
             <span class="b-status">Queued</span>
           </div>
         </div>
 
         <div class="review-card mt-4">
-          <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
-          <p class="review-quote">“I used to feel six months pregnant after lunch and raid the pantry at 9 PM. Three savory 5-ingredient lunches in, my jeans buttoned comfortably and my evenings finally felt quiet.”</p>
-          <span class="review-author">— Susan R., 56 · Preview Reader Feedback (Illustrative)</span>
+          <div class="review-stars" role="img" aria-label="5 out of 5 stars">${ratingStars(18)}</div>
+          <p class="review-quote">“I used to look six months pregnant after lunch and raid the pantry at 9 PM. Three lunches in, my jeans buttoned easily and my evenings were finally quiet.”</p>
+          <span class="review-author">Susan R., 56 · Illustrative reader feedback</span>
         </div>
       </section>
     `;
@@ -950,8 +965,8 @@
         asked1 = true;
         openMicroModal(
           'Question 1 of 2',
-          'Do you prefer savory breakfasts over sweet smoothies or oatmeal?',
-          'Savory mornings flatten blood-sugar spikes and keep 3 PM cravings quiet.',
+          'Do you prefer a savory breakfast over sweet smoothies or oatmeal?',
+          'A savory breakfast keeps your blood sugar steadier, so the 3 PM cravings stay quiet.',
           'morningRitual'
         );
       }
@@ -965,8 +980,8 @@
         asked2 = true;
         openMicroModal(
           'Question 2 of 2',
-          'Would a 1-tap weekly supermarket list save you time?',
-          'Sorted by regular grocery aisle — Walmart, Trader Joe’s, or Aldi.',
+          'Would a 1-tap weekly grocery list save you time?',
+          'Sorted by aisle for Walmart, Trader Joe’s or Aldi.',
           'groceryList'
         );
       }
@@ -986,28 +1001,28 @@
   function renderEmail() {
     stageEl.innerHTML = `
       <section class="screen">
-        <span class="eyebrow sage">Plan Complete</span>
-        <h2 class="h1">Your 21-Day Flat &amp; Calm Plan is Ready.</h2>
-        <p class="lead">Where should we send your personalized profile and unlocked 5-ingredient recipe preview?</p>
+        <span class="eyebrow sage">Plan complete</span>
+        <h2 class="h1">Your 21-Day Flat &amp; Calm plan is ready.</h2>
+        <p class="lead">Where should we send your plan and your free recipe?</p>
 
         <div class="editorial-photo email-cafe-frame">
           <img src="/assets/claire-cafe-v10.webp?v=10" alt="Claire Monroe smiling with her morning coffee" loading="lazy" decoding="async" />
-          <span class="photo-caption">100% private · Zero spam · Unsubscribe anytime</span>
+          <span class="photo-caption">Private · No spam · Unsubscribe anytime</span>
         </div>
 
         <form id="email-form" class="screen" style="gap: 12px;" novalidate>
           <div class="field-group">
-            <label class="field-label" for="inp-email">Your best email address</label>
+            <label class="field-label" for="inp-email">Your best email</label>
             <input id="inp-email" type="email" autocomplete="email" placeholder="you@example.com" class="input-field text-input" value="${escapeHtml(state.email)}" required />
           </div>
-          <p class="small-note" id="email-error" style="color: var(--terracotta); display: none;">Please enter a valid email address, or tap “Skip for preview” below.</p>
+          <p class="small-note" id="email-error" style="color: var(--terracotta); display: none;">Please enter a valid email, or tap “Skip for now” below.</p>
           <button type="submit" class="btn-primary">
-            <span>See My 21-Day Plan &amp; Free Recipe</span> ${ARROW_SVG}
+            <span>See my plan and free recipe</span> ${ARROW_SVG}
           </button>
         </form>
 
         <div class="text-center">
-          <button type="button" class="btn-ghost-link" id="btn-skip-email">Skip for preview →</button>
+          <button type="button" class="btn-ghost-link" id="btn-skip-email">Skip for now</button>
         </div>
       </section>
     `;
@@ -1028,26 +1043,26 @@
 
   // SCREEN 16: Transparent High-Converting Paywall ($9.90/mo)
   function renderPaywall() {
-    const sleepSummary = state.sleep.length ? state.sleep[0] : '2–3 AM cortisol spikes';
+    const sleepSummary = state.sleep.length ? state.sleep[0] : 'Waking up at 2 or 3 AM';
     const kitchenSummary = state.kitchen.length ? state.kitchen[0] : '5 ingredients or less';
     const exclusionsText = state.exclusions.join(', ');
 
     const faqs = [
       {
-        q: 'How does the $9.90/month membership work — can I really cancel anytime?',
-        a: 'You pay $9.90/month for full access to the 21-Day Flat & Calm Reset Web-App. No hidden $38.95 charges, no long-term lock-in, and you can cancel anytime with one email.'
+        q: 'How does the $9.90/month membership work? Can I really cancel anytime?',
+        a: 'You pay $9.90 a month for full access to the 21-Day Flat & Calm Reset web app. There are no hidden $38.95 charges or contracts, and you can cancel anytime with one email.'
       },
       {
-        q: 'Are these boring static PDFs or real step-by-step video recipes?',
-        a: 'Every recipe comes with a short, calm step-by-step video right inside your phone Web-App — plus a 1-tap grocery checklist so you can cook in under 10 minutes without guessing.'
+        q: 'Are the recipes PDFs or videos?',
+        a: 'Every recipe has a short step-by-step video inside the web app on your phone, plus a 1-tap grocery checklist, so you can cook in under 10 minutes.'
       },
       {
-        q: 'I hate complicated cooking. Will I need specialty health-food store items?',
-        a: 'Never. Every meal uses 5 everyday ingredients or fewer from Walmart, Trader Joe’s, Aldi, or your regular supermarket — tailored around your exclusions (' + exclusionsText + ').'
+        q: 'I hate complicated cooking. Will I need to shop at a health food store?',
+        a: 'No. Every meal uses 5 everyday ingredients or fewer from Walmart, Trader Joe’s, Aldi or your regular supermarket, and we leave out what you asked us to skip (' + exclusionsText + ').'
       },
       {
-        q: 'How does the 30-Day No-Questions-Asked Guarantee work?',
-        a: 'Try the recipes and 10-minute daily calm rituals for a full 30 days. If your belly doesn’t feel lighter and your evenings calmer, email us once and we refund 100% — no hoops, no glitch screenshots required.'
+        q: 'How does the 30-day guarantee work?',
+        a: 'Try the recipes and the 10-minute daily routine for 30 days. If your belly doesn’t feel lighter and your evenings calmer, email us and we’ll refund 100%. You don’t have to explain or send screenshots.'
       }
     ];
 
@@ -1055,57 +1070,59 @@
       <section class="screen" style="gap: 18px;">
         <!-- Discreet Offer Timer -->
         <div class="timer-banner">
-          <span class="timer-banner-left"><span class="timer-dot" aria-hidden="true"></span><span>$9.90/mo Launch Rate Reserved</span></span>
+          <span class="timer-banner-left"><span class="timer-dot" aria-hidden="true"></span><span>$9.90/mo launch price saved for you</span></span>
           <span class="timer-clock" id="offer-clock">14:52</span>
         </div>
 
         <!-- Header -->
         ${FFV.paywallHero({ decade: escapeHtml(state.decade), stage: escapeHtml(state.stage), kitchen: escapeHtml(kitchenSummary) })}
 
+        ${ratingBar('4.9', '2,400+ women 45+ tried the 21-day recipe reset')}
+
         ${window.FFV ? FFV.nowVsDay21(state.belly) : ''}
 
-        <!-- Transparent Pricing Box (Moved immediately below Now vs Day 21 Goal for instant mobile access) -->
+        <!-- Pricing box right below Now vs Day 21 for quick mobile access -->
         <div class="offer-box" id="offer-box">
           <div class="offer-top-row">
-            <span class="eyebrow sage" style="margin: 0;">Complete 21-Day Web-App</span>
+            <span class="eyebrow sage" style="margin: 0;">Full 21-day web app</span>
             <span class="discount-pill">Cancel Anytime</span>
           </div>
 
           <div class="price-row">
             <span class="price-now">$9.90</span>
-            <span class="price-term">/ month · Cancel anytime</span>
+            <span class="price-term">/ month</span>
           </div>
 
           <ul class="shield-list">
             <li class="shield-item">
               <span class="shield-icon">${CHECK_SVG}</span>
-              <span><strong>Simple $9.90/Month Membership — Cancel Anytime</strong> (no surprise $38.95 charges)</span>
+              <span><strong>$9.90 a month, cancel anytime.</strong> No surprise $38.95 charges.</span>
             </li>
             <li class="shield-item">
               <span class="shield-icon">${CHECK_SVG}</span>
-              <span><strong>Instant Access to Step-by-Step Video Recipes</strong> (not boring static PDFs)</span>
+              <span><strong>Step-by-step video recipes</strong> you can open right away</span>
             </li>
             <li class="shield-item">
               <span class="shield-icon">${CHECK_SVG}</span>
-              <span><strong>21-Day Flat &amp; Calm Menu + 1-Tap Supermarket List</strong> (filtered for: ${escapeHtml(exclusionsText)})</span>
+              <span><strong>21-day menu and 1-tap grocery list</strong> (filtered for: ${escapeHtml(exclusionsText)})</span>
             </li>
             <li class="shield-item">
               <span class="shield-icon">${CHECK_SVG}</span>
-              <span><strong>30-Day No-Questions-Asked Guarantee</strong> — love how your belly feels or pay $0</span>
+              <span><strong>30-day money-back guarantee.</strong> If you don’t love how your belly feels, you pay nothing.</span>
             </li>
           </ul>
 
           <button type="button" class="btn-primary btn-terracotta" id="btn-unlock-cta">
-            <span>Unlock My 21-Day Flat &amp; Calm Plan — $9.90/mo</span>
+            <span>Unlock my 21-day plan · $9.90/mo</span>
           </button>
 
-          <p class="small-note text-center">Instant Web-App access on iPhone, Android &amp; Desktop · $9.90/month · Cancel anytime in 1 click</p>
+          <p class="small-note text-center">Works on iPhone, Android and computer · Cancel anytime in 1 click</p>
         </div>
 
         <!-- Personalized Before vs After 21 Days -->
         <div class="ba-grid">
           <div class="ba-col">
-            <span class="ba-tag">Today (Your Answers)</span>
+            <span class="ba-tag">Today (your answers)</span>
             <ul class="ba-list">
               <li>• ${escapeHtml(state.postMeal)}</li>
               <li>• Food noise: ${escapeHtml(state.foodNoise)}</li>
@@ -1114,54 +1131,54 @@
             </ul>
           </div>
           <div class="ba-col after">
-            <span class="ba-tag">After 21 Days</span>
+            <span class="ba-tag">After 21 days</span>
             <ul class="ba-list">
               <li>✓ Flat, comfortable belly after meals</li>
-              <li>✓ Quiet evenings without white-knuckling</li>
-              <li>✓ Deeper sleep &amp; steadier 3 PM energy</li>
-              <li>✓ 5-ingredient meals in ≤10 minutes</li>
+              <li>✓ Quiet evenings without fighting cravings</li>
+              <li>✓ Deeper sleep and steadier 3 PM energy</li>
+              <li>✓ 5-ingredient meals in 10 minutes or less</li>
             </ul>
           </div>
         </div>
 
         ${window.FFV ? FFV.phoneMock(phoneArgs('p')) : ''}
 
-        <!-- Unlocked Interactive Recipe Preview (Anti-App-Store-Complaint Weapon) -->
+        <!-- Free recipe preview -->
         <div class="recipe-preview-card">
           <div class="recipe-preview-top">
             <img src="/assets/recipe-shrimp-bowl-v8.webp?v=9" alt="5-Minute Lemon Herb Shrimp and Avocado Flat-Belly Bowl" loading="lazy" decoding="async" />
-            <span class="recipe-unlocked-pill">Unlocked Free Preview Recipe #1</span>
+            <span class="recipe-unlocked-pill">Free preview recipe #1</span>
           </div>
           <div class="recipe-preview-body">
-            <span class="eyebrow sage">Try Before You Pay · Flat-Belly Plate</span>
+            <span class="eyebrow sage">Try it before you pay</span>
             <h3 class="h2" style="font-size: 1.2rem;">5-Minute Lemon Herb Shrimp &amp; Avocado Bowl</h3>
             <div class="recipe-macros">
-              <span class="macro-chip">34g Protein</span>
-              <span class="macro-chip">5 Ingredients</span>
+              <span class="macro-chip">34g protein</span>
+              <span class="macro-chip">5 ingredients</span>
               <span class="macro-chip">Ready in 7 min</span>
-              <span class="macro-chip">Anti-Bloat</span>
+              <span class="macro-chip">Easy on bloating</span>
             </div>
             <button type="button" class="recipe-toggle-btn" id="btn-recipe-toggle" aria-expanded="${state.recipeOpen}">
-              <span>${state.recipeOpen ? 'Hide ingredients & 3-step method' : 'See ingredients & 3-step method'}</span>
+              <span>${state.recipeOpen ? 'Hide ingredients and steps' : 'See ingredients and steps'}</span>
               <span>${state.recipeOpen ? '−' : '+'}</span>
             </button>
             <div class="recipe-details" id="recipe-details" ${state.recipeOpen ? '' : 'hidden'}>
               <div>
-                <strong>5 Supermarket Ingredients:</strong>
+                <strong>5 ingredients from any supermarket:</strong>
                 <ul>
-                  <li>6 oz peeled wild shrimp (or rotisserie chicken if avoiding shellfish)</li>
+                  <li>6 oz peeled wild shrimp (or rotisserie chicken if you skip shellfish)</li>
                   <li>1/2 ripe avocado, sliced</li>
-                  <li>2 cups crisp baby cucumber &amp; arugula</li>
-                  <li>1 tbsp extra-virgin olive oil + fresh lemon squeeze</li>
-                  <li>Pinch of sea salt &amp; fresh dill or dried oregano</li>
+                  <li>2 cups baby cucumber and arugula</li>
+                  <li>1 tbsp extra virgin olive oil and a squeeze of lemon</li>
+                  <li>A pinch of sea salt with fresh dill or dried oregano</li>
                 </ul>
               </div>
               <div>
-                <strong>3-Step Calm Method (Under 7 Minutes):</strong>
+                <strong>3 steps, under 7 minutes:</strong>
                 <ol>
-                  <li>Warm olive oil in a skillet over medium heat; sear shrimp 2 minutes per side with sea salt and herbs.</li>
-                  <li>Layer arugula, sliced cucumber, and avocado in a shallow bowl (gentle fiber that won’t ferment or bloat).</li>
-                  <li>Top with warm shrimp and fresh lemon juice. Eat slowly — 34g savory protein quiets afternoon food noise for 4+ hours.</li>
+                  <li>Warm the olive oil in a skillet over medium heat. Sear the shrimp 2 minutes per side with the salt and herbs.</li>
+                  <li>Layer the arugula, cucumber and avocado in a shallow bowl. This kind of gentle fiber is easy on bloating.</li>
+                  <li>Top with the warm shrimp and lemon juice. Eat slowly. 34g of savory protein keeps afternoon food noise quiet for about 4 hours.</li>
                 </ol>
               </div>
             </div>
@@ -1176,7 +1193,7 @@
 
         <!-- FAQ Accordion -->
         <div>
-          <h3 class="h2" style="font-size: 1.15rem; margin-bottom: 10px;">Common Questions</h3>
+          <h3 class="h2" style="font-size: 1.15rem; margin-bottom: 10px;">Common questions</h3>
           <div class="faq-list">
             ${faqs.map((f, i) => `
               <div class="faq-item">
@@ -1192,7 +1209,7 @@
 
         <!-- Bottom Repeat CTA -->
         <button type="button" class="btn-primary btn-terracotta" id="btn-unlock-cta-bottom">
-          <span>Unlock My 21-Day Plan — $9.90/mo</span> ${ARROW_SVG}
+          <span>Unlock my 21-day plan · $9.90/mo</span> ${ARROW_SVG}
         </button>
       </section>
     `;
@@ -1204,7 +1221,7 @@
       const btn = document.getElementById('btn-recipe-toggle');
       details.hidden = !state.recipeOpen;
       btn.setAttribute('aria-expanded', String(state.recipeOpen));
-      btn.firstElementChild.textContent = state.recipeOpen ? 'Hide ingredients & 3-step method' : 'See ingredients & 3-step method';
+      btn.firstElementChild.textContent = state.recipeOpen ? 'Hide ingredients and steps' : 'See ingredients and steps';
       btn.lastElementChild.textContent = state.recipeOpen ? '−' : '+';
     });
 
@@ -1255,25 +1272,25 @@
     stageEl.innerHTML = `
       <section class="screen" style="gap: 18px;">
         <div class="success-banner">
-          <span class="eyebrow" style="color: #D8EAE0;">Order Preview Confirmed · $9.90/mo</span>
+          <span class="eyebrow" style="color: #D8EAE0;">Order confirmed · $9.90/mo</span>
           <h1 class="h2">You’re in! Your 21-Day Flat &amp; Calm Reset is unlocked.</h1>
-          <p>Before you start Day 1, Claire recorded one optional 30-second morning add-on for women who want faster relief between meals.</p>
+          <p>Before you start Day 1, Claire recorded an optional 30-second morning add-on for women who want extra help between meals.</p>
         </div>
 
         <!-- Upsell Bridge Skeleton (SodaTide / Morning Metabolic Ritual) -->
         <div class="upsell-bridge">
-          <span class="eyebrow">Optional 1-Click Add-On · Between-Meal Support</span>
-          <h2 class="h2" style="font-size: 1.3rem;">Add the <em>Morning Metabolic Ritual</em> (SodaTide Partner Offer)</h2>
-          <p class="lead">Your 5-ingredient savory recipes calm bloat at mealtime. Many women in their ${escapeHtml(state.decade)} pair them with this 30-second morning ritual to keep afternoon cravings and water retention quiet between meals.</p>
+          <span class="eyebrow">Optional add-on · Between meals</span>
+          <h2 class="h2" style="font-size: 1.3rem;">Add the <em>Morning Metabolic Ritual</em> (SodaTide partner offer)</h2>
+          <p class="lead">Your savory recipes help with bloating at mealtime. Many women in their ${escapeHtml(state.decade)} add this 30-second morning ritual to keep afternoon cravings and water retention down between meals.</p>
 
           <ul class="shield-list">
             <li class="shield-item">
               <span class="shield-icon">${CHECK_SVG}</span>
-              <span>Takes 30 seconds before breakfast — pairs seamlessly with your 21-Day menu</span>
+              <span>Takes 30 seconds before breakfast and fits with your 21-day menu</span>
             </li>
             <li class="shield-item">
               <span class="shield-icon">${CHECK_SVG}</span>
-              <span>Designed for women 45+ dealing with stubborn midsection puffiness</span>
+              <span>Made for women 45+ dealing with stubborn puffiness around the middle</span>
             </li>
             <li class="shield-item">
               <span class="shield-icon">${CHECK_SVG}</span>
@@ -1282,13 +1299,13 @@
           </ul>
 
           <a href="#sodatide-affiliate-link" class="btn-primary btn-terracotta" id="btn-upsell-bridge" style="text-decoration: none;">
-            <span>See the 30-Second Morning Ritual →</span>
+            <span>See the 30-second morning ritual</span>
           </a>
-          <p class="small-note text-center" id="upsell-toast" style="display: none; color: var(--sage); font-weight: 600;">Upsell bridge slot ready — replace #sodatide-affiliate-link with the live SodaTide affiliate URL.</p>
+          <p class="small-note text-center" id="upsell-toast" style="display: none; color: var(--sage); font-weight: 600;">Upsell bridge slot ready. Replace #sodatide-affiliate-link with the live SodaTide affiliate URL.</p>
         </div>
 
         <div class="text-center">
-          <button type="button" class="btn-ghost-link" id="btn-restart-quiz">← Restart Assessment from Screen 1</button>
+          <button type="button" class="btn-ghost-link" id="btn-restart-quiz">Restart the quiz</button>
         </div>
       </section>
     `;

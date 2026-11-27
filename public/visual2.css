@@ -165,3 +165,55 @@ html,body{overflow-x:hidden !important;width:100%;max-width:100vw;position:relat
   .stage{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px)) !important}
   #btn-continue{position:fixed;left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:calc(100% - 32px);max-width:448px;margin:0 auto !important;z-index:45;box-shadow:0 12px 28px rgba(28,35,31,.28),0 0 0 10px rgba(250,247,242,.95)}
 }
+
+/* ===== v11: Typography (Montserrat body/questions + Source Serif 4 short headlines), compact Page 1, review-style rating bar ===== */
+body{letter-spacing:-.005em}
+.h1{font-family:var(--font-serif);font-weight:600;letter-spacing:-.012em;line-height:1.2}
+.h1 em{font-weight:600}
+.h2{font-family:var(--font-sans);font-weight:700;font-size:clamp(1.2rem,5vw,1.4rem);line-height:1.3;letter-spacing:-.015em}
+.h2 em{font-style:normal;font-weight:700;color:var(--sage)}
+.lead{line-height:1.6}
+.option-label{font-weight:600;line-height:1.35}
+.option-sub{line-height:1.45}
+.callout-quote{font-family:var(--font-sans);font-size:.98rem;font-weight:500;line-height:1.6}
+.modal-q-title{font-family:var(--font-sans);font-weight:700;font-size:1.12rem;line-height:1.35}
+.review-quote{font-style:normal}
+.builder-pct,.price-now,.bmi-big,.num-wrap .input-field{font-family:var(--font-sans);font-weight:700;letter-spacing:-.02em}
+.decade-btn .d-main{font-family:var(--font-sans);font-weight:700;letter-spacing:-.01em}
+.brand-name{letter-spacing:-.005em}
+
+/* Page 1: compact Claire card */
+.hero-screen{gap:12px}
+.hero-card.hero-compact{display:flex;align-items:stretch;border-radius:18px}
+.hero-compact .hero-media{width:104px;flex:none;aspect-ratio:auto;min-height:118px}
+.hero-compact .hero-media img{object-position:50% 18%}
+.hero-compact .hero-body{padding:12px 14px 12px 13px;gap:5px;justify-content:center;min-width:0}
+.hero-compact .eyebrow{font-size:.64rem;letter-spacing:.07em}
+.hero-compact .hero-quote{font-family:var(--font-serif);font-size:1.08rem;line-height:1.28;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.hero-compact .hero-quote .highlight{font-style:italic;color:var(--sage)}
+.hero-by{font-size:.76rem;font-weight:600;color:var(--ink-muted)}
+
+/* Question 1 */
+.q1-head{display:flex;flex-direction:column;gap:3px;margin-top:2px}
+.q1-title{font-family:var(--font-sans);font-size:1.42rem;line-height:1.2;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.q1-sub{font-size:.9rem;line-height:1.45;color:var(--ink-secondary)}
+.hero-screen .decade-grid{gap:10px}
+.hero-screen .decade-photo-wrap{height:110px;padding-top:4px}
+.hero-screen .decade-btn-footer{padding:10px 12px}
+.hero-screen .decade-btn .d-main{font-size:1.15rem}
+.hero-screen .decade-btn .d-sub{font-size:.72rem}
+.hero-screen .trust-micro-row{gap:6px 12px;font-size:.72rem}
+
+/* Review-style rating bar (green squares, white stars) */
+.rv-bar{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 12px;background:#fff;border:1px solid var(--border);border-radius:14px;text-align:center}
+.rv-top{display:flex;align-items:center;gap:8px}
+.rv-stars{display:inline-flex;gap:2px}
+.rv-sq{display:inline-flex;align-items:center;justify-content:center;background:#00B67A;border-radius:2px}
+.rv-sq svg{display:block}
+.rv-score{font-size:.95rem;font-weight:700;color:var(--ink)}
+.rv-of{font-size:.78rem;font-weight:500;color:var(--ink-muted);margin-left:-4px}
+.rv-text{font-size:.8rem;font-weight:600;line-height:1.35;color:var(--ink-secondary)}
+.rv-bar.rv-inline{background:transparent;border:none;padding:0;align-items:flex-start;text-align:left}
+.review-card .rv-stars{margin-bottom:2px}
+.rv-bar.rv-hero{background:transparent;border:none;padding:2px 0 0;gap:4px}
+.rv-hero .rv-text{font-size:.78rem}

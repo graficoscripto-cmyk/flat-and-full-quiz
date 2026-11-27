@@ -1,4 +1,4 @@
-/* Flat & Full — visual components (HTML/CSS/SVG + GSAP). Images from /assets/quiz-v2/ with SVG fallbacks. */
+/* Flat & Full: visual components (HTML/CSS/SVG + GSAP). Images from /assets/quiz-v2/ with SVG fallbacks. */
 (function () {
   const V2 = '/assets/quiz-v2/';
   const ICO = (p, extra) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra || ''}>${p}</svg>`;
@@ -154,7 +154,7 @@
       { l: 'Energy', a: '3 PM crash', b: 'Steady', w: 74 }
     ];
     return `<div class="nvd">
-      <div class="nvd-head"><span class="eyebrow sage" style="margin:0">Now vs. Day 21 Goal</span></div>
+      <div class="nvd-head"><span class="eyebrow sage" style="margin:0">Now vs. Day 21 goal</span></div>
       <div class="nvd-pair">
         <figure>${bellyThumb(key, 'now')}<figcaption>Now</figcaption></figure>
         <svg class="nvd-arrow" viewBox="0 0 40 24" width="40" height="24" aria-hidden="true"><path d="M3 12h30M25 4l9 8-9 8" fill="none" stroke="#C86D51" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -171,7 +171,7 @@
   /* ---------- curves: restrictive vs savory reset ---------- */
   function curveCompare() {
     return `<div class="diagram-box curve-box">
-      <div class="diagram-title">How Your Body Shifts in 21 Days</div>
+      <div class="diagram-title">How your body changes over 21 days</div>
       <svg viewBox="0 0 360 210" width="100%" role="img" aria-label="Restrictive 1,200-calorie diets rebound with cortisol, while the Flat and Calm savory reset steadily descends">
         <line x1="20" y1="40" x2="340" y2="40" stroke="#ECE6DD" stroke-dasharray="3 3"/>
         <line x1="20" y1="90" x2="340" y2="90" stroke="#ECE6DD" stroke-dasharray="3 3"/>
@@ -180,12 +180,12 @@
         <path id="cv-green" d="M22 52 C90 60 140 96 200 120 C260 142 300 150 338 156" fill="none" stroke="#2E4A3E" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
         <circle cx="22" cy="52" r="5.5" fill="#fff" stroke="#C86D51" stroke-width="2.5"/>
         <circle id="cv-dot" cx="338" cy="156" r="6.5" fill="#2E4A3E" stroke="#fff" stroke-width="2.5" opacity="0"/>
-        <text x="22" y="30" fill="#58605B" font-size="10.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Day 1</text>
-        <text x="300" y="30" fill="#58605B" font-size="10.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Day 21</text>
+        <text x="22" y="30" fill="#58605B" font-size="10.5" font-weight="700" font-family="Montserrat, sans-serif">Day 1</text>
+        <text x="300" y="30" fill="#58605B" font-size="10.5" font-weight="700" font-family="Montserrat, sans-serif">Day 21</text>
       </svg>
       <div class="curve-legend">
-        <span class="lg red"><i></i>Restrictive 1,200-kcal Diets (Cortisol Rebound)</span>
-        <span class="lg green"><i></i>Flat &amp; Calm 5-Ingredient Savory Reset</span>
+        <span class="lg red"><i></i>Strict 1,200-calorie diets (cortisol rebound)</span>
+        <span class="lg green"><i></i>Flat &amp; Calm savory 5-ingredient reset</span>
       </div>
     </div>`;
   }
