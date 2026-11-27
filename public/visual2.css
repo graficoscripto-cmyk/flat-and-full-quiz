@@ -217,3 +217,52 @@ body{letter-spacing:-.005em}
 .review-card .rv-stars{margin-bottom:2px}
 .rv-bar.rv-hero{background:transparent;border:none;padding:2px 0 0;gap:4px}
 .rv-hero .rv-text{font-size:.78rem}
+
+/* ===== v12: Chart colors (red = bad, green = good), compact height/weight, reviews, recipe toggle ===== */
+:root{--good:#16A34A;--good-2:#22C55E;--good-soft:#DCFCE7;--bad:#DC2626;--bad-2:#EF4444;--bad-soft:#FEE2E2}
+.curve-legend .red i{border-color:var(--bad)}
+.curve-legend .green i{border-color:var(--good)}
+.fc-fill{background:var(--good)}
+.fc-knob{border-color:var(--good)}
+.fc-tip{background:var(--good)}
+.fc-chip{background:var(--good-soft);color:#15803D}
+.proj2-n{background:var(--good)}
+.proj2-n.n0{background:var(--bad)}
+.proj2-card.hl{background:#F0FDF4;border-color:#BBF7D0}
+.bmi-bar{background:linear-gradient(90deg,#22C55E 0%,#16A34A 35%,#F59E0B 66%,#DC2626 100%);background-size:100% 100%;animation:none}
+.bmi-marker{border-color:var(--ink)}
+.nvd-stage.now-stage{background:linear-gradient(180deg,#FEF2F2 0%,#FEE2E2 100%);border-color:#FECACA}
+.nvd-stage.goal-stage{background:linear-gradient(180deg,#F0FDF4 0%,#DCFCE7 100%);border-color:#BBF7D0}
+.nvd-tag.now-tag{color:var(--bad);border-color:#FECACA}
+.nvd-tag.goal-tag{background:var(--good)}
+.nvd-badge em{color:var(--bad)}.nvd-badge strong{color:var(--good)}
+.nvd-track2{background:linear-gradient(90deg,#DC2626 0%,#F59E0B 45%,#16A34A 100%)}
+.nvd-mark{border-color:var(--good);animation-name:nvdpulse2}
+@keyframes nvdpulse2{0%{box-shadow:0 0 0 0 rgba(22,163,74,.5)}100%{box-shadow:0 0 0 12px rgba(22,163,74,0)}}
+.nvd-pair figcaption{color:var(--bad)}.nvd-pair figcaption.goal{color:var(--good)}
+.cmp-line.yes i{background:var(--good)}
+.cmp-line.no i{background:var(--bad-soft);color:var(--bad)}
+
+/* Screen 11: compact US-only height & weight */
+.hw-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hw-grid .hw-weight{grid-column:1 / -1}
+.hw-field{padding:8px 8px 8px;border-width:1.5px;border-radius:14px;box-shadow:none;gap:4px}
+.hw-field .field-label{font-size:.72rem;text-align:center}
+.hw-field .num-wrap{gap:4px}
+.hw-field .num-wrap .input-field{height:42px;font-size:1.45rem;min-width:36px}
+.hw-field .step-btn{width:36px;height:36px;font-size:1.25rem}
+.hw-weight .num-wrap .input-unit{display:inline-block;padding:3px 9px}
+.hw-screen .bmi-card{padding:14px 14px;gap:9px}
+.hw-screen .bmi-big{font-size:1.6rem;padding:7px 12px}
+
+/* Screen 14: review-style testimonials */
+.rv-list{display:flex;flex-direction:column;gap:10px}
+.rv-list-head{display:flex;align-items:center;justify-content:center;gap:8px;font-size:.82rem;color:var(--ink-secondary)}
+.rv-list-head strong{color:var(--ink)}
+.rv-card{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--border);border-radius:14px;padding:13px 14px;box-shadow:0 2px 8px rgba(28,35,31,.04)}
+.rv-title{font-size:.95rem;font-weight:700;line-height:1.3;color:var(--ink)}
+.rv-card .review-quote{font-size:.9rem;line-height:1.55;color:var(--ink-secondary)}
+.rv-card .review-author{font-size:.78rem;font-weight:700;color:var(--ink)}
+
+/* Paywall recipe: collapsed by default, toggle is reliable */
+.recipe-details[hidden]{display:none !important}

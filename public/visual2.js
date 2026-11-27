@@ -80,8 +80,8 @@
       <div class="diagram-title">How your body changes over 21 days</div>
       <svg viewBox="0 0 360 236" width="100%" role="img" aria-label="Restrictive 1,200-calorie diets rebound with cortisol, while the Flat and Calm savory reset steadily descends over 21 days">
         <defs>
-          <linearGradient id="cv2g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4A3E" stop-opacity=".28"/><stop offset="1" stop-color="#2E4A3E" stop-opacity="0"/></linearGradient>
-          <linearGradient id="cv2r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C86D51" stop-opacity=".16"/><stop offset="1" stop-color="#C86D51" stop-opacity="0"/></linearGradient>
+          <linearGradient id="cv2g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16A34A" stop-opacity=".28"/><stop offset="1" stop-color="#16A34A" stop-opacity="0"/></linearGradient>
+          <linearGradient id="cv2r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DC2626" stop-opacity=".16"/><stop offset="1" stop-color="#DC2626" stop-opacity="0"/></linearGradient>
           <clipPath id="cv2clip"><rect id="cv2-clip" x="0" y="0" width="0" height="236"/></clipPath>
         </defs>
         <g stroke="#ECE6DD" stroke-width="1">
@@ -94,14 +94,14 @@
         </g>
         <g clip-path="url(#cv2clip)">
           <path d="M36 62 C62 64 84 150 120 152 C156 154 172 80 206 82 C240 84 258 140 288 142 C308 143 322 108 336 98 L336 206 L36 206Z" fill="url(#cv2r)"/>
-          <path d="M36 62 C62 64 84 150 120 152 C156 154 172 80 206 82 C240 84 258 140 288 142 C308 143 322 108 336 98" fill="none" stroke="#C86D51" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="6 4"/>
+          <path d="M36 62 C62 64 84 150 120 152 C156 154 172 80 206 82 C240 84 258 140 288 142 C308 143 322 108 336 98" fill="none" stroke="#DC2626" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="6 4"/>
         </g>
         <path d="M36 62 C100 70 150 112 206 142 C256 168 296 178 336 182 L336 206 L36 206Z" fill="url(#cv2g)" id="cv2-area" opacity="0"/>
-        <path id="cv2-green" d="M36 62 C100 70 150 112 206 142 C256 168 296 178 336 182" fill="none" stroke="#2E4A3E" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
-        <circle cx="36" cy="62" r="5.5" fill="#fff" stroke="#C86D51" stroke-width="2.5"/>
-        <g id="cv2-red-badge" opacity="0"><rect x="206" y="52" width="130" height="22" rx="11" fill="#C86D51"/><text x="271" y="67" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="10" font-weight="800" fill="#fff">Strict diets ✕</text></g>
-        <g id="cv2-dot" opacity="0"><circle id="cv2-pulse" cx="336" cy="182" r="9" fill="#2E4A3E" opacity=".25"/><circle cx="336" cy="182" r="6.5" fill="#2E4A3E" stroke="#fff" stroke-width="2.5"/></g>
-        <g id="cv2-green-badge" opacity="0"><rect x="196" y="188" width="140" height="22" rx="11" fill="#2E4A3E"/><text x="266" y="203" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="10" font-weight="800" fill="#fff">Flat &amp; Calm Reset ✓</text></g>
+        <path id="cv2-green" d="M36 62 C100 70 150 112 206 142 C256 168 296 178 336 182" fill="none" stroke="#16A34A" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+        <circle cx="36" cy="62" r="5.5" fill="#fff" stroke="#DC2626" stroke-width="2.5"/>
+        <g id="cv2-red-badge" opacity="0"><rect x="206" y="52" width="130" height="22" rx="11" fill="#DC2626"/><text x="271" y="67" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="10" font-weight="800" fill="#fff">Strict diets ✕</text></g>
+        <g id="cv2-dot" opacity="0"><circle id="cv2-pulse" cx="336" cy="182" r="9" fill="#16A34A" opacity=".25"/><circle cx="336" cy="182" r="6.5" fill="#16A34A" stroke="#fff" stroke-width="2.5"/></g>
+        <g id="cv2-green-badge" opacity="0"><rect x="196" y="188" width="140" height="22" rx="11" fill="#16A34A"/><text x="266" y="203" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="10" font-weight="800" fill="#fff">Flat &amp; Calm Reset ✓</text></g>
       </svg>
       <div class="curve-legend">
         <span class="lg red"><i></i>Strict 1,200-calorie diets (cortisol rebound)</span>
@@ -121,14 +121,14 @@
     ];
     return `<div class="chart-card proj2">
       <svg viewBox="0 0 360 232" width="100%" role="img" aria-label="Projected pacing: today, day 7, day 21 and week 6">
-        <defs><linearGradient id="pj2g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4A3E" stop-opacity=".34"/><stop offset="1" stop-color="#2E4A3E" stop-opacity=".02"/></linearGradient></defs>
+        <defs><linearGradient id="pj2g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16A34A" stop-opacity=".34"/><stop offset="1" stop-color="#16A34A" stop-opacity=".02"/></linearGradient></defs>
         <g stroke="#ECE6DD"><line x1="24" y1="48" x2="342" y2="48"/><line x1="24" y1="98" x2="342" y2="98"/><line x1="24" y1="148" x2="342" y2="148"/><line x1="24" y1="198" x2="342" y2="198" stroke="#D3C8B8"/></g>
         <path id="pj2-area" d="M36 52 C70 58 90 80 112 88 C150 102 185 128 220 140 C255 152 290 164 318 168 L318 198 L36 198Z" fill="url(#pj2g)" opacity="0"/>
-        ${pts.map((p, i) => `<line class="pj2-v" x1="${p[0]}" y1="${p[1]}" x2="${p[0]}" y2="198" stroke="${i === 2 ? '#2E4A3E' : '#B9B1A2'}" stroke-width="1.4" stroke-dasharray="4 4" opacity="0"/>`).join('')}
-        <path id="pj2-curve" d="M36 52 C70 58 90 80 112 88 C150 102 185 128 220 140 C255 152 290 164 318 168" fill="none" stroke="#2E4A3E" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
-        ${pts.map((p, i) => `<g class="pj2-pt" opacity="0"><circle cx="${p[0]}" cy="${p[1]}" r="${i === 2 ? 11 : 9.5}" fill="${i === 0 ? '#C86D51' : '#2E4A3E'}" stroke="#fff" stroke-width="2.5"/><text x="${p[0]}" y="${p[1] + 3.8}" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="10.5" font-weight="800" fill="#fff">${i + 1}</text></g>`).join('')}
+        ${pts.map((p, i) => `<line class="pj2-v" x1="${p[0]}" y1="${p[1]}" x2="${p[0]}" y2="198" stroke="${i === 2 ? '#16A34A' : '#B9B1A2'}" stroke-width="1.4" stroke-dasharray="4 4" opacity="0"/>`).join('')}
+        <path id="pj2-curve" d="M36 52 C70 58 90 80 112 88 C150 102 185 128 220 140 C255 152 290 164 318 168" fill="none" stroke="#16A34A" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+        ${pts.map((p, i) => `<g class="pj2-pt" opacity="0"><circle cx="${p[0]}" cy="${p[1]}" r="${i === 2 ? 11 : 9.5}" fill="${i === 0 ? '#DC2626' : '#16A34A'}" stroke="#fff" stroke-width="2.5"/><text x="${p[0]}" y="${p[1] + 3.8}" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="10.5" font-weight="800" fill="#fff">${i + 1}</text></g>`).join('')}
         <g font-family="Montserrat, sans-serif" font-size="10" font-weight="700" fill="#58605B" text-anchor="middle">
-          ${pts.map((p, i) => `<text x="${p[0]}" y="216" ${i === 2 ? 'fill="#2E4A3E"' : ''}>${cards[i].t}</text>`).join('')}
+          ${pts.map((p, i) => `<text x="${p[0]}" y="216" ${i === 2 ? 'fill="#16A34A"' : ''}>${cards[i].t}</text>`).join('')}
         </g>
       </svg>
       <div class="proj2-cards">
@@ -152,7 +152,7 @@
           ${F.bellyThumb(key, 'now', 'sil-nvd')}
         </figure>
         <div class="nvd-chevrons" aria-hidden="true">
-          <svg viewBox="0 0 36 24" width="32" height="22"><path d="M4 5l7 7-7 7M14 5l7 7-7 7M24 5l7 7-7 7" fill="none" stroke="#C86D51" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 36 24" width="32" height="22"><path d="M4 5l7 7-7 7M14 5l7 7-7 7M24 5l7 7-7 7" fill="none" stroke="#16A34A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
         <figure class="nvd-stage goal-stage">
           <span class="nvd-tag goal-tag">Day 21 goal</span>

@@ -52,7 +52,7 @@
     goalKg: 67,
     email: '',
     modalAnswers: { morningRitual: null, groceryList: null },
-    recipeOpen: true,
+    recipeOpen: false,
     openFaq: 0,
     timerSeconds: 14 * 60 + 52,
     timerInterval: null,
@@ -168,7 +168,7 @@
 
   function clearTimers() {
     if (state.builderTimer) {
-      clearInterval(state.builderTimer);
+      clearTimeout(state.builderTimer);
       state.builderTimer = null;
     }
     if (state.timerInterval) {
@@ -678,47 +678,30 @@
 
   // SCREEN 11: Imperial / Metric Height & Weight + Dynamic Gentle BMI Card
   function renderHeightWeight() {
+    state.unit = 'imperial'; // US audience: ft, in and lbs only
     const bmi = calcBmi();
     const meta = bmiMeta(bmi);
 
     stageEl.innerHTML = `
-      <section class="screen">
+      <section class="screen hw-screen">
         <span class="eyebrow">Step 8 · Your starting point</span>
         <h2 class="h2">What’s your height and <em>current weight?</em></h2>
-        <p class="lead">We only use this to size your protein portions and set your 21-day pace. No judgment on any number.</p>
+        <p class="lead">We use this to size your portions and set your pace. No judgment on any number.</p>
 
-        <div class="unit-toggle" role="tablist" aria-label="Measurement units">
-          <button type="button" class="unit-btn ${state.unit === 'imperial' ? 'active' : ''}" data-unit="imperial">Imperial (ft / lbs)</button>
-          <button type="button" class="unit-btn ${state.unit === 'metric' ? 'active' : ''}" data-unit="metric">Metric (cm / kg)</button>
+        <div class="hw-grid">
+          <div class="field-group hw-field">
+            <label class="field-label" for="inp-ft">Height (ft)</label>
+            <div class="input-wrap num-wrap"><button type="button" class="step-btn" data-step="inp-ft" data-d="-1" aria-label="Decrease feet">−</button><input id="inp-ft" type="number" inputmode="numeric" min="4" max="6" class="input-field" value="${state.heightFt}" /><button type="button" class="step-btn plus" data-step="inp-ft" data-d="1" aria-label="Increase feet">+</button></div>
+          </div>
+          <div class="field-group hw-field">
+            <label class="field-label" for="inp-in">Height (in)</label>
+            <div class="input-wrap num-wrap"><button type="button" class="step-btn" data-step="inp-in" data-d="-1" aria-label="Decrease inches">−</button><input id="inp-in" type="number" inputmode="numeric" min="0" max="11" class="input-field" value="${state.heightIn}" /><button type="button" class="step-btn plus" data-step="inp-in" data-d="1" aria-label="Increase inches">+</button></div>
+          </div>
+          <div class="field-group hw-field hw-weight">
+            <label class="field-label" for="inp-lbs">Current weight (lbs)</label>
+            <div class="input-wrap num-wrap"><button type="button" class="step-btn" data-step="inp-lbs" data-d="-1" aria-label="Decrease weight">−</button><input id="inp-lbs" type="number" inputmode="numeric" min="85" max="420" class="input-field" value="${state.weightLbs}" /><span class="input-unit">lbs</span><button type="button" class="step-btn plus" data-step="inp-lbs" data-d="1" aria-label="Increase weight">+</button></div>
+          </div>
         </div>
-
-        ${state.unit === 'imperial' ? `
-          <div class="bio-row">
-            <div class="field-group">
-              <label class="field-label" for="inp-ft">Height (ft)</label>
-              <div class="input-wrap num-wrap"><button type="button" class="step-btn" data-step="inp-ft" data-d="-1" aria-label="Decrease">−</button><input id="inp-ft" type="number" inputmode="numeric" min="4" max="6" class="input-field" value="${state.heightFt}" /><span class="input-unit">ft</span><button type="button" class="step-btn plus" data-step="inp-ft" data-d="1" aria-label="Increase">+</button></div>
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="inp-in">Height (in)</label>
-              <div class="input-wrap num-wrap"><button type="button" class="step-btn" data-step="inp-in" data-d="-1" aria-label="Decrease">−</button><input id="inp-in" type="number" inputmode="numeric" min="0" max="11" class="input-field" value="${state.heightIn}" /><span class="input-unit">in</span><button type="button" class="step-btn plus" data-step="inp-in" data-d="1" aria-label="Increase">+</button></div>
-            </div>
-          </div>
-          <div class="field-group">
-            <label class="field-label" for="inp-lbs">Current weight</label>
-            <div class="input-wrap num-wrap"><button type="button" class="step-btn" data-step="inp-lbs" data-d="-1" aria-label="Decrease">−</button><input id="inp-lbs" type="number" inputmode="numeric" min="85" max="420" class="input-field" value="${state.weightLbs}" /><span class="input-unit">lbs</span><button type="button" class="step-btn plus" data-step="inp-lbs" data-d="1" aria-label="Increase">+</button></div>
-          </div>
-        ` : `
-          <div class="bio-row">
-            <div class="field-group">
-              <label class="field-label" for="inp-cm">Height</label>
-              <div class="input-wrap num-wrap"><button type="button" class="step-btn" data-step="inp-cm" data-d="-1" aria-label="Decrease">−</button><input id="inp-cm" type="number" inputmode="numeric" min="130" max="205" class="input-field" value="${state.heightCm}" /><span class="input-unit">cm</span><button type="button" class="step-btn plus" data-step="inp-cm" data-d="1" aria-label="Increase">+</button></div>
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="inp-kg">Current weight</label>
-              <div class="input-wrap num-wrap"><button type="button" class="step-btn" data-step="inp-kg" data-d="-1" aria-label="Decrease">−</button><input id="inp-kg" type="number" inputmode="numeric" min="40" max="190" class="input-field" value="${state.weightKg}" /><span class="input-unit">kg</span><button type="button" class="step-btn plus" data-step="inp-kg" data-d="1" aria-label="Increase">+</button></div>
-            </div>
-          </div>
-        `}
 
         <div class="bmi-card" id="bmi-card">
           <div class="bmi-header"><div class="bmi-top"><strong id="bmi-num" class="bmi-big">${bmi}</strong><div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start"><span class="field-label">Your BMI</span><span class="bmi-badge" id="bmi-label">${escapeHtml(meta.label)}</span></div></div></div>
@@ -746,38 +729,13 @@
       document.getElementById('bmi-note').textContent = m.note;
     }
 
-    stageEl.querySelectorAll('.unit-btn').forEach(b => {
-      b.addEventListener('click', () => {
-        const nextUnit = b.dataset.unit;
-        if (nextUnit !== state.unit) {
-          if (nextUnit === 'metric') {
-            state.heightCm = Math.round(getHeightInches() * 2.54);
-            state.weightKg = Math.round(state.weightLbs / 2.20462);
-            state.goalKg = Math.round(state.goalLbs / 2.20462);
-          } else {
-            const totalIn = Math.round(state.heightCm / 2.54);
-            state.heightFt = Math.floor(totalIn / 12);
-            state.heightIn = totalIn % 12;
-            state.weightLbs = Math.round(state.weightKg * 2.20462);
-            state.goalLbs = Math.round(state.goalKg * 2.20462);
-          }
-          state.unit = nextUnit;
-          renderHeightWeight();
-        }
-      });
-    });
-
     const ft = document.getElementById('inp-ft');
     const inch = document.getElementById('inp-in');
     const lbs = document.getElementById('inp-lbs');
-    const cm = document.getElementById('inp-cm');
-    const kg = document.getElementById('inp-kg');
 
     if (ft) ft.addEventListener('input', () => { state.heightFt = Number(ft.value) || 5; refreshBmiDom(); });
     if (inch) inch.addEventListener('input', () => { state.heightIn = Number(inch.value) || 0; refreshBmiDom(); });
     if (lbs) lbs.addEventListener('input', () => { state.weightLbs = Number(lbs.value) || 150; refreshBmiDom(); });
-    if (cm) cm.addEventListener('input', () => { state.heightCm = Number(cm.value) || 165; refreshBmiDom(); });
-    if (kg) kg.addEventListener('input', () => { state.weightKg = Number(kg.value) || 70; refreshBmiDom(); });
 
     document.getElementById('btn-continue').addEventListener('click', next);
   }
@@ -878,6 +836,12 @@
     document.getElementById('btn-continue').addEventListener('click', next);
   }
 
+  const REVIEWS = [
+    { title: 'My jeans button again', text: 'I used to look six months pregnant after lunch and raid the pantry at 9 PM. Three lunches in, my jeans buttoned easily and my evenings were finally quiet.', name: 'Susan R., 56' },
+    { title: 'Real food, not sad salads', text: 'Eggs, steak, shrimp. Actual meals that take me about ten minutes. I’m not digging through the pantry at 3 PM anymore.', name: 'Linda M., 61' },
+    { title: 'Simple enough that I stuck with it', text: 'Five ingredients is the only reason I kept going. I shop at Aldi and everything is there. The bloating after dinner was the first thing to go.', name: 'Karen T., 49' },
+  ];
+
   // SCREEN 14: Building Your 21-Day Plan (0-100% + 2 Yes/No Micro-Modals)
   function renderBuilding() {
     stageEl.innerHTML = `
@@ -909,10 +873,16 @@
           </div>
         </div>
 
-        <div class="review-card mt-4">
-          <div class="review-stars" role="img" aria-label="5 out of 5 stars">${ratingStars(18)}</div>
-          <p class="review-quote">“I used to look six months pregnant after lunch and raid the pantry at 9 PM. Three lunches in, my jeans buttoned easily and my evenings were finally quiet.”</p>
-          <span class="review-author">Susan R., 56 · Illustrative reader feedback</span>
+        <div class="rv-list mt-4">
+          <div class="rv-list-head">${ratingStars(18)}<span><strong>4.9</strong> out of 5 from women 45+</span></div>
+          ${REVIEWS.map(r => `
+            <article class="review-card rv-card">
+              <div class="rv-card-top">${ratingStars(16)}</div>
+              <h4 class="rv-title">${escapeHtml(r.title)}</h4>
+              <p class="review-quote">“${escapeHtml(r.text)}”</p>
+              <span class="review-author">${escapeHtml(r.name)}</span>
+            </article>`).join('')}
+          <p class="small-note text-center">Illustrative reader feedback. Individual results vary.</p>
         </div>
       </section>
     `;
@@ -947,7 +917,10 @@
       });
     }
 
-    state.builderTimer = setInterval(() => {
+    function tick() {
+      if (SCREENS[state.index].id !== 'building') return;
+      // Fast until the 2nd question, then ~4.5 s from 74% to 100% so the reviews below can be read
+      state.builderTimer = setTimeout(tick, pct >= 74 ? 340 : 65);
       if (paused) return;
       pct += 2;
       if (pct > 100) pct = 100;
@@ -988,13 +961,13 @@
       if (pct >= 100) {
         s3.classList.remove('active'); s3.classList.add('done');
         s3.querySelector('.b-status').textContent = 'Ready';
-        clearInterval(state.builderTimer);
-        state.builderTimer = null;
-        setTimeout(() => {
+        clearTimeout(state.builderTimer);
+        state.builderTimer = setTimeout(() => {
           if (SCREENS[state.index].id === 'building') next();
-        }, 450);
+        }, 1200);
       }
-    }, 65);
+    }
+    state.builderTimer = setTimeout(tick, 65);
   }
 
   // SCREEN 15: Email Capture

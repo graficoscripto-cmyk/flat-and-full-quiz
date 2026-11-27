@@ -20,8 +20,8 @@
     flat:     { file: 'belly-flat-goal.webp',    b: 0, label: 'Flat & calm' }
   };
   function bellySvg(b, tone) {
-    const stroke = tone === 'goal' ? '#2E4A3E' : '#C86D51';
-    const fill = tone === 'goal' ? '#EAF1ED' : '#FBF1EC';
+    const stroke = tone === 'goal' ? '#16A34A' : '#DC2626';
+    const fill = tone === 'goal' ? '#DCFCE7' : '#FEE2E2';
     return `<svg viewBox="0 0 100 140" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <rect width="100" height="140" fill="${fill}"/>
       <circle cx="50" cy="20" r="11" fill="#fff" stroke="${stroke}" stroke-width="2" opacity=".9"/>
@@ -86,21 +86,21 @@
       </div>
       <div class="fcard fc-ring1">
         <div class="fc-title">10-Min Cortisol Reset</div>
-        ${ring(70, '#2E4A3E', '#DDE9E2', 86, '7/10', 'min')}
+        ${ring(70, '#16A34A', '#DCFCE7', 86, '7/10', 'min')}
         <div class="fc-sub">Evening calm ritual</div>
       </div>
       <div class="fcard fc-ring2">
         <div class="fc-title">5-Ingredient Savory Tracker</div>
-        ${ring(60, '#C86D51', '#F3DDD3', 72, '3/5', 'today')}
+        ${ring(60, '#22C55E', '#DCFCE7', 72, '3/5', 'today')}
       </div>
       <div class="fcard fc-chart">
         <div class="fc-chip">Next 21 days</div>
         <svg viewBox="0 0 160 70" width="100%" aria-hidden="true">
-          <defs><linearGradient id="fcg${o.uid || 0}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4A3E" stop-opacity=".25"/><stop offset="1" stop-color="#2E4A3E" stop-opacity="0"/></linearGradient></defs>
+          <defs><linearGradient id="fcg${o.uid || 0}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16A34A" stop-opacity=".25"/><stop offset="1" stop-color="#16A34A" stop-opacity="0"/></linearGradient></defs>
           <path d="M8 14 L58 24 L110 46 L150 54 L150 66 L8 66Z" fill="url(#fcg${o.uid || 0})"/>
-          <path class="fc-line" d="M8 14 L58 24 L110 46 L150 54" fill="none" stroke="#2E4A3E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="200" stroke-dashoffset="200"/>
-          <circle cx="8" cy="14" r="3.6" fill="#fff" stroke="#C86D51" stroke-width="2"/>
-          <circle cx="150" cy="54" r="3.6" fill="#fff" stroke="#2E4A3E" stroke-width="2"/>
+          <path class="fc-line" d="M8 14 L58 24 L110 46 L150 54" fill="none" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="200" stroke-dashoffset="200"/>
+          <circle cx="8" cy="14" r="3.6" fill="#fff" stroke="#DC2626" stroke-width="2"/>
+          <circle cx="150" cy="54" r="3.6" fill="#fff" stroke="#16A34A" stroke-width="2"/>
         </svg>
         <div class="fc-row"><span>Today</span><span><b>Day 21</b></span></div>
       </div>
@@ -157,7 +157,7 @@
       <div class="nvd-head"><span class="eyebrow sage" style="margin:0">Now vs. Day 21 goal</span></div>
       <div class="nvd-pair">
         <figure>${bellyThumb(key, 'now')}<figcaption>Now</figcaption></figure>
-        <svg class="nvd-arrow" viewBox="0 0 40 24" width="40" height="24" aria-hidden="true"><path d="M3 12h30M25 4l9 8-9 8" fill="none" stroke="#C86D51" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="nvd-arrow" viewBox="0 0 40 24" width="40" height="24" aria-hidden="true"><path d="M3 12h30M25 4l9 8-9 8" fill="none" stroke="#DC2626" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <figure>${bellyThumb('flat', 'goal')}<figcaption class="goal">Day 21 goal</figcaption></figure>
       </div>
       <div class="nvd-bars">
@@ -176,10 +176,10 @@
         <line x1="20" y1="40" x2="340" y2="40" stroke="#ECE6DD" stroke-dasharray="3 3"/>
         <line x1="20" y1="90" x2="340" y2="90" stroke="#ECE6DD" stroke-dasharray="3 3"/>
         <line x1="20" y1="140" x2="340" y2="140" stroke="#ECE6DD" stroke-dasharray="3 3"/>
-        <path id="cv-red" d="M22 52 L62 98 L92 70 L138 112 L170 82 L214 118 L246 90 L290 120 L338 96" fill="none" stroke="#C86D51" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 7" pathLength="100"/>
-        <path id="cv-green" d="M22 52 C90 60 140 96 200 120 C260 142 300 150 338 156" fill="none" stroke="#2E4A3E" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
-        <circle cx="22" cy="52" r="5.5" fill="#fff" stroke="#C86D51" stroke-width="2.5"/>
-        <circle id="cv-dot" cx="338" cy="156" r="6.5" fill="#2E4A3E" stroke="#fff" stroke-width="2.5" opacity="0"/>
+        <path id="cv-red" d="M22 52 L62 98 L92 70 L138 112 L170 82 L214 118 L246 90 L290 120 L338 96" fill="none" stroke="#DC2626" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 7" pathLength="100"/>
+        <path id="cv-green" d="M22 52 C90 60 140 96 200 120 C260 142 300 150 338 156" fill="none" stroke="#16A34A" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+        <circle cx="22" cy="52" r="5.5" fill="#fff" stroke="#DC2626" stroke-width="2.5"/>
+        <circle id="cv-dot" cx="338" cy="156" r="6.5" fill="#16A34A" stroke="#fff" stroke-width="2.5" opacity="0"/>
         <text x="22" y="30" fill="#58605B" font-size="10.5" font-weight="700" font-family="Montserrat, sans-serif">Day 1</text>
         <text x="300" y="30" fill="#58605B" font-size="10.5" font-weight="700" font-family="Montserrat, sans-serif">Day 21</text>
       </svg>
