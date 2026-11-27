@@ -1139,7 +1139,6 @@
   }
 
   // Stripe checkout: 3 plans with anchoring.
-  // 1 Month is live; 3 Months and 6 Months stay safely guarded until their Stripe Payment Link URLs are filled below.
   const STRIPE_CHECKOUT_URL = 'https://buy.stripe.com/4gM8wQ9Rl8F59Zica44Vy01';
   const PLANS = [
     {
@@ -1162,7 +1161,7 @@
       perMo: '~$8.33/mo',
       perWk: '~$1.92/wk',
       oldMo: '$9.90',
-      url: '', // Pending Stripe Payment Link for 3 Months ($24.99 / 3 mos)
+      url: 'https://buy.stripe.com/7sY28sfbF2gH8Ve3Dy4Vy02',
     },
     {
       id: '6m',
@@ -1173,7 +1172,7 @@
       perMo: '~$5.50/mo',
       perWk: '~$1.27/wk',
       oldMo: '$9.90',
-      url: '', // Pending Stripe Payment Link for 6 Months ($32.99 / 6 mos)
+      url: 'https://buy.stripe.com/fZu5kEd3x4oP4EY0rm4Vy03',
     },
   ];
 
@@ -1208,7 +1207,6 @@
     function offerMarkup(pos) {
       const boxId = pos === 'bottom' ? 'offer-box-bottom' : 'offer-box';
       const ctaId = pos === 'bottom' ? 'btn-unlock-cta-bottom' : 'btn-unlock-cta';
-      const pendingId = `offer-pending-${pos}`;
       return `
         <div class="offer-box" id="${boxId}">
           <div class="offer-top-row">
@@ -1245,10 +1243,6 @@
             <li class="shield-item"><span class="shield-icon">${CHECK_SVG}</span><span>No surprise charges. Cancel with one email.</span></li>
             <li class="shield-item"><span class="shield-icon">${CHECK_SVG}</span><span>30-day money-back guarantee</span></li>
           </ul>
-          <div class="offer-pending" id="${pendingId}" hidden>
-            <span id="${pendingId}-txt"></span>
-            <button type="button" class="offer-pending-btn" data-pick-1m="${pos}">Switch to 1 Month ($9.90/mo)</button>
-          </div>
           <button type="button" class="btn-primary btn-terracotta" id="${ctaId}">
             <span>Get my 21-day plan</span> ${ARROW_SVG}
           </button>
@@ -1364,13 +1358,9 @@
         c.classList.toggle('selected', active);
         c.setAttribute('aria-checked', String(active));
       });
-      stageEl.querySelectorAll('.offer-pending').forEach(el => { el.hidden = true; });
     }
     stageEl.querySelectorAll('.plan-card').forEach(card => {
       card.addEventListener('click', () => selectPlan(card.dataset.plan));
-    });
-    stageEl.querySelectorAll('[data-pick-1m]').forEach(btn => {
-      btn.addEventListener('click', () => selectPlan('1m'));
     });
 
     // Fixed top banner: countdown + CTA only (no price)
@@ -1436,15 +1426,6 @@
     function goToStripeCheckout(btnPos) {
       if (window.FFT) FFT.checkout(btnPos);
       const plan = PLANS.find(p => p.id === state.selectedPlan) || PLANS[0];
-      if (!plan || !plan.url) {
-        const box = document.getElementById(`offer-pending-${btnPos}`);
-        const txt = document.getElementById(`offer-pending-${btnPos}-txt`);
-        if (box && txt) {
-          txt.textContent = `The ${plan ? plan.label : 'selected'} checkout link is being finalized. You can start today with the 1 Month plan ($9.90/mo).`;
-          box.hidden = false;
-        }
-        return;
-      }
       const u = new URL(plan.url);
       u.searchParams.set('locale', 'en');
       if (state.email && state.email.includes('@')) {

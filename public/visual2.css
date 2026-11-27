@@ -401,8 +401,5 @@ body.has-pw-topbar .stage{padding-top:calc(72px + env(safe-area-inset-top,0px))}
 .plan-old{font-size:.75rem;color:var(--ink-muted);text-decoration:line-through;font-weight:600}
 .plan-mo{font-size:.98rem;font-weight:700;color:var(--ink);white-space:nowrap}
 .plan-wk{font-size:.72rem;font-weight:600;color:var(--ink-secondary);white-space:nowrap}
-.offer-pending{background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:11px 12px;font-size:.8rem;line-height:1.45;color:#78350F;display:flex;flex-direction:column;gap:8px}
-.offer-pending[hidden]{display:none !important}
-.offer-pending-btn{align-self:flex-start;background:#fff;border:1px solid #F59E0B;color:#92400E;border-radius:999px;padding:6px 12px;font-size:.75rem;font-weight:700}
 .final-offer-wrap{display:flex;flex-direction:column;gap:12px}
 .final-offer-head{text-align:center;display:flex;flex-direction:column;gap:4px}
