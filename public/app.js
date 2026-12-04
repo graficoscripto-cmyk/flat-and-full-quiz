@@ -292,59 +292,55 @@
     if (window.FFV) FFV.animate(stageEl);
   }
 
-  // SCREEN 1: Compact Claire card + Question 1 (decade) above the fold
+  // SCREEN 1: Claire minimalista (pílula) + headline forte + pergunta direta de idade acima da dobra
   function renderHero() {
     stageEl.innerHTML = `
       <section class="screen hero-screen">
-        <div class="hero-card hero-compact">
-          <div class="hero-media">
-            <img src="/assets/quiz-v2/claire-hero-v9.webp?v=9" alt="Claire Monroe, 53, in her kitchen with a savory bowl" loading="eager" fetchpriority="high" decoding="async" />
-          </div>
-          <div class="hero-body">
-            <span class="eyebrow">The 21-Day Flat &amp; Calm Reset</span>
-            <p class="hero-quote">“I stopped starving myself, and <span class="highlight">my menopause belly finally went down.</span>”</p>
-            <span class="hero-by">Claire Monroe, 53</span>
-          </div>
+        <h1 class="hero-headline">Free 60-second gut check: get quick, easy recipes from ingredients you already have to <span class="hl-underline">flatten the menopause belly</span>.</h1>
+
+        <div class="claire-pill">
+          <img class="claire-pill-avatar" src="/assets/quiz-v2/claire-hero-v9.webp?v=9" alt="Claire Monroe" loading="eager" fetchpriority="high" decoding="async" />
+          <span class="claire-pill-text"><strong>Claire Monroe, 53</strong> · 21-Day Flat &amp; Calm Reset</span>
         </div>
 
-        ${ratingBar('4.9', '2,400+ women 45+ tried the 21-day recipe reset', 'rv-boxed')}
-
         <div class="q1-head">
-          <h1 class="q1-title">Which decade are you in?</h1>
-          <p class="q1-sub">Your recipes change a little for each one.</p>
+          <h2 class="q1-title">What is your age?</h2>
+          <p class="q1-sub">Tap your age to start</p>
         </div>
 
         <div class="decade-grid">
-          <button type="button" class="decade-btn" data-decade="40s" data-label="40s (40 to 49)">
+          <button type="button" class="decade-btn" data-decade="40s" data-label="40–49">
             <div class="decade-btn-footer">
-              <div class="decade-btn-text"><span class="d-main">40s</span><span class="d-sub">Ages 40 to 49</span></div>
+              <div class="decade-btn-text"><span class="d-main">40–49</span></div>
               ${CHEVRON_SVG}
             </div>
           </button>
-          <button type="button" class="decade-btn" data-decade="50s" data-label="50s (50 to 59)">
+          <button type="button" class="decade-btn" data-decade="50s" data-label="50–59">
             <div class="decade-btn-footer">
-              <div class="decade-btn-text"><span class="d-main">50s</span><span class="d-sub">Ages 50 to 59</span></div>
+              <div class="decade-btn-text"><span class="d-main">50–59</span></div>
               ${CHEVRON_SVG}
             </div>
           </button>
-          <button type="button" class="decade-btn" data-decade="60s" data-label="60s (60 to 69)">
+          <button type="button" class="decade-btn" data-decade="60s" data-label="60–69">
             <div class="decade-btn-footer">
-              <div class="decade-btn-text"><span class="d-main">60s</span><span class="d-sub">Ages 60 to 69</span></div>
+              <div class="decade-btn-text"><span class="d-main">60–69</span></div>
               ${CHEVRON_SVG}
             </div>
           </button>
           <button type="button" class="decade-btn" data-decade="70+" data-label="70+">
             <div class="decade-btn-footer">
-              <div class="decade-btn-text"><span class="d-main">70+</span><span class="d-sub">70 and up</span></div>
+              <div class="decade-btn-text"><span class="d-main">70+</span></div>
               ${CHEVRON_SVG}
             </div>
           </button>
         </div>
 
         <div class="trust-micro-row">
-          <span class="trust-micro-item">${CHECK_SVG} 2-minute quiz</span>
-          <span class="trust-micro-item">${CHECK_SVG} Personalized to your stage</span>
+          <span class="trust-micro-item">${CHECK_SVG} Takes 60 seconds</span>
+          <span class="trust-micro-item">${CHECK_SVG} Free and private</span>
         </div>
+
+        <p class="hero-proof">Already tried by 2,400+ women over 45</p>
       </section>
     `;
 
@@ -1133,7 +1129,7 @@
       if (!name) { err.textContent = 'Please add your first name.'; err.style.display = 'block'; return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) { err.textContent = 'Please enter a valid email.'; err.style.display = 'block'; return; }
       state.firstName = (name.charAt(0).toUpperCase() + name.slice(1)).slice(0, 30);
-      state.email = val; if (window.FFT) FFT.email();
+      state.email = val; if (window.FFT) FFT.email(state.email, state.firstName);
       next();
     });
   }

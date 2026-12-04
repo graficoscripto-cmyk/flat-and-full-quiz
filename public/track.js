@@ -9,14 +9,20 @@
   const sid = store(sessionStorage, 'ff_sid', rnd);
   const vid = store(localStorage, 'ff_vid', rnd);
   const utm = JSON.parse(store(sessionStorage, 'ff_utm', () => { const o = {}; KEYS.forEach((k) => { if (q.get(k)) o[k] = q.get(k); }); return JSON.stringify(o); }));
-  const test = store(sessionStorage, 'ff_test', () => (q.get('debug') === '1' || q.get('preview') === '1' || utm.utm_source === 'teste' || /localhost|127\.0\.0\.1|-preview/.test(location.hostname) || navigator.webdriver ? '1' : '0')) === '1';
+  // ?team=1 (ou um utm_source de equipe) marca o aparelho como equipe: todo evento sai com test=true enquanto durar.
+  const TEAM_SRC = ['teste', 'test', 'openbot', 'equipe', 'team'];
+  if (q.get('team') === '1' || TEAM_SRC.includes(String(utm.utm_source || '').toLowerCase())) { try { localStorage.setItem('ff_team', '1'); } catch (e) {} }
+  const isTeam = (() => { try { return localStorage.getItem('ff_team') === '1'; } catch (e) { return false; } })();
+  const test = isTeam || store(sessionStorage, 'ff_test', () => (q.get('debug') === '1' || q.get('preview') === '1' || utm.utm_source === 'teste' || /localhost|127\.0\.0\.1|-preview/.test(location.hostname) || navigator.webdriver ? '1' : '0')) === '1';
   const device = window.matchMedia('(max-width: 820px)').matches ? 'mobile' : 'desktop';
+  const tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })();
+  const lang = String(navigator.language || '').slice(0, 12);
   let ref = ''; try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
   const seen = {};
 
   function send(type, extra) {
     if (/localhost|127\.0\.0\.1/.test(location.hostname)) return;
-    const body = JSON.stringify(Object.assign({ type, sid, vid, utm, device, ref, test }, extra || {}));
+    const body = JSON.stringify(Object.assign({ type, sid, vid, utm, device, ref, test, tz, lang }, extra || {}));
     try {
       // text/plain keeps it a simple request (no CORS preflight) and works with sendBeacon on page exit.
       if (navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, new Blob([body], { type: 'text/plain' }))) return;
@@ -76,7 +82,7 @@
       }
       send('answer', extra);
     },
-    email() { send('email_captured', { step: 'email' }); },
+    email(email, firstName) { send('email_captured', { step: 'email', email: email || '', first_name: firstName || '' }); },
     plan(planId) { if (PLAN.test(planId)) send('plan_select', { step: 'paywall', meta: { plan: planId } }); },
     checkout(button, planId) {
       const meta = { button };

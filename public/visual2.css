@@ -193,12 +193,21 @@ body{letter-spacing:-.005em}
 .hero-compact .hero-quote .highlight{font-style:italic;color:var(--sage)}
 .hero-by{font-size:.76rem;font-weight:600;color:var(--ink-muted)}
 
+/* v16: Claire minimalista (pílula) + headline forte + pergunta direta de idade */
+.claire-pill{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;max-width:100%;width:fit-content;box-sizing:border-box;background:#fff;border:1px solid var(--border);border-radius:999px;padding:5px 12px 5px 6px;box-shadow:0 2px 8px rgba(28,35,31,.05)}
+.claire-pill-avatar{width:32px;height:32px;border-radius:50%;object-fit:cover;object-position:50% 18%;flex:none}
+.claire-pill-text{font-size:12px;line-height:1.25;color:var(--ink-muted);min-width:0}
+.claire-pill-text strong{font-weight:700;color:var(--ink)}
+.hero-headline{font-family:var(--font-sans);font-size:clamp(1.25rem,5.4vw,1.34rem);line-height:1.32;font-weight:600;font-style:normal;letter-spacing:-.01em;color:var(--ink);margin:0}
+.hero-headline .hl-underline{font-style:normal;color:inherit;text-decoration:underline;text-decoration-color:#5b9677;text-decoration-thickness:2.5px;text-underline-offset:4px}
+.hero-proof{margin:2px 0 0;text-align:center;font-size:12.5px;line-height:1.4;color:var(--ink-muted)}
+
 /* Question 1 */
 .q1-head{display:flex;flex-direction:column;gap:3px;margin-top:2px}
 .q1-title{font-family:var(--font-sans);font-size:1.42rem;line-height:1.2;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
 .q1-sub{font-size:.9rem;line-height:1.45;color:var(--ink-secondary)}
 .hero-screen .decade-grid{gap:10px}
-.hero-screen .decade-photo-wrap{height:110px;padding-top:4px}
+.hero-screen .decade-photo-wrap{height:96px;padding-top:3px}
 .hero-screen .decade-btn-footer{padding:10px 12px}
 .hero-screen .decade-btn .d-main{font-size:1.15rem}
 .hero-screen .decade-btn .d-sub{font-size:.72rem}
