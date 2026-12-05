@@ -296,12 +296,12 @@
   function renderHero() {
     stageEl.innerHTML = `
       <section class="screen hero-screen">
-        <h1 class="hero-headline">Free 60-second gut check: get quick, easy recipes from ingredients you already have to <span class="hl-underline">flatten the menopause belly</span>.</h1>
-
         <div class="claire-pill">
           <img class="claire-pill-avatar" src="/assets/quiz-v2/claire-hero-v9.webp?v=9" alt="Claire Monroe" loading="eager" fetchpriority="high" decoding="async" />
           <span class="claire-pill-text"><strong>Claire Monroe, 53</strong> · 21-Day Flat &amp; Calm Reset</span>
         </div>
+
+        <h1 class="hero-headline">Free 60-second gut check: get quick, easy recipes from ingredients you already have to <span class="hl-underline">flatten the menopause belly</span>.</h1>
 
         <div class="q1-head">
           <h2 class="q1-title">What is your age?</h2>

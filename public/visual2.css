@@ -183,7 +183,8 @@ body{letter-spacing:-.005em}
 .brand-name{letter-spacing:-.005em}
 
 /* Page 1: compact Claire card */
-.hero-screen{gap:12px}
+.hero-screen{gap:10px;align-items:center;text-align:center}
+.hero-screen>*{width:100%}
 .hero-card.hero-compact{display:flex;align-items:stretch;border-radius:18px}
 .hero-compact .hero-media{width:104px;flex:none;aspect-ratio:auto;min-height:118px}
 .hero-compact .hero-media img{object-position:50% 18%}
@@ -194,8 +195,8 @@ body{letter-spacing:-.005em}
 .hero-by{font-size:.76rem;font-weight:600;color:var(--ink-muted)}
 
 /* v16: Claire minimalista (pílula) + headline forte + pergunta direta de idade */
-.claire-pill{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;max-width:100%;width:fit-content;box-sizing:border-box;background:#fff;border:1px solid var(--border);border-radius:999px;padding:5px 12px 5px 6px;box-shadow:0 2px 8px rgba(28,35,31,.05)}
-.claire-pill-avatar{width:32px;height:32px;border-radius:50%;object-fit:cover;object-position:50% 18%;flex:none}
+.claire-pill{display:inline-flex;align-items:center;justify-content:center;gap:7px;align-self:center;max-width:100%;width:fit-content;box-sizing:border-box;background:transparent;border:0;border-radius:0;padding:0;box-shadow:none}
+.claire-pill-avatar{width:27px;height:27px;border-radius:50%;object-fit:cover;object-position:50% 18%;flex:none}
 .claire-pill-text{font-size:12px;line-height:1.25;color:var(--ink-muted);min-width:0}
 .claire-pill-text strong{font-weight:700;color:var(--ink)}
 .hero-headline{font-family:var(--font-sans);font-size:clamp(1.35rem,5.8vw,1.48rem);line-height:1.3;font-weight:600;font-style:normal;letter-spacing:-.01em;color:var(--ink);margin:0;text-align:center}
@@ -281,7 +282,7 @@ body{letter-spacing:-.005em}
 /* Page 1: rating inside a quiet box */
 .rv-bar.rv-boxed{background:#fff;border:1px solid var(--border);border-radius:14px;padding:9px 12px;gap:4px;box-shadow:0 1px 2px rgba(28,35,31,.03)}
 .rv-boxed .rv-text{font-size:.78rem}
-.hero-screen .q1-head{margin-top:4px}
+.hero-screen .q1-head{margin-top:8px;align-items:center;text-align:center}
 
 /* Progress: bar only */
 .progress-meta{justify-content:flex-start}
